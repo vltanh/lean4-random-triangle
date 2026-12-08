@@ -3,7 +3,7 @@ module
 public import CubeTriangle.Geometry
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 
-public section
+@[expose] public section
 
 /-! The coordinate formula for area agrees with the Euclidean norm and the angle formula. -/
 

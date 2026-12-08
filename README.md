@@ -14,11 +14,13 @@ A further theorem identifies the coordinate area with half the Euclidean norm of
 
 For any $N$, the first $N$ rational terms give a lower bound. Adding $4^{-N}\binom{2N}{N} C((1-P)^N)$ gives a rational upper bound. The absolute error after the first $N$ terms is at most $1/\sqrt{N+1}$. The degree can therefore be chosen before the moments are evaluated.
 
+The auxiliary [moment proofs](CubeTriangle/ExplicitMoments.lean) evaluate $\mathbb E[A^2]=1/32$ and $\mathbb E[A^4]=11/4800$. They expand the three projected determinants and check the rational arithmetic in the Lean kernel.
+
 ## Paper and numerical evaluation
 
 The [paper](paper/cube_triangle_area.pdf) and [LaTeX source](paper/cube_triangle_area.tex) give a faster evaluation. Parameterizing the plane of the triangle reduces the integral to two slopes. A degree-132 expansion then certifies the displayed digits. The final two sections give a finite reduction to classical logarithms and dilogarithms with arguments in $\mathbb Q(i,\sqrt2,\sqrt3)$.
 
-The numerical companion uses Lean's exact rational arithmetic. It checks the two section-weight polynomials by bivariate interpolation, evaluates the truncated series, encloses $\pi$ and $\sqrt2$, and checks the rounding. The change of variables for the faster series, its connection to the 39-digit interval, and the dilogarithm reduction have paper proofs. The Comparator declarations cover the rational series and its truncation bounds. The numerical executable is independent of those declarations.
+The numerical companion uses Lean's exact rational arithmetic. It checks the two section-weight polynomials by bivariate interpolation, evaluates the truncated series, encloses $\pi$ and $\sqrt2$, and checks the rounding. The change of variables for the faster series, its connection to the 39-digit interval, and the dilogarithm reduction have paper proofs. The four Comparator declarations cover the rational series, both finite-degree bounds, and the Euclidean cross-product interpretation. The numerical executable is independent of those declarations.
 
 ## Reproduce
 
