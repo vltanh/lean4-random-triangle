@@ -1,0 +1,110 @@
+\subsection{A geometrically convergent cubature for the mean}
+The general mean algorithm uses rational arithmetic and integer square roots in certificate mode. Write $n$ for the number of vertices, $V$
+for the volume and $H=\max(1,\max_{i,j}|v_{ij}|)$. Translate or uniformly
+rescale the input first if appropriate. Area scales as the square of length.
+
+Choose the dominant component of an unoriented plane normal, make it $+1$,
+and cyclically permute the coordinates so that the plane is $z=h-px-qy$,
+where $|p|,|q|\le1$. Each of the three charts is a slope square. Chart interiors are disjoint and chart boundaries have measure zero. Its vertex heights are
+$h_i=z_i+px_i+qy_i$. Split it by the lines $h_i=h_j$. Intersect by rational
+half-planes and use the cyclic boundary of each polygon. For each side, use
+the side midpoint $B$, the cell interior point $C$ given by the average of all
+corners, and successively each endpoint $W$ of that side. This yields sectors
+parametrized by
+\[
+ (p,q)= W+r\big((1-t)B+tC-W\big),\qquad (r,t)\in [0,1]^2,
+ \quad \mathrm dp\,\mathrm dq=Jr\,\mathrm dr\,\mathrm dt,
+ \quad J=|\det(B-W,C-W)|.
+\]
+This triangle-to-square change is a Duffy transformation
+(M.~G. Duffy, SIAM J. Numer. Anal.\ 19 (1982), 1260--1262,
+\href{https://doi.org/10.1137/0719090}{doi:10.1137/0719090}).
+
+\paragraph{Exact section weights.}
+Let $P_h$ be the planar projection of the section and let
+\[M_h=\int_{P_h}(1,x,y)^{\mathsf T}(1,x,y)\,\mathrm dx\,\mathrm dy.\]
+The plane Jacobian and the determinant-square identity give the normalized
+mean integrand $3Jr\sqrt{1+p^2+q^2}\int\det M_h\,\mathrm dh/V^3$.
+At the chamber center, sort the heights. At the midpoint of each open height
+slab take the two-dimensional convex hull of the intersections of that plane
+with all vertex-to-vertex segments. These points lie in the section and
+contain every true section vertex, since they include every crossing edge.
+Their extreme cyclic list therefore gives the section polygon. Its crossing
+edges and their order stay fixed in the open chamber and open slab. Record
+these lists once per chamber. For each requested slope, interpolate the
+crossing points at both slab ends. The projected polygon edges are now affine
+in the normalized height. Signed triangle moments at the origin give the six
+entries of $M_h$. Their degrees are at most $2,3,3,4,4,4$. All determinant
+products have degree at most ten. The eleven-node rational rule already
+kernel-checked in the cube calculation integrates this polynomial exactly.
+The two limits for each open slab handle coalescing vertices at the ends.
+
+\paragraph{Computing safe complex radii.}
+On a sector, with the other coordinate fixed real, one complex coordinate can
+be continued a definite distance away from $[0,1]$. At a crossing edge its
+interpolation fraction is $(h_k-h_i)/(h_j-h_i)=N/D$ at either end of the
+slab. Orient the two affine forms so that $0\le N\le D$ throughout the closed
+sector. The orientation is immaterial to the absolute-value calculations
+below. For a form $F$ write $a=F(W), b=F(B), c=F(C)$. Derivative bounds in
+$r,t$ respectively are $\max(|b-a|,|c-a|)$ and $|c-b|$. If $D$ has two
+zero corner values, $N$ has the same two zeros. Both affine forms vanish on
+their connecting line, and the ratio is constant. If precisely one corner
+has $D=0$, it must be $W$. Vanishing at a side midpoint forces vanishing along
+that whole side by the fixed sign, and $C$ is interior. Both forms then have a
+factor $r$. Cancel it, giving zero radial derivative and angular derivative
+bounded by $|c-b|$ for each reduced form. Otherwise no cancellation is needed.
+
+For each coordinate, start its radius at one. Impose the constraint
+$\delta(|p'|+|q'|)\le1/2$ with the indicated derivative bounds. For each
+nonconstant fraction also impose
+$\delta\max(|N'|,|D'|)\le d/2$, where $d$ is the smallest positive corner
+value of $D$ after orienting it. The affine or bilinear forms are affine
+in each single varying coordinate. For a center on the real interval,
+the complex numerator grows by at most $D_{\rm real}/2$ and the denominator
+has modulus at least $D_{\rm real}/2$. Thus $|N/D|\le3$ on each such disk.
+This bound continues to hold for any real convex interpolation between the
+two slab endpoints. The radicand $1+p^2+q^2$ has strictly positive real part
+since $|\operatorname{Im}p|+|\operatorname{Im}q|\le1/2$.
+Its analytic square root has modulus less than three there.
+
+For an explicit bound, projected complex coordinates have modulus at most
+$7H$. A signed fan triangle at the origin contributes at most $(7H)^{2+i+j}$
+to a section moment of order $(i,j)$ by reference-triangle integration.
+There are at most $n^2$ such triangles. The determinant expansion gives
+$|\det M_h|\le 6 n^6(7H)^{10}$. There are at most $n$ slab widths, each of
+modulus at most $8H$, since $|p|,|q|\le 3/2$. Finally $|r|\le2$. A
+uniform bound for the complete sector integrand on either set of disks is
+\[
+ M_J=1000(n+1)^7(7H)^{11} J/V^3 .
+\]
+
+\paragraph{Rational rule, enclosure and cost.}
+Use $\lceil1/\delta\rceil$ equal panels for each coordinate's radius and a
+positive interior rational rule of degree $d_0$ on each panel.
+Such a rule is constructed by bracketing the $d_0+1$ zeros of the shifted
+Legendre polynomial on successively finer dyadic-multiple rational grids.
+Use exact roots on grid lines and midpoints of sign-changing intervals for
+the remaining nodes. Eventually all simple roots separate, and the integrals
+of the Lagrange basis converge to the strictly positive Gauss weights.
+The program checks both positivity and the $d_0+1$ monomial identities exactly.
+Each midpoint Taylor tail is bounded by $M_J2^{-d_0}$, because the ratio
+of panel half-width to radius is at most $1/2$. In each axis, both
+integration and the positive rule have operator norm one, so the tensor
+error is at most $4M_J2^{-d_0}$, including summation of panel weights.
+Let $S$ be the number of sectors and $M=\sum M_J$.
+Rounding the complete nonnegative integrand down to a multiple of $1/L$ at
+each node adds at most $S/L$ to the width of the final enclosure. The
+rounding is an integer square root of the floor of a nonnegative rational
+radicand. For requested absolute width $\epsilon$ take
+\[
+ 2^{d_0}\ge16M/\epsilon,\qquad L\ge 2S/\epsilon .
+\]
+The returned interval has width at most $8M2^{-d_0}+S/L\le\epsilon$.
+For fixed geometry the panel counts are independent of $\epsilon$, so the
+number of angular evaluations is $O_K(\log^2(1/\epsilon))$ as
+$\epsilon\downarrow0$. This counts nodes. Exact rational arithmetic becomes
+more expensive as the order grows. The planning command computes the exact
+node count before starting. The disk bound can be conservative, particularly
+for thin cells. For exploratory computation the floating mode uses Gauss
+nodes in the two slope coordinates and six positive Gauss nodes to evaluate
+each height integral. Its outputs are numerical estimates.

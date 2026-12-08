@@ -19,8 +19,8 @@ Three independent uniform vertices are represented by nine product-uniform real 
 The Euclidean area is half the norm of the cross product of the two edges. Each rational
 series coefficient is given solely by finite polynomial arithmetic. All definitions
 appearing in the compared statements are specified below. The box results use the same uniform
-coordinates under diagonal scaling. The last two statements concern a stereographic denominator
-and the moment matrix for two triangular pieces of a tetrahedron section.
+coordinates under diagonal scaling. Further declarations cover a stereographic denominator, a
+tetrahedral section matrix, determinacy from moments, and bounds on probabilities and truncation.
 -/
 open MeasureTheory Set MvPolynomial Matrix
 open scoped BigOperators
@@ -157,5 +157,42 @@ theorem section_det (a b : ℝ) :
       (a+b)^5 - 4*(a+b)*a*b*(a+b-1) := by sorry
 
 end Tetrahedron
+
+/-- The even moments determine the probability law of a nonnegative area bounded by s. -/
+theorem areaLaw_eq_of_even_moments (s : ℝ) (hs : 0 ≤ s)
+    (μ ν : Measure (Icc (0 : ℝ) s)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (hm : ∀ j : ℕ, (∫ x, (x : ℝ)^(2*j) ∂μ) = ∫ x, (x : ℝ)^(2*j) ∂ν) :
+    μ = ν := by sorry
+
+namespace PolytopeDistribution
+
+/-- Cumulative polynomial for fewer than j successes in n Bernoulli trials. -/
+def binomialTail : ℕ → ℕ → ℝ → ℝ
+  | _, 0, _ => 0
+  | 0, _+1, _ => 1
+  | n+1, j+1, t => (1-t)*binomialTail n (j+1) t + t*binomialTail n j t
+
+/-- Comparing a binomial tail on each side of the threshold bounds the CDF of every law
+on [0,1]. The executable solves these inequalities for the desired probability. -/
+theorem binomial_cdf_enclosure (μ : Measure (Icc (0 : ℝ) 1)) [IsProbabilityMeasure μ]
+    (t : ℝ) (ht : t ∈ Icc 0 1) (n j : ℕ) :
+    let F := μ.real {x | (x : ℝ) ≤ t}
+    let b := binomialTail n j t
+    let M := ∫ x, binomialTail n j (x : ℝ) ∂μ
+    F*b ≤ M ∧ M ≤ b + F*(1-b) := by
+  sorry
+
+end PolytopeDistribution
+
+/-- An interval-integral certificate for the expected square root under any continuous
+nonnegative density on the unit interval. The bound does not require normalization. -/
+theorem integral_sqrt_density_error (g : ℝ → ℝ) (hg : ContinuousOn g (Set.Icc 0 1))
+    (L : ℝ) (hcap : ∀ x ∈ Set.Icc (0 : ℝ) 1, 0 ≤ g x ∧ g x ≤ L) (N : ℕ) :
+    let S := ∑ n ∈ Finset.range N, ((n.centralBinom : ℝ) / 4^n) *
+      ∫ x in (0 : ℝ)..1, x * (1-x)^n * g x
+    0 ≤ (∫ x in (0 : ℝ)..1, Real.sqrt x * g x) - S ∧
+      (∫ x in (0 : ℝ)..1, Real.sqrt x * g x) - S ≤
+        2 * L * ((N.centralBinom : ℝ) / 4^N) / (3*((N : ℝ)+1)) := by
+  sorry
 
 end CubeTriangle

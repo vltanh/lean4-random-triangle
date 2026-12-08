@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\title{Computing the area distribution of random triangles in convex solids}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Three points sampled independently and uniformly in a convex solid form a triangle of area $A$. Given rational vertices, we compute exact even moments, enclose odd moments and distribution probabilities, and certify the mean to any prescribed absolute tolerance. A fixed solid requires $O_K(\log^2(1/\epsilon))$ angular evaluations for a mean enclosure of width $\epsilon$. We show that in dimension $d\ge2$ the density of $A^{d-1}$ decreases, and identify its maximum by a two-point energy. For the cube this gives the exact leading small-area probability and the sharp asymptotic error of the positive rational series for the mean. All algorithms are implemented in Lean.
+\end{abstract}
+
+\section{Computations from the vertices}
+Let $K\subset\mathbb R^3$ be the convex hull of a finite set of rational points, with volume $V>0$. Draw $X_0,X_1,X_2$ independently with law $\mathbf 1_K\,\mathrm dx/V$ and write $A=\tfrac12\|(X_1-X_0)\times(X_2-X_0)\|$. The program accepts the unordered points. It returns the following quantities.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Command & Mathematical output\\\midrule
+\texttt{even $2j$} & $\E[A^{2j}]$ as a rational number\\
+\texttt{odd $2j+1$ $N$} & an interval for $\E[A^{2j+1}]$ from moments through $2(j+N)$\\
+\texttt{cdf $a$ $N$} & an interval for $\Pr(A\le a)$ from moments through $2N$\\
+\texttt{mean $n$} & a floating-point angular quadrature estimate\\
+\texttt{plan $\epsilon$} & the selected certificate method and its evaluation count\\
+\texttt{certify $\epsilon$} & a mean enclosure of absolute width at most $\epsilon$\\
+\bottomrule\end{tabular}
+\end{center}
+We use geometric and moment algorithms together. Moments give inexpensive certificates at low orders. A second algorithm integrates in the two coordinates of the triangle's plane normal with a geometric convergence rate. The implementation translates the hull and scales all three axes by the same length before integration. It converts areas and tolerances back to the input units.
+
+\subsection{Exact even moments}
+To construct the hull, enumerate noncollinear triples of input points and keep their distinct planes precisely when all the other points lie in one closed half-space and at least one point lies off the plane. Project each such face to a coordinate plane and take its two-dimensional convex hull, discarding points interior to faces or edges. Coning each face triangle to a common hull vertex partitions $K$ up to boundaries of measure zero. Faces containing that vertex contribute no volume. This also detects lower-dimensional input.
+
+For a tetrahedron $T$ with vertices $v_i$, translate the coordinates by the centroid of the entire solid. For a multi-index $\alpha$ with $m=|\alpha|$, the uniform point $X_T$ satisfies
+\[
+ \E[X_T^\alpha]
+ =\frac{3!\,\alpha_1!\alpha_2!\alpha_3!}{(m+3)!}
+ [z^\alpha]\prod_{i=0}^3(1-\langle v_i,z\rangle)^{-1}.
+\]
+Indeed, the barycentric coordinates have monomial integrals $3!\prod k_i!/(m+3)!$ for $\sum k_i=m$. Expand $\langle X_T,z\rangle^m$ and compare coefficients. Multiplying by one reciprocal linear form at a time computes every coefficient through degree $2j$ in $O(j^3)$ rational operations per tetrahedron for $j\ge1$. Average these tables using the tetrahedral volumes divided by $V$.
+
+Write $4A^2$ as the sum of squares of the three projected oriented double areas. Raise this integer polynomial to successive powers, and integrate each monomial in the nine coordinates as the product of three entries of the point-moment table. Each exponent is at most $2j$, so radix $2j+1$ packs the monomial exponents into an integer without carries. Point relabelings have equal integrals and can be merged after each multiplication because $4A^2$ is symmetric in the points. For $t$ tetrahedra, $O(tj^3+j^{10})$ arithmetic operations suffice after constructing the hull. This coarse bound counts exact operations. Integer sizes grow with the order. Bounded support and polynomial approximation show that the even moments determine the law. For every continuous $f$ on $[0,h]$, approximate $x\mapsto f(\sqrt{x})$ uniformly by polynomials on $[0,h^2]$.
+
+\input{area_distribution}
+
+\section{Odd moments and the sharp cube series error}
+Let $B=\max_{v_i,v_j,v_k} A(v_i,v_j,v_k)^2$. This is the squared maximum over the entire hull, since the norm of the edge cross product is convex in each of the three vertices separately. Choose $h\ge\sqrt B$ by a rational outward square root. Write $X=A^2/h^2$, $m_k=\E[X^k]$, and let $L$ bound the density of $X$. The preceding section supplies a computable rational $L$ from $h^2$ and $V$.
+
+\begin{theorem}
+Put $c_n=4^{-n}\binom{2n}{n}$. The sum of the first $N$ terms of
+\[
+ h^{2j+1}\sum_{n=0}^\infty c_n\,\E[X^{j+1}(1-X)^n]
+\]
+is a rational lower bound for $\E[A^{2j+1}]$. Its error is at most
+\[
+ h^{2j+1}L T_{N,j},\qquad
+ T_{N,j}=\frac{2}{2j+3}\,c_N\frac{(j+1)!\,N!}{(N+j+1)!}.
+\]
+For each fixed $j$, taking $L$ to be the right limit of the density at zero makes this bound asymptotically exact as $N\to\infty$.
+\end{theorem}
+\begin{proof}
+The binomial series gives $\sqrt{x}=\sum c_n x(1-x)^n$ on $0<x\le1$ and both sides vanish at zero. Use monotone convergence. With $f$ the density of $X$, the single-term integral is at most $L\,(j+1)!n!/(n+j+2)!$ by the beta integral. The corresponding majorant multiplied by $c_n$ equals $L(T_{n,j}-T_{n+1,j})$, by $c_{n+1}/c_n=(n+1/2)/(n+1)$. This telescopes. The ratio of the integral to its beta integral tends to $f(0+)$ because it is the average of $f$ under the $\mathrm{Beta}(j+2,n+1)$ law, which concentrates at zero, and $f$ is bounded. The same ratio therefore holds for the two positive tails.
+\end{proof}
+For the original unit-cube series choose $h=1$ and $j=0$. Writing $g_0$ for the exact squared-area density at zero found above gives
+\[
+ 0\le R_N\le\frac{2g_0}{3}\frac{c_N}{N+1},
+ \qquad R_N\sim\frac{2g_0}{3\sqrt\pi}\,N^{-3/2}.
+\]
+This identifies the leading error for the same rational partial sums as in the cube manuscript. Each mixed moment in the sum is a finite difference of successive $m_k$. The code computes those differences exactly.
+
+\paragraph{Additional polynomial envelopes.}
+For $0\le x\le1$ let $T_k$ denote the Chebyshev polynomial of the first kind and put
+\[
+ F(x)=1+2\sum_{k\ge1}\frac{(-1)^{k-1}T_k(2x-1)}{4k^2-1}.
+\]
+Fourier expansion of $\cos(\theta/2)$ on $0\le\theta\le\pi$ with $2x-1=\cos\theta$ gives $F(x)/F(1)=\sqrt{x}$. The uniform error in $F$ after $N$ terms is at most $1/(2N+1)$ by telescoping absolute coefficients. Its value at one lies between consecutive partial sums by alternation. Multiplying by $X^j$ and integrating produces fully rational bounds.
+
+Hermite interpolation gives additional bounds of degree $N$ at rational nodes $x_i=t_i^2$. Use double interior nodes. For a lower polynomial include the simple node zero, and include the simple node one if needed to fill $N+1$ conditions. For an upper polynomial omit zero, and likewise append one if needed. The sign of the interpolation remainder is the sign of the $(N+1)$st derivative of $\sqrt x$ times $\prod(x-x_i)$ with multiplicities. For the endpoint zero apply the remainder to $\sqrt{x+\delta}$, then let $\delta\downarrow0$. The interpolants of $\sqrt x$ have rational values and slopes at the required nodes. Fixed rational grids and moment-adapted nodes suggested by orthogonal polynomials give several valid bounds. Root accuracy only affects tightness. The program intersects these intervals, the binomial bounds and the additional intervals obtained from the uniform mixture in the preceding section.
+
+\section{Mean evaluation by plane integration}
+The plane-through-three-points reduction of the companion manuscript expresses the mean as an integral of a projected section determinant. Its Jacobian for a plane $z=h-px-qy$ and projected points $(x_i,y_i)$ is $|\det(1,x_i,y_i)_{i=0}^2|$. The triangle area contributes a second factor of the same absolute determinant times $\tfrac12\sqrt{1+p^2+q^2}$. Expanding the square and using independence of the three section coordinates gives $3!\det M_h$. Choosing the dominant normal component covers all unoriented planes with three charts and gives the factor $3$ below.
+\input{algorithm_orientation}
+\paragraph{Cubes in arbitrary orientations.}
+The executable recognizes a cube by its three shortest edge vectors from one corner, tests their pairwise orthogonality and checks all eight subset sums. For these inputs it uses the faster cube section series in the companion manuscript. The area scales by the common squared edge length, which is rational for rational vertices even when the edge length is irrational. For a unit-cube tolerance $\tau$, it takes $N=1+\lfloor\log_2\max(1,\lceil 4/\tau\rceil)\rfloor$, applies the analytic error bound $2^{-(N+1)}$ on each side, and rounds the remaining arithmetic outwards. The CLI checks the final width.
+\input{algorithm_tetrahedron}
+\input{algorithm_octahedron}
+
+\section{Examples and proof coverage}
+The octahedron $K=\{(x,y,z):|x|+|y|+|z|\le1\}$ gives
+\[
+ \E[A^2]=9/200,\qquad \E[A^4]=937/196000,\qquad
+ \E[A^6]=938881/1185408000 .
+\]
+The cube gives $\E[A^2]=1/32$ and $\E[A^4]=11/4800$, agreeing with the kernel-checked cube calculation. The examples directory includes vertices for the cube, the octahedron and the scalene tetrahedron of Section~\ref{sec:tetra-cubature}.
+
+The Lean kernel checks the compact-support moment-determination theorem, the binomial probability inequalities and the finite mean-series error bound for a continuous density bounded by $L$, in addition to the earlier cube and box results. The geometric density formula, the enclosure analysis, and the mathematical correctness of the general hull and integration algorithms are proved in this manuscript. The executable performs the rational polynomial, quadrature, and outward-rounding calculations in Lean. The floating-point mode supplies an estimate.
+
+\begin{thebibliography}{9}
+\bibitem{fmhm} R.~Fabila-Monroy, C.~Huemer and D.~Mitsche, Empty non-convex and convex four-gons in random point sets, \emph{Studia Sci. Math. Hungar.} \textbf{52} (2015), 52--64. \href{https://doi.org/10.1556/SScMath.52.2015.1.1301}{doi:10.1556/SScMath.52.2015.1.1301}.
+\bibitem{grimmett-janson} G.~Grimmett and S.~Janson, On smallest triangles, \emph{Random Structures Algorithms} \textbf{23} (2003), 206--223. \href{https://doi.org/10.1002/rsa.10092}{doi:10.1002/rsa.10092}.
+\bibitem{henze} N.~Henze, Random triangles in convex regions, \emph{J. Appl. Probab.} \textbf{20} (1983), 111--125. \href{https://doi.org/10.2307/3213725}{doi:10.2307/3213725}.
+\bibitem{essen} H.~Ess\'en, Electrostatic interaction energies of homogeneous cubic charge distributions, \href{https://arxiv.org/abs/physics/0701215}{arXiv:physics/0701215} (2007).
+\end{thebibliography}
+\end{document}

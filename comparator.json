@@ -10,7 +10,10 @@
     "CubeTriangle.boxMeanArea_surface_upper",
     "CubeTriangle.boxMeanArea_fixed_volume",
     "CubeTriangle.Polytope.lineForm_segment_ne_zero",
-    "CubeTriangle.Tetrahedron.section_det"
+    "CubeTriangle.Tetrahedron.section_det",
+    "CubeTriangle.areaLaw_eq_of_even_moments",
+    "CubeTriangle.PolytopeDistribution.binomial_cdf_enclosure",
+    "CubeTriangle.integral_sqrt_density_error"
   ],
   "definition_names": [],
   "permitted_axioms": [

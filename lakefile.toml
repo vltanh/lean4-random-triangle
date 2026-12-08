@@ -1,6 +1,7 @@
 name = "CubeTriangle"
 version = "0.1.0"
-defaultTargets = ["CubeTriangle", "Challenge", "Solution", "Numerics", "TetrahedronNumerics", "CubeTriangle.ExplicitMoments"]
+testDriver = "polytopeCliTest"
+defaultTargets = ["CubeTriangle", "Challenge", "Solution", "Numerics", "TetrahedronNumerics", "triangleMoments", "CubeTriangle.ExplicitMoments", "CubeTriangle.BinomialCDF", "CubeTriangle.DensityRate"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +22,12 @@ name = "Numerics"
 
 [[lean_lib]]
 name = "TetrahedronNumerics"
+
+[[lean_exe]]
+name = "triangleMoments"
+root = "PolytopeNumerics"
+
+[[lean_exe]]
+name = "polytopeCliTest"
+root = "PolytopeCLITest"
+needs = ["triangleMoments"]

@@ -1,0 +1,36 @@
+\section{An explicit orientation formula for the regular octahedron}\label{sec:oct-cubature}
+
+Let $K=\operatorname{conv}(\pm e_1,\pm e_2,\pm e_3)$, of circumradius one and volume $4/3$. Coordinate permutations and sign changes give twenty-four copies of the slope region $0<q<p<1$ in the three unoriented normal charts. With $d(p,q)=\int\det M_h\,\mathrm dh$ as in the section algorithm, the mean triangle area is
+\[
+ \frac{243}{8}\int_0^1\int_0^p
+ \frac{P(p,q)\sqrt{1+p^2+q^2}}
+ {31185(1+p)^5(1-q)^4(1+q)^5(p+q)^5}\,\mathrm dq\,\mathrm dp .
+\]
+Here $P$ is an integer polynomial of total degree fifteen. Its 114 nonzero coefficients, whose absolute values sum to $4{,}437{,}352$, are listed by powers of $p$ and $q$ in \texttt{OctahedronCubature.lean}. An independent value at the center of the slope triangle is $d(2/3,1/3)=247399939/29937600000$.
+
+\paragraph{Finite verification of the polynomial.}
+The vertices are the six signed unit coordinate vectors. Every exterior edge joins points on distinct axes. At a fixed normalized height in a slab, each projected section vertex therefore has affine numerators in $p,q$ and a denominator from the six linear forms
+\[
+ 1+p,\quad 1-p,\quad 1+q,\quad 1-q,\quad p+q,\quad p-q .
+\]
+The triangle-fan formulas for the moment matrix use homogeneous coordinate polynomials of degrees $2,3,3,4,4,4$. Each determinant term has degree ten. Integrating in normalized height adds only the affine slab width, since the height rule is exact through degree ten. Consequently multiplying $d$ by the product of the tenth powers of the six forms produces a polynomial of total degree at most $61$. As $d$ is bounded up to the physical boundary, the factors $(1-p)^{10}$ and $(p-q)^{10}$ divide that numerator. Each line contains an open wedge side on which the other generic factors are nonzero. Removing both factors leaves a polynomial of degree at most $41$. The displayed candidate times the same reduced clearing denominator also has degree at most $41$. The executable compares the candidate $d=P/(31185\cdots)$ to the general exact polygon-section integral at
+\[
+ (p,q)=\big((s+i)/145,(2+j)/145\big),\qquad 0\le i,j\le41,
+\]
+where $s=62+(m\bmod 2)$ for the chosen quadrature degree $m$. Both grids lie strictly inside the chamber, and polynomial interpolation in each variable proves the identity.
+
+\paragraph{Certified high-precision evaluation.}
+Split the wedge at $p=1/2$ and $q=1/2$ and use the three unit-square charts
+\[
+ (p,q)=(x/2,xy/2),\qquad
+ (1-xy/2,1-x/2),\qquad ((1+x)/2,y/2),
+\]
+whose absolute Jacobians are $x/4,x/4,1/4$. In the first chart the factor $(x/2)^5$ in $(p+q)^5$ cancels from $P$ because it vanishes to order at least five at $(0,0)$. In the second chart the factor $(x/2)^4$ cancels since $P$ vanishes to order at least four at $(1,1)$. These orders follow either directly from the coefficients or from boundedness on the open real cone at the relevant vertex. The remaining factors in every chart have modulus at least $1/8$ when one square coordinate varies in a complex disk of radius $3/4$ about a real point of $[0,1]$ and the other stays real. In particular the origin factor becomes $(1+y)^5$ and the other potentially small corner factor in the second chart is $p+q$, with real minimum one and complex displacement at most $3/4$. Each square root has a single analytic continuation since $1+\Re(p^2+q^2)\ge1-(3/4)^2/2>0$, and its modulus is less than three.
+
+If $C=\sum |[p^i q^j]P|$, the reduced numerator has modulus at most $C\,4^{15}$ on each of those disks. Indeed translating $P$ by $(1,1)$ increases its coefficient norm by at most $2^{15}$, and in either corner chart $|x/2|\le7/8$ and $|y|<2$ after cancellation. The central chart has $|p|,|q|<2$. Taking account of the three Jacobians, the scalar $243/(8\cdot31185)$, and the quadratic radical, one may bound the entire integrand by $M=C\,4^{15}8^{19}$. The implementation uses two panels per axis and an interior positive rational rule of degree $m$. Here the ratio of panel half-width to disk radius is $1/3$, so the tensor-rule error is at most $2M3^{-m}$. Choose $3^m\ge8M/\tau$ and round each of the three nonnegative chart contributions down to a multiple of $1/L$, where $L\ge6/\tau$. The resulting interval has width at most $\tau$. All polynomial identities, quadrature moments and rounding operations in the executable use exact arithmetic.
+
+For the circumradius-one octahedron a requested width of $10^{-42}$ uses degree $159$ and $102{,}400$ tensor nodes. Its mean area rounded to 39 decimal places is
+\[
+ \boxed{0.181272505694171368042796647993297127881}.
+\]
+When the six input hull vertices form three equal-length mutually orthogonal antipodal pairs about their centroid, the same computation applies in any orientation. The mean scales by the squared circumradius.

@@ -2,10 +2,10 @@ version: "v0.4"
 project:
   name: "Area of a uniform random triangle in a polytope"
   description: >-
-    The formal results give a rational series and truncation bounds for the unit cube, bounds and
-    fixed-volume equality for rectangular boxes, a nonvanishing lemma for integrating over orientations,
-    and a determinant formula for quadrilateral sections. The accompanying manuscript treats all
-    integer triangle-area moments of algebraic three-dimensional polytopes.
+    Lean proves an exact cube mean, its truncation bounds, rectangular-box inequalities,
+    bounded-law determinacy from even moments, a binomial CDF inequality, and a finite mean-series error bound for a bounded continuous density. Lean executables
+    compute area moments, probabilities and certified means from rational three-polytope vertices.
+    The manuscripts give the geometric derivations, quadrature error bounds and sharp density limit.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
   responsible_maintainers: ["The-Anh Vu-Le"]
@@ -13,6 +13,24 @@ classification:
   arxiv: ["math.PR", "math.MG"]
   msc2020: ["60D05", "52A22"]
 sources:
+  - title: "Computing the area distribution of random triangles in convex solids"
+    type: "original-proof"
+    relationship: "other"
+    location: "paper/area_algorithm.pdf"
+    note: "The bounded-law determinacy, the generic binomial CDF inequality and the finite square-root integral error bound for a bounded continuous density have Lean proofs. The polytope algorithms and distributional geometry have manuscript proofs."
+  - title: "Empty non-convex and convex four-gons in random point sets"
+    authors: ["Ruy Fabila-Monroy", "Clemens Huemer", "Dieter Mitsche"]
+    id: "https://doi.org/10.1556/SSCMATH.52.2015.1.1301"
+    location: "Proofs of Lemmas 2.2 and 2.3"
+    type: "journal article"
+    relationship: "background"
+    note: "Records the decreasing planar triangle-area density and its value at zero."
+  - title: "On smallest triangles"
+    authors: ["Geoffrey Grimmett", "Svante Janson"]
+    id: "https://arxiv.org/abs/math/0208044"
+    type: "journal article"
+    relationship: "background"
+    note: "Planar small-area asymptotics for independent random points."
   - title: "Area moments of random triangles in algebraic three-dimensional polytopes"
     type: "original-proof"
     relationship: "other"
@@ -47,29 +65,36 @@ status:
   scope: >-
     The compared results prove the cube series, two error bounds, its Euclidean interpretation,
     two rectangular-box bounds, fixed-volume equality, a stereographic denominator lemma and the
-    determinant identity for a tetrahedron section. Further Lean results compute the second and
-    fourth cube moments and a specific tetrahedron section weight.
+    determinant identity for a tetrahedron section, determination of a bounded nonnegative law by
+    its even moments, the binomial CDF inequality, and the finite density-dependent truncation
+    bound for the mean series. Further Lean results prove the second and fourth cube moments and
+    a specific tetrahedron section weight.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
 automation:
   methods:
     - method: agent
       models: ["GPT-6 Astra Pro"]
       framework: "ChatGPT"
-      tool_setup: "Lean 4, Mathlib tactics, Lake, and independent numerical executables in Lean with exact rational arithmetic"
+      tool_setup: "Lean 4, Mathlib, Lake Comparator, exact rational algorithms in Lean, and exploratory floating quadrature"
       prompting_notes: "The maintainer selected the problem and requested a self-contained Palomar-style proof."
   notes: >-
     AI agents derived the formulas, drafted the manuscript and Lean files, and reviewed the
     statement against the probability model. No human referee report is claimed.
 fidelity:
   divergences: >-
-    The all-polytope moment theorem, its finite set of special values, the geometric interpretation
-    of the fast numerical formulas and the result for sheared parallelepipeds are manuscript proofs.
-    The compared box declarations quantify over rectangular boxes.
+    The all-polytope moment and special-value results, the geometric cubature formulas and their
+    error analyses, the density theorem and cube truncation asymptotic, the CDF convergence rate,
+    and the sheared-parallelepiped result have manuscript proofs. The compared box declarations
+    quantify over rectangular boxes. The CLI implements geometric algorithms in Lean and uses
+    exact rational arithmetic for its enclosures. Its floating mean has no error certificate.
 review:
   status: "agent-reviewed"
-  notes: "The Challenge definitions and formal mathematical scope were compared with the manuscript."
+  notes: >-
+    The Challenge statements and formal scope were compared with the manuscripts. Comparator
+    matched the twelve specified Solution declarations. Numerical and geometric checks used
+    tetrahedra, an octahedron and the unit cube.
 alignment:
   namespace: "CubeTriangle"
   statements:
@@ -107,6 +132,18 @@ alignment:
       status: "proved"
     - source: "Quadrilateral section determinant"
       lean: "CubeTriangle.Tetrahedron.section_det"
+      module: "Solution"
+      status: "proved"
+    - source: "Bounded nonnegative area-law determinacy from even moments"
+      lean: "CubeTriangle.areaLaw_eq_of_even_moments"
+      module: "Solution"
+      status: "proved"
+    - source: "Binomial CDF enclosure for an arbitrary probability law on the unit interval"
+      lean: "CubeTriangle.PolytopeDistribution.binomial_cdf_enclosure"
+      module: "Solution"
+      status: "proved"
+    - source: "Finite density-dependent error of the positive square-root series"
+      lean: "CubeTriangle.integral_sqrt_density_error"
       module: "Solution"
       status: "proved"
 acknowledgements: "The Lean and Mathlib communities and the Palomar template maintainers."

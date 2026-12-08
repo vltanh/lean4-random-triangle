@@ -1,0 +1,46 @@
+\section{Fast evaluation for arbitrary rational tetrahedra}\label{sec:tetra-cubature}
+
+For tetrahedral input a second quadrature uses the 24 vertex orderings directly. The executable compares its node count with the general angular plan, preserving the fixed-geometry asymptotic bound at very high precision. Write the vertices as $v_0,v_1,v_2,v_3$ and $e_i=v_i-v_0$ for $i=1,2,3$. Set
+\[
+ D=\det(e_1,e_2,e_3),\quad K_1=e_2\times e_3,\quad
+ K_2=e_3\times e_1,\quad K_3=e_1\times e_2,\quad K_0=-K_1-K_2-K_3 .
+\]
+For an ordering $(i,j,k,l)$ assign heights $0,s,u,1$, respectively, with $0<s<u<1$. The physical normal multiplied by the signed tetrahedron determinant is $N_{ijkl}=sK_j+uK_k+K_l$. In particular $(v_l-v_i)\cdot N_{ijkl}=D$. These formulas involve no matrix inversions.
+
+Let $W(s,u)=3456d(s,u)$ be the rational tetrahedron section weight derived in the companion manuscript \emph{Area moments of random triangles in algebraic three-dimensional polytopes}, in the section on the explicit tetrahedron formula. Its geometric definition is $d=\int_0^1\det M_t\,\mathrm dt$, where $M_t$ is the moment matrix of the projected section at height $t$. The companion's formula uses twelve vertex orderings modulo reversal with prefactor $648$. Summing over all twenty-four orderings gives the integrand
+\[
+ F(s,u)=\frac{3}{32}W(s,u)\sum_{(i,j,k,l)}\sqrt{N_{ijkl}\cdot N_{ijkl}} .
+\]
+The mean is the integral of $F$ over $0<s<u<1$. Both $W$ and the sum are invariant under $(s,u)\mapsto(1-u,1-s)$. Splitting at $s,u=1/2$ gives the unit-square integrand
+\[
+ H(x,y)=\frac{x}{2}F(xy/2,x/2)+\frac14 F(x/2,(1+y)/2).
+\]
+
+\paragraph{A disk free of radical branch points.}
+For each ordering put
+\[
+ B_{jk}=\max\{|K_j|^2,\ |K_k|^2,\ |K_j+K_k|^2\},
+ \qquad E=\max_{(i,j,k,l)} |v_l-v_i|^2 B_{jk}.
+\]
+Choose rational $0<R\le3/4$ with $R^2 E<4D^2$. Holding one square coordinate real in $[0,1]$, the derivative of $N$ with respect to the other coordinate has length at most $\sqrt{B_{jk}}/2$. The only mixed case is $(yK_j+K_k)/2$, a convex combination of $K_k/2$ and $(K_j+K_k)/2$. For all real $s,u$ the height-difference identity implies $|N|\ge |D|/|v_l-v_i|$. For complex displacement with imaginary part $\eta$ we therefore have
+\[
+ \Re(N\cdot N)=|N_{\rm real}|^2-\eta^2 |N'|^2>0
+ \quad\text{whenever }|\eta|\le R.
+\]
+Each positive square root thus continues analytically over the required disks. The rational lower square root used to select $R$ is strictly positive for nondegenerate rational input.
+
+\paragraph{Explicit error bounds.}
+Let $P=\max_i\|K_i\|_1$. On the above disks about square points, $|s|,|u|,|u-s|\le11/8$ and $|1-s|\ge1/8$. Also $|u|\ge1/8$ wherever it occurs as a denominator in the middle chart. In the outer chart $s/u=y$ is used directly at the removable corner. The section-weight polynomial and the bounds in the companion manuscript give $|W|<1.5\cdot10^7$. Its two outer terms together are at most $2(11/8)11^5/11$, and its central term at most $(11/8)10^7$. Also $|\sqrt{N\cdot N}|\le4P$ by the triangle inequality on its complex components. The sum of the absolute chart Jacobians is at most $9/8$, so $|H|\le M=10^9P$.
+
+The positive rational degree-$48$ rule on $n$ equal panels per axis is applied with $q=(2nR)^{-1}\le1/2$. The Taylor tail at a panel midpoint is bounded by $M q^{49}/(1-q)$. The integral and the positive rule have norm one, giving tensor-rule error $\epsilon=4M q^{49}/(1-q)$. The algorithm uses a binary search for $n$ with $\epsilon\le \tau/4$, where $\tau$ is the requested absolute interval width. Such an $n$ exists since $\epsilon\to0$. Its explicit initial upper endpoint $\lceil1/R\rceil(1+\lceil32M/\tau\rceil)$ suffices by $q\le1/2$ and $\epsilon\le8Mq$.
+
+At real nodes $0\le W\le1$. For the upper bound, the two triangular terms are bounded by $s/11,(1-u)/11$, and the integrated quadrilateral polynomial is at most one, as its subtracted term is nonnegative and its leading term is the fifth power of a number in $[0,1]$. Nonnegativity follows from the determinant of the section moment matrix. For an integer scale $L=\max(1,\lceil8/\tau\rceil)$, compute each of the twenty-four radicals by an integer square root after removing common denominators. Each lower approximation has error at most $1/L$. Since the two real chart Jacobians sum to at most $3/4$, their summed contribution has rounding loss at most $(3/32)\cdot24\cdot(3/4)/L<2/L$. Rounding each of the two weighted chart values to the same grid adds at most another $2/L$. Positivity of the cubature weights gives a final interval of width at most $2\epsilon+4/L\le\tau$.
+
+For the tetrahedron with vertices $(0,0,0),(1,0,0),(1/4,1,0),(1/3,1/5,3/4)$, requesting width $10^{-14}$ uses three panels per axis and $21{,}609$ tensor nodes. Independently rounding the endpoints outwards to fifteen digits gives
+\[
+ 0.045697331631368\le \mathbb E[A]\le0.045697331631374.
+\]
+At requested width $10^{-42}$ the same routine selects eight panels and $153{,}664$ tensor nodes. The value rounded to 39 decimal places is
+\[
+ \boxed{0.045697331631369670572618078914863704224}.
+\]

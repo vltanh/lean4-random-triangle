@@ -83,12 +83,14 @@ private def clearedFormula (p q : Rat) : Rat :=
   base - (corrections.map fun (r,m,c) => (c : Rat)*s^r*(p*q)^(5-m)).sum / 1995840
 
 /-- Compare the coefficients implicitly by unisolvent exact rational evaluation. -/
-def checkSectionPolynomials : Bool := Id.run do
+def checkSectionPolynomials (denominator : Nat := 100) : Bool := Id.run do
+  -- This range keeps both 12 × 12 grids strictly inside their respective chambers.
+  if denominator < 90 || denominator > 110 then return false
   for (p0,q0) in [(36,8),(76,47)] do
     for i in [:12] do
       for j in [:12] do
-        let p : Rat := ((p0+i : Nat) : Rat) / 100
-        let q : Rat := ((q0+j : Nat) : Rat) / 100
+        let p : Rat := ((p0+i : Nat) : Rat) / denominator
+        let q : Rat := ((q0+j : Nat) : Rat) / denominator
         if integratedSection p q != clearedFormula p q then return false
   return true
 
