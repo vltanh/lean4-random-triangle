@@ -2,36 +2,47 @@
 
 [![Lean Action CI](https://github.com/vltanh/lean4-random-triangle/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-random-triangle/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-## The open question
+## The question
 
-**Can the mean area of a triangle formed by three independent volume-uniform
-points in a solid convex three-dimensional polytope be evaluated exactly?**
+Pick three points independently at random inside a solid, like a cube or a
+triangular pyramid. On each pick, regions of equal volume are equally likely
+to contain the point. Join the points to make a triangle.
 
-Beck's 2025 thesis reports that exact mean triangle areas in dimension three
-and higher were known only for balls. [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=39)
+**If you repeat this over and over, what average triangle area do you get?
+Can you calculate that average exactly from the shape's corners?**
 
-The manuscript gives a finite exact evaluation for every full-dimensional
-convex three-polytope with algebraic vertices. The mean is an algebraic linear
-combination of $1$, logarithms, products of logarithms, and dilogarithms at
-algebraic arguments. For the solid unit cube, Lean proves an exact rational
-series with truncation bounds. [Manuscript](docs/paper/main.pdf) · [Lean proof of the cube mean](RandomTriangle/Cube/Mean.lean)
+![A triangle inside each of two equal-volume solids. As more triangles are sampled, the running averages approach about 0.15108 square units for the cube and 0.17898 for the regular tetrahedron.](docs/figures/triangle-areas.png)
+
+*Both solids have volume one. The curves show running averages from random
+samples. The dotted lines mark the calculated averages.*
+
+Beck's 2025 thesis reports that in three dimensions and higher, balls were
+the only solids with a known exact average. [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=39)
+
+The paper gives an exact recipe for any solid with flat faces and no dents,
+as long as its corner coordinates are algebraic numbers, such as fractions
+or square roots of whole numbers. For a cube with sides of length one, the
+average is about **0.151076 square units**. Lean verifies an infinite sum of
+fractions that gives the exact value and bounds the error when you stop
+adding terms. [Manuscript](docs/paper/main.pdf) · [Lean proof of the cube mean](RandomTriangle/Cube/Mean.lean)
 
 ## Try the C++ evaluator
 
-The standalone evaluator reads rational vertices from JSON and returns exact even
-moments, or certified intervals for odd moments, cumulative probabilities, and the
-mean. With a C++17 compiler, Make, and GMP installed, run the following from the
-repository root.
+Give the C++ calculator the corners of a solid as fractions, and it puts the
+true average area between two numbers as close together as you specify. It can
+also bound the chance of getting a triangle below a given area and calculate
+quantities like the exact average of the squared areas. With a C++17 compiler,
+Make, and GMP installed, run the following from the repository root.
 
 ```sh
 make -C cpp
-cpp/build/triangle-moments examples/scalene-tetrahedron.json even 2
 cpp/build/triangle-moments examples/scalene-tetrahedron.json certify 1e-14
+cpp/build/triangle-moments examples/scalene-tetrahedron.json even 2
 ```
 
-For the same tetrahedron, `even 2` returns `98677/30720000`, and `certify`
-encloses its mean near `0.04569733163137` in an interval of width at most
-$10^{-14}$. [C++ evaluator guide](cpp/README.md) · [Example inputs](examples/)
+For this tetrahedron, `certify` encloses the average near `0.04569733163137`
+in an interval of width at most $10^{-14}$. The exact average of the squared
+areas is `98677/30720000`. [C++ evaluator guide](cpp/README.md) · [Example inputs](examples/)
 
 ## Results
 

@@ -3,14 +3,19 @@ version: "v0.4"
 project:
   name: "Random triangle areas in convex polytopes"
   description: >-
-    Can the mean area of a triangle with independent volume-uniform vertices
-    in a solid convex three-dimensional polytope be evaluated exactly?
-    Beck's 2025 thesis reports that exact means in dimension three and higher
-    were known only for balls. The manuscript gives a finite exact evaluation
-    for every full-dimensional convex three-polytope with algebraic vertices.
-    The mean and all odd integer moments use algebraic numbers, logarithms,
-    products of logarithms and dilogarithms at algebraic arguments. A fixed
-    finite set of special values suffices per polytope.
+    Pick three points independently and uniformly inside a solid and join them
+    to make a triangle. If you keep drawing triangles this way, what is their
+    average area? Can you calculate it exactly from the solid's corners?
+    Beck's 2025 thesis reports that in dimension three and higher, balls were
+    the only solids with a known exact average.
+
+
+    The manuscript gives an exact recipe for any full-dimensional convex
+    three-polytope whose corner coordinates are algebraic numbers, such as
+    fractions or square roots of whole numbers. The mean and all odd integer
+    moments use algebraic numbers, logarithms, products of logarithms and
+    dilogarithms at algebraic arguments. A fixed finite set of special values
+    suffices per polytope.
 
 
     Even moments are algebraic. For convex bodies in dimension d at least two, the
@@ -22,8 +27,9 @@ project:
     Lean proves determinacy of bounded nonnegative laws by even moments, binomial
     CDF bounds, square-root integral series and error bounds, and identities for
     stereographic denominators, tetrahedron sections and rational quadrature.
-    It also proves the exact cube mean series with truncation bounds, exact cube
-    moments, and fixed-volume optimality among rectangular boxes. The general
+    It proves that an infinite sum of fractions gives the exact cube average
+    and bounds the error when the sum is cut short. It proves exact cube
+    moments and fixed-volume optimality among rectangular boxes. The general
     cubature planner has a quadratic node bound in tolerance bits.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
