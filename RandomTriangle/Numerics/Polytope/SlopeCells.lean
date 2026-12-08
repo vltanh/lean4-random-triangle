@@ -1,6 +1,6 @@
 module
 
-public import CubeTriangle.Numerics.Polytope.Hull
+public import RandomTriangle.Numerics.Polytope.Hull
 
 public section
 
@@ -8,7 +8,7 @@ public section
 normal plane. Each chart is the square where the chosen normal coordinate is one
 and the other two lie in [-1,1]. -/
 
-namespace CubeTriangle.SlopeCells
+namespace RandomTriangle.SlopeCells
 
 open PolytopeGeometry
 
@@ -118,4 +118,4 @@ def sectors (vertices : Array Point) (axis : Nat) : Array Sector := Id.run do
       answer := (answer.push (sector axis v b c)).push (sector axis w b c)
   return answer
 
-end CubeTriangle.SlopeCells
+end RandomTriangle.SlopeCells

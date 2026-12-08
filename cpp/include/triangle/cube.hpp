@@ -111,7 +111,7 @@ inline int cube_degree(const Rational& unit_tolerance) {
     return static_cast<int>(bits);
 }
 
-// paper/cube_triangle_area.tex, plane-section formula. All quadrature moments
+// Cube plane-section formula in docs/paper/appendices/cube-section-series.tex. All moments
 // are exact. Intervals for pi and sqrt(2) and the analytic tail bound enclose
 // the remaining operations. Multiply by squared edge length for a general cube.
 inline std::pair<Rational,Rational> cube_mean(const Rational& edge_squared, int degree) {

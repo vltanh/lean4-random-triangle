@@ -12,7 +12,7 @@ lake env lean scripts/Audit.lean
 lake env lake comparator --config=Palomar/comparator.json
 ```
 
-The axiom audit covers the `CubeTriangle` library and its Palomar export, including
+The axiom audit covers the `RandomTriangle` library and its Palomar export, including
 private declarations. The permitted axioms are `propext`, `Classical.choice` and
 `Quot.sound`. The only deliberate proof holes are the theorem bodies of the
 Mathlib-only Challenge. The Solution re-exports their proved counterparts.
@@ -33,7 +33,7 @@ The numerical programs evaluate rational expressions, interpolate with rational
 weights and round radicals outwards. The manuscript proves the validity of the
 plane change of variables and the analytic error bounds. The even-moment
 identities for the unit cube also have kernel-checked proofs.
-[Manuscript](paper/main.pdf) · [Cube moments in Lean](../CubeTriangle/Cube/ExplicitMoments.lean)
+[Manuscript](paper/main.pdf) · [Cube moments in Lean](../RandomTriangle/Cube/ExplicitMoments.lean)
 
 ## Palomar
 

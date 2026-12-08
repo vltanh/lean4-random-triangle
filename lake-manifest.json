@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "CubeTriangle",
+  "name": "RandomTriangle",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

@@ -16,7 +16,7 @@ jobs:
       - uses: leanprover/lean-action@v1
       - name: Match library modules to audit imports
         run: |
-          diff <(find CubeTriangle -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort) \
-               <(sed -n 's/^import all \(CubeTriangle\..*\)$/\1/p' scripts/Audit.lean | sort)
+          diff <(find RandomTriangle.lean RandomTriangle -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort) \
+               <(sed -n 's/^import all \(RandomTriangle\(\..*\)\?\)$/\1/p' scripts/Audit.lean | sort)
       - name: Audit axioms
         run: lake env lean scripts/Audit.lean

@@ -1,10 +1,10 @@
 module
 
-public import CubeTriangle.Probability.SqrtSeries
+public import RandomTriangle.Probability.SqrtSeries
 
 public section
 
-namespace CubeTriangle
+namespace RandomTriangle
 
 /-- The central binomial coefficient gives a universal a priori error rate. -/
 theorem centralBinom_weight_sq_le (N : ℕ) :
@@ -44,4 +44,4 @@ theorem centralBinom_weight_le (N : ℕ) :
   rw [mul_pow, Real.sq_sqrt hN.le, one_pow, mul_comm]
   exact centralBinom_weight_sq_le N
 
-end CubeTriangle
+end RandomTriangle

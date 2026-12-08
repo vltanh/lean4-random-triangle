@@ -1,13 +1,13 @@
 module
 
-public import CubeTriangle.Probability.SqrtSeriesTail
+public import RandomTriangle.Probability.SqrtSeriesTail
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 public section
 
 /-! A sharp finite binomial-series tail bound for a bounded density on [0,1]. -/
 
-namespace CubeTriangle
+namespace RandomTriangle
 
 open MeasureTheory Filter
 open scoped BigOperators
@@ -135,4 +135,4 @@ theorem integral_sqrt_density_error (g : ℝ → ℝ) (hg : ContinuousOn g (Set.
     hpoint
   simpa only [F, μ, intervalIntegral.integral_of_le zero_le_one, integral_const_mul] using sum
 
-end CubeTriangle
+end RandomTriangle

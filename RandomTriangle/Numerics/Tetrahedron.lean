@@ -1,8 +1,8 @@
 module
 
-public import CubeTriangle.Numerics.SectionAlgebra
-public import CubeTriangle.Numerics.Polytope.Hull
-meta import CubeTriangle.Numerics.SectionAlgebra
+public import RandomTriangle.Numerics.SectionAlgebra
+public import RandomTriangle.Numerics.Polytope.Hull
+meta import RandomTriangle.Numerics.SectionAlgebra
 
 public section
 
@@ -14,7 +14,7 @@ coordinate tetrahedron benchmarks in `scripts/TetrahedronCertificate.lean`. The
 geometric reduction and analytic error estimates are given in the manuscripts.
 -/
 
-namespace CubeTriangle.TetrahedronNumerics
+namespace RandomTriangle.TetrahedronNumerics
 
 /-- The integrated middle-slab polynomial in the elementary symmetric functions. -/
 private def middle (a b : Rat) : Rat :=
@@ -27,7 +27,7 @@ private def middle (a b : Rat) : Rat :=
 
 /-- Direct degree-ten integration of the quadrilateral determinant. -/
 private def middleDirect (a b : Rat) : Rat :=
-  CubeTriangle.SectionAlgebra.quadrature fun r =>
+  RandomTriangle.SectionAlgebra.quadrature fun r =>
     let t := 1-r
     let x := 1-a*r
     let y := 1-b*t
@@ -222,4 +222,4 @@ def arbitraryMean (tet : Tet) (target : Rat) : Except String Bounds := do
   let err := plan.quadratureError
   return (max 0 (total/scale-err), (total+4)/scale+err)
 
-end CubeTriangle.TetrahedronNumerics
+end RandomTriangle.TetrahedronNumerics

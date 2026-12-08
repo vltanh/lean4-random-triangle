@@ -11,7 +11,7 @@ variable S. The law of S is exactly determined by the first n moments of X. Its 
 CDF at k is decreasing in X. Comparing its value at the threshold to its expectation
 therefore gives one upper and one lower bound on the desired probability. -/
 
-namespace CubeTriangle.PolytopeDistribution
+namespace RandomTriangle.PolytopeDistribution
 
 /-- Binomial coefficient by the integral recurrence
 C(n,j+1) = C(n,j) (n-j)/(j+1). Symmetry halves the maximum loop length. -/
@@ -102,4 +102,4 @@ def convexCDFBounds (moments : Array Rat) (squaredBound areaThreshold volume : R
   let error := lipschitz * (scale : Rat) / (2*lowerRoot : Nat)
   return (max genericLo (max t lower), min genericHi (min (lipschitz*t) (lower+error)))
 
-end CubeTriangle.PolytopeDistribution
+end RandomTriangle.PolytopeDistribution

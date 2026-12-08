@@ -13,7 +13,7 @@ The two triangles with a common diagonal from the origin to (a,b) give
 explicit iterated-integral formulas for the six raw moments of a section.
 The determinant of their moment matrix depends only on a+b and ab.
 -/
-namespace CubeTriangle.Tetrahedron
+namespace RandomTriangle.Tetrahedron
 
 open MeasureTheory Matrix
 
@@ -161,4 +161,4 @@ theorem rightSectionAtThirds_value : rightSectionAtThirds = 1613/127733760 := by
   norm_num
 
 end
-end CubeTriangle.Tetrahedron
+end RandomTriangle.Tetrahedron

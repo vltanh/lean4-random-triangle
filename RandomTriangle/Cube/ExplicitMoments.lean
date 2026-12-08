@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.Geometry.Area
-public import CubeTriangle.Cube.Moments
+public import RandomTriangle.Geometry.Area
+public import RandomTriangle.Cube.Moments
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Tactic.FinCases
 
@@ -11,7 +11,7 @@ public section
 
 open MeasureTheory
 open scoped BigOperators
-namespace CubeTriangle
+namespace RandomTriangle
 
 /-- Exponents of the Cartesian coordinates of vertices A, B and C. Fixed fields keep
 the closed rational calculations small during kernel replay. -/
@@ -257,4 +257,4 @@ theorem fourth_area_moment :
   rw [integral_const_mul, formula_integral, fourth_check]
   norm_num
 
-end CubeTriangle
+end RandomTriangle

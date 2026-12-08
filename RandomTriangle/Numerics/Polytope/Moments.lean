@@ -1,6 +1,6 @@
 module
 
-public import CubeTriangle.Numerics.Polytope.Hull
+public import RandomTriangle.Numerics.Polytope.Hull
 public import Std.Data.HashMap
 
 public section
@@ -11,9 +11,9 @@ The coefficients of the product of four reciprocal linear forms give all coordin
 of one uniform tetrahedral point. Independence then evaluates a sparse integer polynomial
 in three copies of those coordinates. All operations use exact arithmetic. -/
 
-namespace CubeTriangle.PolytopeMoments
+namespace RandomTriangle.PolytopeMoments
 
-open CubeTriangle.PolytopeGeometry
+open RandomTriangle.PolytopeGeometry
 
 private abbrev Polynomial := Std.HashMap Nat Int
 
@@ -157,4 +157,4 @@ def evenMoments (tets : Array Tet) (maxOrder : Nat) : Except String (Array Rat) 
 def evenMoment (tets : Array Tet) (j : Nat) : Except String Rat := do
   return (← evenMoments tets j)[j]!
 
-end CubeTriangle.PolytopeMoments
+end RandomTriangle.PolytopeMoments

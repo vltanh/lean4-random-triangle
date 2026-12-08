@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.Numerics.Polytope.Sections
-public import CubeTriangle.Numerics.Polytope.SlopeCells
+public import RandomTriangle.Numerics.Polytope.Sections
+public import RandomTriangle.Numerics.Polytope.SlopeCells
 
 public section
 
@@ -9,7 +9,7 @@ public section
 The rational mode checks polynomial exactness and positive weights and encloses the radical
 at each node. The complex continuation and the analytic error estimates are proved on paper. -/
 
-namespace CubeTriangle.PolytopeCubature
+namespace RandomTriangle.PolytopeCubature
 
 open PolytopeGeometry PolytopeSections SlopeCells
 
@@ -330,4 +330,4 @@ def certified (vs : Array Point) (volume target : Rat) : Except String (Rat × R
   return (max 0 (total/cfg.scale-cfg.analyticError),
     (total+cfg.sectors)/cfg.scale+cfg.analyticError)
 
-end CubeTriangle.PolytopeCubature
+end RandomTriangle.PolytopeCubature

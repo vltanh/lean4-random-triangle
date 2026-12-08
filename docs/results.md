@@ -7,7 +7,7 @@ Take three independent uniform points in the specified body. Their straight-line
 | Result | What is established | Proof |
 |---|---|---|
 | Every algebraic three-polytope | All even moments are algebraic. They are rational for rational vertices. Every odd moment has a finite evaluation in algebraic numbers, logarithms, products of logarithms and classical dilogarithms of algebraic arguments. For each fixed polytope, one number field and one finite list of constants suffice for **all** moment orders. In particular, its nonnegative integer moments span a finite-dimensional vector space over $\mathbb Q$. | [Moment theorem and fixed-polytope corollary](paper/main.pdf) |
-| Shape comparisons | Among parallelepipeds of prescribed volume, the cube uniquely minimizes mean triangle area up to congruence. Among tetrahedra of prescribed volume, the regular tetrahedron uniquely minimizes it. Two-sided bounds use the arithmetic mean and root-mean-square of the three pairwise products of the singular values of the affine map from the reference shape. | [Manuscript](paper/main.pdf) · [Lean rectangular-box bounds and equality condition](../CubeTriangle/Cube/Boxes.lean) |
+| Shape comparisons | Among parallelepipeds of prescribed volume, the cube uniquely minimizes mean triangle area up to congruence. Among tetrahedra of prescribed volume, the regular tetrahedron uniquely minimizes it. Two-sided bounds use the arithmetic mean and root-mean-square of the three pairwise products of the singular values of the affine map from the reference shape. | [Manuscript](paper/main.pdf) · [Lean rectangular-box bounds and equality condition](../RandomTriangle/Cube/Boxes.lean) |
 
 The moment theorem also treats independent points drawn from distinct algebraic polytopes with algebraic-coefficient polynomial probability densities, or triangles with one prescribed algebraic vertex. For rational vertices, the algebraic arguments of the special functions can be constructed with straightedge and compass. [Extensions following the fixed-polytope corollary](paper/sections/polytope-moments.tex)
 
@@ -23,11 +23,11 @@ For the unit cube the small-area coefficient and the asymptotic error $R_N$ of t
 
 $$g(0)=12\pi\left[2\log\big((2+\sqrt3)(1+\sqrt2)\big)-2\pi/3+\tfrac25(1+\sqrt2-2\sqrt3)\right],\qquad R_N\sim\frac{2g(0)}{3\sqrt\pi}\,N^{-3/2}.$$
 
-The manuscript proves the specialization to the cube, including the geometric density formula. Lean proves the finite mean-series inequality for a continuous bounded density. [Asymptotic proof](paper/main.pdf) · [Lean inequality](../CubeTriangle/Probability/DensityTail.lean)
+The manuscript proves the specialization to the cube, including the geometric density formula. Lean proves the finite mean-series inequality for a continuous bounded density. [Asymptotic proof](paper/main.pdf) · [Lean inequality](../RandomTriangle/Probability/DensityTail.lean)
 
 ## Algorithms and numerical results
 
-From $n$ even moments, the algorithm gives simultaneous CDF bounds of uniform width $O_K(n^{-1/2})$. It bounds an odd moment of order $2j+1$ using even moments through order $2j+2n$, with error $O_{K,j}(n^{-j-3/2})$. A bounded nonnegative area law is uniquely determined by all its even moments. The determinacy theorem and the basic binomial CDF inequality have Lean proofs. The quantitative geometric bounds have manuscript proofs. [Reconstruction](paper/main.pdf) · [Determinacy](../CubeTriangle/Probability/EvenMomentDeterminacy.lean) · [Binomial bound](../CubeTriangle/Probability/BinomialCDF.lean)
+From $n$ even moments, the algorithm gives simultaneous CDF bounds of uniform width $O_K(n^{-1/2})$. It bounds an odd moment of order $2j+1$ using even moments through order $2j+2n$, with error $O_{K,j}(n^{-j-3/2})$. A bounded nonnegative area law is uniquely determined by all its even moments. The determinacy theorem and the basic binomial CDF inequality have Lean proofs. The quantitative geometric bounds have manuscript proofs. [Reconstruction](paper/main.pdf) · [Determinacy](../RandomTriangle/Probability/EvenMomentDeterminacy.lean) · [Binomial bound](../RandomTriangle/Probability/BinomialCDF.lean)
 
 For a rational three-polytope triangulated into $t$ tetrahedra, the first $j$ even moments can be computed in $O(tj^3+j^{10})$ exact arithmetic operations after constructing the hull. For fixed $K$, the general certified mean rule uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations for interval width $\varepsilon$. These counts exclude bit growth of exact operands. Specialized section formulas cover cubes, all tetrahedra and regular octahedra. [General algorithm](paper/sections/mean/orientation.tex) · [Tetrahedra](paper/sections/mean/tetrahedron.tex) · [Octahedron](paper/sections/mean/octahedron.tex)
 
@@ -49,10 +49,10 @@ The compared theorems give the square-root integral series and truncation bounds
 
 | Result | What is established | Proof |
 |---|---|---|
-| Unit cube | A positive rational series sums to the exact mean. Each partial sum gives a rational lower bound on the mean and comes with a computable rational upper bound. The uniform error bound after $N$ terms is $1/\sqrt{N+1}$. Also $0\le A^2\le 3/4$, $\mathbb E A^2=1/32$ and $\mathbb E A^4=11/4800$. | [Series and bounds](../CubeTriangle/Cube/Mean.lean) · [Even moments](../CubeTriangle/Cube/ExplicitMoments.lean) |
+| Unit cube | A positive rational series sums to the exact mean. Each partial sum gives a rational lower bound on the mean and comes with a computable rational upper bound. The uniform error bound after $N$ terms is $1/\sqrt{N+1}$. Also $0\le A^2\le 3/4$, $\mathbb E A^2=1/32$ and $\mathbb E A^4=11/4800$. | [Series and bounds](../RandomTriangle/Cube/Mean.lean) · [Even moments](../RandomTriangle/Cube/ExplicitMoments.lean) |
 | Faster cube evaluation | A second series converges geometrically. Its orientation moments lie in $\mathbb Q+\mathbb Q\pi^2$. A finite endpoint rule expresses the mean in logarithms, products of two logarithms and classical dilogarithms over $\mathbb Q(i,\sqrt2,\sqrt3)$. | [Manuscript](paper/main.pdf) |
 
-For the cube series put $P=A^2$, $c_n=4^{-n}\binom{2n}{n}$, and define $C$ by linearity from $C(u^\alpha)=\prod_{i=1}^{9}(1+\alpha_i)^{-1}$. Then $\mathbb E[A]=\sum_{n\ge0}c_n C(P(1-P)^n)$. The area polynomial is one quarter the squared norm of the edge cross product. [Definition and geometric identity](../CubeTriangle/Geometry/CrossProduct.lean)
+For the cube series put $P=A^2$, $c_n=4^{-n}\binom{2n}{n}$, and define $C$ by linearity from $C(u^\alpha)=\prod_{i=1}^{9}(1+\alpha_i)^{-1}$. Then $\mathbb E[A]=\sum_{n\ge0}c_n C(P(1-P)^n)$. The area polynomial is one quarter the squared norm of the edge cross product. [Definition and geometric identity](../RandomTriangle/Geometry/CrossProduct.lean)
 
 ## Prior work and classical comparisons
 

@@ -1,17 +1,17 @@
 module
 
 public import Lean.Data.Json
-public import CubeTriangle.Numerics.Cube
-public import CubeTriangle.Numerics.Polytope.Enclosures
-public import CubeTriangle.Numerics.Polytope.Distribution
-public import CubeTriangle.Numerics.Polytope.Cubature
-public import CubeTriangle.Numerics.Octahedron
-public import CubeTriangle.Numerics.Tetrahedron
+public import RandomTriangle.Numerics.Cube
+public import RandomTriangle.Numerics.Polytope.Enclosures
+public import RandomTriangle.Numerics.Polytope.Distribution
+public import RandomTriangle.Numerics.Polytope.Cubature
+public import RandomTriangle.Numerics.Octahedron
+public import RandomTriangle.Numerics.Tetrahedron
 
 public section
 
 /-! Command-line evaluator for triangles in the convex hull of rational 3D points. -/
-namespace CubeTriangle.PolytopeCLI
+namespace RandomTriangle.PolytopeCLI
 
 open Lean PolytopeGeometry
 
@@ -216,6 +216,6 @@ def run (args : List String) : IO UInt32 := do
     IO.eprintln e.toString
     return 1
 
-end CubeTriangle.PolytopeCLI
+end RandomTriangle.PolytopeCLI
 
-def main := CubeTriangle.PolytopeCLI.run
+def main := RandomTriangle.PolytopeCLI.run

@@ -6,7 +6,7 @@ public section
 
 /-! Exact tetrahedralization of the convex hull of finite rational points in three dimensions. -/
 
-namespace CubeTriangle.PolytopeGeometry
+namespace RandomTriangle.PolytopeGeometry
 
 structure Point where
   x : Rat
@@ -143,4 +143,4 @@ def cubeEdgeSquared? (vs : Array Point) : Option Rat := do
   guard ([add u v, add v w, add w u, add (add u v) w].all diffs.contains)
   return side
 
-end CubeTriangle.PolytopeGeometry
+end RandomTriangle.PolytopeGeometry

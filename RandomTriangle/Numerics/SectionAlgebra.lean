@@ -14,7 +14,7 @@ at most 11. Each raw moment of bidegree (i,j) has degree at most i+j+2 in
 The 12 distinct values in each coordinate therefore determine each entire
 bivariate polynomial. The two grids below lie strictly inside their chambers.
 -/
-namespace CubeTriangle.SectionAlgebra
+namespace RandomTriangle.SectionAlgebra
 
 def corrections : List (Nat × Nat × Int) :=
   [(11, 5, 40), (10, 5, 110), (9, 5, 110), (9, 4, -440), (8, 4, -693),
@@ -94,4 +94,4 @@ def checkSectionPolynomials (denominator : Nat := 100) : Bool := Id.run do
         if integratedSection p q != clearedFormula p q then return false
   return true
 
-end CubeTriangle.SectionAlgebra
+end RandomTriangle.SectionAlgebra

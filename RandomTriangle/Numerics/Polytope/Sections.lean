@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.Numerics.Polytope.Hull
-public import CubeTriangle.Numerics.SectionAlgebra
+public import RandomTriangle.Numerics.Polytope.Hull
+public import RandomTriangle.Numerics.SectionAlgebra
 
 public section
 
@@ -9,7 +9,7 @@ public section
 A chamber description records which edges form each projected section polygon.
 All subsequent evaluations in the open chamber use only rational arithmetic. -/
 
-namespace CubeTriangle.PolytopeSections
+namespace RandomTriangle.PolytopeSections
 
 open PolytopeGeometry
 
@@ -176,4 +176,4 @@ def integratedDet (cell : Prepared) (p q : Rat) : Rat := Id.run do
     total := total + (high-low) * value / ((10*d)^10 : Nat)
   return total/13824
 
-end CubeTriangle.PolytopeSections
+end RandomTriangle.PolytopeSections

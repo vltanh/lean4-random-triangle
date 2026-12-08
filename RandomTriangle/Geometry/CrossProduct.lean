@@ -1,6 +1,6 @@
 module
 
-public import CubeTriangle.Geometry.Area
+public import RandomTriangle.Geometry.Area
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 
 @[expose] public section
@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 
 noncomputable section
 open Matrix
-namespace CubeTriangle
+namespace RandomTriangle
 
 /-- Read one of the three vertices from the nine sample coordinates. -/
 def vertex (x : Fin 9 → ℝ) (v i : Fin 3) : ℝ :=
@@ -36,4 +36,4 @@ theorem triangleArea_eq_sine (x : Fin 9 → ℝ) :
   dsimp only
   rw [triangleArea_eq_cross_norm, InnerProductGeometry.norm_toLp_symm_crossProduct]
 
-end CubeTriangle
+end RandomTriangle

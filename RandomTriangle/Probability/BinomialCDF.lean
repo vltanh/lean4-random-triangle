@@ -10,7 +10,7 @@ public section
 /-! A distribution-function bound from the binomial cumulative polynomial.
 The recursion conditions on the last Bernoulli trial. The index j denotes S < j. -/
 
-namespace CubeTriangle.PolytopeDistribution
+namespace RandomTriangle.PolytopeDistribution
 
 open MeasureTheory Set
 
@@ -108,4 +108,4 @@ theorem binomial_cdf_enclosure (μ : Measure (Icc (0 : ℝ) 1)) [IsProbabilityMe
     integral_indicator_const _ hE, integral_const] at r
   simpa [b, E, smul_eq_mul] using And.intro l r
 
-end CubeTriangle.PolytopeDistribution
+end RandomTriangle.PolytopeDistribution

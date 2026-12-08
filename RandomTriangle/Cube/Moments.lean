@@ -14,7 +14,7 @@ open scoped BigOperators
 
 noncomputable section
 
-namespace CubeTriangle
+namespace RandomTriangle
 
 /-- Three cube points, with the coordinates of each point stored consecutively. -/
 abbrev Sample := Fin 9 → unitInterval
@@ -69,4 +69,4 @@ theorem integral_eval_cube (p : MvPolynomial (Fin 9) ℚ) :
   simp only [integral_const_mul, integral_cube_monomial, cubeMoment, map_sum, map_mul, map_prod,
     map_inv₀, map_add, map_natCast, map_one]
 
-end CubeTriangle
+end RandomTriangle

@@ -20,7 +20,7 @@ Entries `0,1,2`, `3,4,5`, and `6,7,8` are the three Cartesian vertices.
 The three determinants below are the coordinates of their edge cross product.
 -/
 
-namespace CubeTriangle
+namespace RandomTriangle
 
 open Set MvPolynomial
 
@@ -127,4 +127,4 @@ theorem triangleArea_sq (x : Fin 9 → ℝ) : triangleArea x ^ 2 = areaSq x :=
 
 end
 
-end CubeTriangle
+end RandomTriangle

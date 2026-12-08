@@ -1,8 +1,8 @@
 module
 
-public import CubeTriangle.Geometry.Area
-public import CubeTriangle.Cube.Moments
-public import CubeTriangle.Probability.SqrtSeriesTail
+public import RandomTriangle.Geometry.Area
+public import RandomTriangle.Cube.Moments
+public import RandomTriangle.Probability.SqrtSeriesTail
 
 @[expose] public section
 
@@ -12,7 +12,7 @@ open MeasureTheory
 open scoped BigOperators
 
 noncomputable section
-namespace CubeTriangle
+namespace RandomTriangle
 
 /-- The mean with respect to nine independent uniform coordinates. -/
 def meanArea : ℝ := ∫ x : Sample, triangleArea (fun i => (x i : ℝ)) ∂cubeMeasure
@@ -100,4 +100,4 @@ theorem meanArea_error_le (N : ℕ) :
     _ ≤ (N.centralBinom : ℝ) / 4 ^ N := mul_le_of_le_one_right (by positivity) hmoment
     _ ≤ _ := centralBinom_weight_le N
 
-end CubeTriangle
+end RandomTriangle

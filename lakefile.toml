@@ -1,7 +1,7 @@
-name = "CubeTriangle"
+name = "RandomTriangle"
 version = "0.1.0"
 testDriver = "polytopeCliTest"
-defaultTargets = ["CubeTriangle", "Palomar", "Certificates", "triangleMoments"]
+defaultTargets = ["RandomTriangle", "Palomar", "Certificates", "triangleMoments"]
 
 [[require]]
 name = "mathlib"
@@ -9,8 +9,8 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.35.0-rc2"
 
 [[lean_lib]]
-name = "CubeTriangle"
-globs = ["CubeTriangle", "CubeTriangle.+"]
+name = "RandomTriangle"
+globs = ["RandomTriangle", "RandomTriangle.+"]
 
 [[lean_lib]]
 name = "Palomar"

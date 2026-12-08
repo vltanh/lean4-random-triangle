@@ -1,12 +1,12 @@
 module
 
-public import CubeTriangle.Numerics.Polytope.Cubature
+public import RandomTriangle.Numerics.Polytope.Cubature
 
 public section
 
 /-! Symmetry-reduced mean area for the regular octahedron conv(±eᵢ).
 The coefficient identity is verified against the general section construction. -/
-namespace CubeTriangle.OctahedronCubature
+namespace RandomTriangle.OctahedronCubature
 
 open PolytopeGeometry
 
@@ -146,4 +146,4 @@ def certified (target : Rat) : Except String (Rat × Rat) := do
   let lower : Rat := (total : Rat)/(4*denom^2*cfg.scale : Nat)
   return (max 0 (lower-cfg.error), lower+3/(cfg.scale : Rat)+cfg.error)
 
-end CubeTriangle.OctahedronCubature
+end RandomTriangle.OctahedronCubature

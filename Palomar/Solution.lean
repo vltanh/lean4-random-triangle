@@ -1,13 +1,13 @@
 module
 
-public import CubeTriangle
-public import CubeTriangle.Numerics.SectionAlgebra
+public import RandomTriangle
+public import RandomTriangle.Numerics.SectionAlgebra
 
 /-! Re-export the library proofs for the declarations in `Palomar.Challenge`. -/
 
 public section
 
-namespace CubeTriangle.SectionAlgebra
+namespace RandomTriangle.SectionAlgebra
 
 /-- The rational rule at the nodes j/10 integrates monomials through degree ten. -/
 theorem quadrature_rule_monomials : ∀ k : Fin 11,
@@ -18,4 +18,4 @@ theorem quadrature_rule_monomials : ∀ k : Fin 11,
       1 / ((k.val : Rat) + 1) := by
   simpa only [quadrature, weights] using quadrature_monomials
 
-end CubeTriangle.SectionAlgebra
+end RandomTriangle.SectionAlgebra

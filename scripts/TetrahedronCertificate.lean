@@ -1,11 +1,11 @@
 module
 
-public import CubeTriangle.Numerics.Tetrahedron
-meta import CubeTriangle.Numerics.Tetrahedron
+public import RandomTriangle.Numerics.Tetrahedron
+meta import RandomTriangle.Numerics.Tetrahedron
 
 public section
 
-namespace CubeTriangle.TetrahedronNumerics
+namespace RandomTriangle.TetrahedronNumerics
 
 private def scale : Nat := 10^50
 
@@ -72,7 +72,7 @@ def runBenchmarks : IO Unit := do
     report "Coordinate tetrahedron" right 59178969212877485076139253828067627698
     IO.println "Certified 39 decimal places for both means."
 
-end CubeTriangle.TetrahedronNumerics
+end RandomTriangle.TetrahedronNumerics
 
 /-- Reproduce the two 39-place tetrahedron benchmarks. -/
-def main : IO Unit := CubeTriangle.TetrahedronNumerics.runBenchmarks
+def main : IO Unit := RandomTriangle.TetrahedronNumerics.runBenchmarks

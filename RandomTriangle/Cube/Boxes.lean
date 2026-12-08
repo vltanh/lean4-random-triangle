@@ -1,8 +1,8 @@
 module
 
-public import CubeTriangle.Cube.ExplicitMoments
-public import CubeTriangle.Cube.Mean
-public import CubeTriangle.Geometry.CrossProduct
+public import RandomTriangle.Cube.ExplicitMoments
+public import RandomTriangle.Cube.Mean
+public import RandomTriangle.Geometry.CrossProduct
 public import Mathlib.Tactic.FinCases
 
 @[expose] public section
@@ -11,7 +11,7 @@ public import Mathlib.Tactic.FinCases
 noncomputable section
 open MeasureTheory Matrix
 
-namespace CubeTriangle
+namespace RandomTriangle
 
 /-- Stretch each of the three vertices by the diagonal map with entries `a,b,c`. -/
 def boxCoordinates (a b c : ℝ) (x : Sample) (i : Fin 9) : ℝ :=
@@ -240,4 +240,4 @@ theorem boxMeanArea_surface_upper (a b c : ℝ) : boxMeanArea a b c ≤
   change I (b*c) (c*a) (a*b) ≤ _ * I 1 1 1
   linarith only [h]
 
-end CubeTriangle
+end RandomTriangle

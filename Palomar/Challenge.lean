@@ -30,7 +30,7 @@ open MeasureTheory Set MvPolynomial Matrix
 open scoped BigOperators
 
 noncomputable section
-namespace CubeTriangle
+namespace RandomTriangle
 
 /-- Twice the signed area of a projected triangle. -/
 def planarDet {R : Type*} [CommRing R] (a u b v c w : R) : R :=
@@ -295,4 +295,4 @@ theorem quadrature_rule_monomials : ∀ k : Fin 11,
 
 end SectionAlgebra
 
-end CubeTriangle
+end RandomTriangle

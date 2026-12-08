@@ -1,14 +1,14 @@
 module
 
-public import CubeTriangle.Numerics.Polytope.Moments
-public import CubeTriangle.Numerics.Polytope.Distribution
+public import RandomTriangle.Numerics.Polytope.Moments
+public import RandomTriangle.Numerics.Polytope.Distribution
 
 public section
 
 /-! Rational enclosures of odd moments from exact even moments. All polynomial
 coefficients and node values are rational. The error proofs are in the paper. -/
 
-namespace CubeTriangle.PolytopeEnclosure
+namespace RandomTriangle.PolytopeEnclosure
 
 open PolytopeGeometry
 
@@ -198,4 +198,4 @@ def convexOddBounds (raw : Array Rat) (bound volume : Rat) (j degree : Nat) :
   let (binLo,binHi) := densitySeries raw bound volume j degree
   return (max binLo (max lo (factor*mixLo)), min binHi (min hi (factor*mixHi)))
 
-end CubeTriangle.PolytopeEnclosure
+end RandomTriangle.PolytopeEnclosure

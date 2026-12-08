@@ -1,31 +1,31 @@
 module
 
 public meta import Lean.Elab.Command
-import all CubeTriangle
-import all CubeTriangle.Cube.Boxes
-import all CubeTriangle.Cube.ExplicitMoments
-import all CubeTriangle.Cube.Mean
-import all CubeTriangle.Cube.Moments
-import all CubeTriangle.Geometry.Area
-import all CubeTriangle.Geometry.CrossProduct
-import all CubeTriangle.Geometry.Stereographic
-import all CubeTriangle.Geometry.TetrahedronSection
-import all CubeTriangle.Numerics.Cube
-import all CubeTriangle.Numerics.Octahedron
-import all CubeTriangle.Numerics.Polytope.Cubature
-import all CubeTriangle.Numerics.Polytope.Distribution
-import all CubeTriangle.Numerics.Polytope.Enclosures
-import all CubeTriangle.Numerics.Polytope.Hull
-import all CubeTriangle.Numerics.Polytope.Moments
-import all CubeTriangle.Numerics.Polytope.Sections
-import all CubeTriangle.Numerics.Polytope.SlopeCells
-import all CubeTriangle.Numerics.SectionAlgebra
-import all CubeTriangle.Numerics.Tetrahedron
-import all CubeTriangle.Probability.BinomialCDF
-import all CubeTriangle.Probability.DensityTail
-import all CubeTriangle.Probability.EvenMomentDeterminacy
-import all CubeTriangle.Probability.SqrtSeries
-import all CubeTriangle.Probability.SqrtSeriesTail
+import all RandomTriangle
+import all RandomTriangle.Cube.Boxes
+import all RandomTriangle.Cube.ExplicitMoments
+import all RandomTriangle.Cube.Mean
+import all RandomTriangle.Cube.Moments
+import all RandomTriangle.Geometry.Area
+import all RandomTriangle.Geometry.CrossProduct
+import all RandomTriangle.Geometry.Stereographic
+import all RandomTriangle.Geometry.TetrahedronSection
+import all RandomTriangle.Numerics.Cube
+import all RandomTriangle.Numerics.Octahedron
+import all RandomTriangle.Numerics.Polytope.Cubature
+import all RandomTriangle.Numerics.Polytope.Distribution
+import all RandomTriangle.Numerics.Polytope.Enclosures
+import all RandomTriangle.Numerics.Polytope.Hull
+import all RandomTriangle.Numerics.Polytope.Moments
+import all RandomTriangle.Numerics.Polytope.Sections
+import all RandomTriangle.Numerics.Polytope.SlopeCells
+import all RandomTriangle.Numerics.SectionAlgebra
+import all RandomTriangle.Numerics.Tetrahedron
+import all RandomTriangle.Probability.BinomialCDF
+import all RandomTriangle.Probability.DensityTail
+import all RandomTriangle.Probability.EvenMomentDeterminacy
+import all RandomTriangle.Probability.SqrtSeries
+import all RandomTriangle.Probability.SqrtSeriesTail
 import all Palomar.Solution
 
 /-! Check the axioms of the triangle-area library, including private declarations. -/
@@ -37,7 +37,7 @@ elab "#audit_triangle" : command => do
   let permitted := [``propext, ``Classical.choice, ``Quot.sound]
   let mut violations : Array String := #[]
   for name in env.header.moduleNames, data in env.header.moduleData do
-    if (`CubeTriangle).isPrefixOf name || name == `Palomar.Solution then
+    if (`RandomTriangle).isPrefixOf name || name == `Palomar.Solution then
       for decl in data.constNames do
         let axioms ← liftCoreM <| collectAxioms decl
         let unexpected := axioms.filter (!permitted.contains ·)

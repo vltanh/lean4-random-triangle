@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.Numerics.SectionAlgebra
-meta import CubeTriangle.Numerics.SectionAlgebra
+public import RandomTriangle.Numerics.SectionAlgebra
+meta import RandomTriangle.Numerics.SectionAlgebra
 
 public section
 
@@ -14,7 +14,7 @@ series is in the paper. The Palomar solution proves the rational series for
 the cube mean independently, and does not import this executable.
 -/
 
-namespace CubeTriangle.Numerics
+namespace RandomTriangle.Numerics
 
 /-- A coefficient written as `rational + zeta * ζ(2)`. -/
 structure Moment where
@@ -22,7 +22,7 @@ structure Moment where
   zeta : Rat
   deriving Inhabited, BEq, Repr
 
-open CubeTriangle.SectionAlgebra (corrections basePolynomial)
+open RandomTriangle.SectionAlgebra (corrections basePolynomial)
 
 private def factorial (n : Nat) : Nat :=
   (List.range n).foldl (fun value i => value * (i+1)) 1
@@ -174,4 +174,4 @@ def display (N : Nat) : IO Unit := do
         throw (IO.userError "39-place enclosure check failed")
       IO.println "The enclosure gives 39 decimal places."
 
-end CubeTriangle.Numerics
+end RandomTriangle.Numerics

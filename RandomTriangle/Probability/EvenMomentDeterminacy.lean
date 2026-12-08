@@ -11,7 +11,7 @@ public section
 
 /-! Bounded nonnegative random areas are determined by their even moments. -/
 
-namespace CubeTriangle
+namespace RandomTriangle
 
 open MeasureTheory Set
 
@@ -67,4 +67,4 @@ theorem areaLaw_eq_of_even_moments (s : ℝ) (hs : 0 ≤ s)
   change d ≤ _ at triangle
   linarith
 
-end CubeTriangle
+end RandomTriangle

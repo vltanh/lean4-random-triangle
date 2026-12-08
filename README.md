@@ -78,9 +78,9 @@ asymptotic. Weisstein records a numerical estimate for the unit cube.
 
 ## Layout and verification
 
-The Lean library groups geometry, cube results, probability and numerics by
-subject. The [layout guide](docs/layout.md) points to the library modules,
-calculators, manuscript, and Palomar entry points.
+[RandomTriangle.lean](RandomTriangle.lean) exports the main proofs. The
+[layout guide](docs/layout.md) points to the library modules, calculators,
+manuscript, and Palomar entry points.
 
 ```sh
 lake exe cache get

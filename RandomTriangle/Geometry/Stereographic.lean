@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Ring
 
 /-! Denominators in the stereographic calculation for a polytope orientation chamber. -/
 
-namespace CubeTriangle.Polytope
+namespace RandomTriangle.Polytope
 
 open Complex
 open scoped ComplexConjugate
@@ -38,4 +38,4 @@ theorem lineForm_segment_ne_zero {c t : ℝ} (a z : ℂ) (hc : 0 < c)
   rw [hzero, Complex.zero_re, mul_zero] at h
   linarith
 
-end CubeTriangle.Polytope
+end RandomTriangle.Polytope

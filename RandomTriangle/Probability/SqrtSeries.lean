@@ -14,7 +14,7 @@ public section
 open MeasureTheory
 open scoped ENNReal NNReal
 
-namespace CubeTriangle
+namespace RandomTriangle
 
 /-- The generalized binomial coefficients at exponent one half. -/
 private theorem halfCoefficient (n : ℕ) :
@@ -188,4 +188,4 @@ theorem integral_sqrt_bounds {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
   rw [hinter] at hlow
   simpa only [U, integral_const_mul, weight] using And.intro hlow hhigh
 
-end CubeTriangle
+end RandomTriangle
