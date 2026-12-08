@@ -62,7 +62,7 @@ The compared theorems give the square-root integral series and truncation bounds
 
 ## Prior work and classical comparisons
 
-Reichenwallner surveys known three-dimensional means and gives bounds for a tetrahedron. Beck lists the cube's first area moment among the unknown values in his 2025 survey. [Reichenwallner, §2](https://doi.org/10.1007/s00605-017-1077-3) · [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=40)
+Beck's 2025 thesis reports that exact mean triangle areas in dimension three and higher were known only for balls. Reichenwallner gives polynomial moment bounds for the mean in a tetrahedron. [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=39) · [Reichenwallner, §2](https://doi.org/10.1007/s00605-017-1077-3)
 
 The mean in the unit square is $11/144$. For radius one the means are $35/(48\pi)$ in the disk, $3/(2\pi)$ on the circle, $9\pi/77$ in the ball, and $\pi/5$ on the sphere in three dimensions. Circle and sphere here use uniform boundary points joined by straight chords. Planar area-density monotonicity also predates this project. [Square](https://mathworld.wolfram.com/SquareTrianglePicking.html) · [Disk](https://mathworld.wolfram.com/DiskTrianglePicking.html) · [Circle](https://mathworld.wolfram.com/CircleTrianglePicking.html) · [Ball, Buchta–Müller](https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/random-polytopes-in-a-ball/35C9530881B0C052B51A8F38E0B88FF0) · [Sphere, Akopyan–Edelsbrunner–Nikitenko, Thm. 9](https://pub.ista.ac.at/~edels/Papers/2021-J-05-RandomTriangle.pdf) · [Planar density, Fabila-Monroy–Huemer–Mitsche, Lemma 2.2](https://doi.org/10.1556/SSCMATH.52.2015.1.1301)
 

@@ -3,11 +3,17 @@ version: "v0.4"
 project:
   name: "Random triangle areas in convex polytopes"
   description: >-
-    The manuscript evaluates all nonnegative integer moments of the area of a triangle
-    with independent volume-uniform vertices in a convex three-polytope with algebraic
-    vertices. Even moments are algebraic.
-    Odd moments use logarithms and dilogarithms, with a fixed finite set of special
-    values per polytope. For convex bodies in dimension d at least two, the
+    Can the mean area of a triangle with independent volume-uniform vertices
+    in a solid convex three-dimensional polytope be evaluated exactly?
+    Beck's 2025 thesis reports that exact means in dimension three and higher
+    were known only for balls. The manuscript gives a finite exact evaluation
+    for every full-dimensional convex three-polytope with algebraic vertices.
+    The mean and all odd integer moments use algebraic numbers, logarithms,
+    products of logarithms and dilogarithms at algebraic arguments. A fixed
+    finite set of special values suffices per polytope.
+
+
+    Even moments are algebraic. For convex bodies in dimension d at least two, the
     (d minus one)st power of area has a continuous nonincreasing density with an
     explicit value at zero. For rational three-polytopes the algorithms compute
     exact even moments and certify odd moments, cumulative probabilities and the mean.
@@ -58,11 +64,11 @@ sources:
     note: "Poses the sampling problem and records a numerical estimate."
   - title: "Random polytopes"
     authors: ["Dominik Beck"]
-    id: "https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf"
+    id: "https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=39"
     location: "Charles University, 2025, section 1.2.2, page 29"
     type: "other"
     relationship: "background"
-    note: "Prior status of first-order metric moments of triangle area."
+    note: "Reports that exact mean triangle areas in dimension three and higher were known only for balls."
 related_formalizations: []
 status:
   scope: >-

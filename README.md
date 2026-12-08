@@ -2,10 +2,19 @@
 
 [![Lean Action CI](https://github.com/vltanh/lean4-random-triangle/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-random-triangle/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-What can we compute about the area $A$ of a triangle whose vertices are
-independent uniform points in a solid polytope? The moment formulas describe
-which constants arise in exact answers. For rational vertices, they also give a
-way to compute the area distribution. [Manuscript](docs/paper/main.pdf)
+## The open question
+
+**Can the mean area of a triangle formed by three independent volume-uniform
+points in a solid convex three-dimensional polytope be evaluated exactly?**
+
+Beck's 2025 thesis reports that exact mean triangle areas in dimension three
+and higher were known only for balls. [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=39)
+
+The manuscript gives a finite exact evaluation for every full-dimensional
+convex three-polytope with algebraic vertices. The mean is an algebraic linear
+combination of $1$, logarithms, products of logarithms, and dilogarithms at
+algebraic arguments. For the solid unit cube, Lean proves an exact rational
+series with truncation bounds. [Manuscript](docs/paper/main.pdf) · [Lean proof of the cube mean](RandomTriangle/Cube/Mean.lean)
 
 ## Try the C++ evaluator
 
@@ -157,11 +166,11 @@ analysis for the vertex algorithms. [Formalization metadata](Palomar/formalizati
 
 ## Prior work
 
-Reichenwallner studies triangle-area moments in a tetrahedron and Beck surveys
-metric moments of random simplices. Fabila-Monroy, Huemer and Mitsche give the
-planar density at zero, and Grimmett and Janson obtain the planar small-area
-asymptotic. Weisstein records a numerical estimate for the unit cube.
-[Reichenwallner](https://doi.org/10.1007/s00605-017-1077-3) · [Beck](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=40) · [Fabila-Monroy, Huemer and Mitsche](https://doi.org/10.1556/SSCMATH.52.2015.1.1301) · [Grimmett and Janson](https://arxiv.org/abs/math/0208044) · [MathWorld](https://mathworld.wolfram.com/CubeTrianglePicking.html)
+Reichenwallner studies triangle-area moments in a tetrahedron. Fabila-Monroy,
+Huemer and Mitsche give the planar density at zero, and Grimmett and Janson
+obtain the planar small-area asymptotic. Weisstein records a numerical
+estimate for the unit cube.
+[Reichenwallner](https://doi.org/10.1007/s00605-017-1077-3) · [Fabila-Monroy, Huemer and Mitsche](https://doi.org/10.1556/SSCMATH.52.2015.1.1301) · [Grimmett and Janson](https://arxiv.org/abs/math/0208044) · [MathWorld](https://mathworld.wolfram.com/CubeTrianglePicking.html)
 
 ## Layout and verification
 
