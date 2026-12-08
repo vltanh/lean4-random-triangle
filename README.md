@@ -2,23 +2,21 @@
 
 Three points sampled independently and uniformly from the solid unit cube span a Euclidean triangle of mean area **0.151076027132377761877644836188464828565…**. An exact series with rational terms and rigorous truncation bounds is proved in Lean. A separate plane-section calculation certifies the displayed 39 decimal places. [Cube proof](paper/cube_triangle_area.pdf)
 
-The `triangleMoments` executable takes the vertices of any full-dimensional rational convex polytope in three dimensions. It computes exact even moments, bounds on odd moments and on cumulative probabilities, and mean-area intervals of prescribed absolute width. [Algorithm and error bounds](paper/area_algorithm.pdf) · [Lean command-line implementation](PolytopeNumerics.lean)
+The standalone C++17 program takes the vertices of any full-dimensional rational convex polytope in three dimensions. It computes exact even moments, intervals for odd moments and cumulative probabilities, and a mean-area interval of prescribed width. The Lean implementation also runs independently. [C++ guide](cpp/README.md) · [Results and open questions](docs/RESULTS.md) · [Algorithm and error bounds](paper/area_algorithm.pdf)
 
 ## Compute from vertices
 
-With the pinned Lean toolchain installed, build the executable and try the cube, an octahedron and a scalene tetrahedron.
+Build with a C++17 compiler, Make and the GMP C++ development library. From the repository root, run
 
 ```sh
-lake exe cache get
-lake build triangleMoments
-lake exe triangleMoments examples/unit-cube.json certify 1e-39
-lake exe triangleMoments examples/octahedron.json even 4
-lake exe triangleMoments examples/octahedron.json mean 8
-lake exe triangleMoments examples/scalene-tetrahedron.json plan 1/10000
-lake exe triangleMoments examples/scalene-tetrahedron.json certify 1/10000
+make -C cpp
+cpp/build/triangle-moments examples/unit-cube.json certify 1e-39
+cpp/build/triangle-moments examples/octahedron.json even 4
+cpp/build/triangle-moments examples/scalene-tetrahedron.json plan 1e-14
+cpp/build/triangle-moments classical sphere
 ```
 
-The cube command certifies the mean to absolute width $10^{-39}$. The octahedron is the convex hull of the six signed coordinate unit vectors. Its fourth area moment is exactly $937/196000$. Order-eight floating quadrature gives a mean near $0.181272506$. For the scalene tetrahedron, the last two commands plan 9,604 nodes and certify an interval contained in $[0.04568479,\,0.04573430]$. The tolerance is in squared coordinate-length units.
+The first command after the build gives outward-rounded bounds for the cube mean. The octahedron command gives the exact fraction `937/196000`. The tetrahedron command reports 21,609 quadrature nodes before doing the integration. The last command gives $\pi/5$ for points sampled uniformly on the unit sphere. Both implementations accept the same vertex files and polytope commands. [Examples](examples) · [C++ implementation](cpp/main.cpp) · [Lean implementation](PolytopeNumerics.lean)
 
 | Command after the JSON filename | Result |
 |---|---|

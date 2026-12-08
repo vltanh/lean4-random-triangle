@@ -1,0 +1,58 @@
+# C++ triangle-area calculator
+
+Choose three points independently and uniformly from the **solid** convex hull of the input vertices. This program computes statistics of their triangle area by deterministic integration. All commands return JSON. The standalone executable uses C++17 and GMP for exact integers and rationals.
+
+## Build and run
+
+Install a C++17 compiler, Make, and the GMP development library with its C++ bindings (Debian/Ubuntu package `libgmp-dev`). From the repository root, run
+
+```sh
+make -C cpp
+make -C cpp test
+
+cpp/build/triangle-moments examples/unit-cube.json certify 1e-39
+cpp/build/triangle-moments examples/octahedron.json even 4
+cpp/build/triangle-moments examples/scalene-tetrahedron.json plan 1e-14
+```
+
+The cube certificate contains $0.151076027132377761877644836188464828565\ldots$. The octahedron's fourth moment is exactly $937/196000$. The tetrahedron plan chooses three panels per axis and 21,609 tensor nodes. Compiling and running the native program requires no Lean installation.
+
+To evaluate a classical mean directly, use `cpp/build/triangle-moments classical SHAPE [SIZE [TOLERANCE]]`. The result includes an exact expression in rational numbers and $\pi$, plus outward-rounded decimal bounds. The supported laws are the square interior, disk interior, circle circumference, ball interior and sphere surface. The square takes its side length and the others take a radius. The defaults are unit size and absolute width $10^{-18}$. For example, `classical circle 2` gives $6/\pi$. [Classical results and sources](../docs/RESULTS.md)
+
+## Inputs and outputs
+
+Use a JSON array of coordinate triples or an object with a `vertices` array. Integers, decimals and scientific notation are parsed exactly in base ten. Quote fractions, for example `"1/3"`. Coordinates are in length units. The tolerance for a mean and the cutoff for a cumulative probability are in area units. Vertex order, repeats and additional points inside the hull do not change the answer. A coplanar hull is rejected. [Example solids](../examples)
+
+| Command after the file | Output |
+|---|---|
+| `even 4` | Exact rational value of the fourth raw area moment. Any nonnegative even order is supported subject to available resources. |
+| `odd 3 4` | Lower and upper bounds on the third raw moment, using even moments through order ten. The last argument is the approximation degree. |
+| `cdf 1/8 4` | Lower and upper bounds on the probability that area is at most $1/8$. Degree four uses even moments through order eight. |
+| `mean 8` | Floating-point mean estimate at angular quadrature order eight. Increasing the order can improve the estimate. |
+| `plan 1e-12` | Chosen method and series degree or quadrature node count for a mean certificate. A zero node count denotes a certificate obtained from exact moments. |
+| `certify 1e-12` | Decimal bounds calculated with outward rounding. The program checks that their difference is at most $10^{-12}$. |
+
+The certificate algorithms recognize cubes and regular octahedra in arbitrary orientations. A specialized 24-ordering formula is available for every tetrahedron. For other hulls, inexpensive moment bounds can suffice at coarse tolerances. The general angular method can require millions of exact evaluations, depending on shape and tolerance. Use `plan` to inspect the work. Higher moment orders also grow costly as the polynomial expansion gains terms. [Method and error analysis](../paper/area_algorithm.pdf)
+
+## Sample runs
+
+These elapsed times are single runs of the public command on an AMD EPYC 9V74 with GCC 14.2, GMP and `-O2`. Timings depend on the machine. Each interval below overlaps the independently computed Lean enclosure.
+
+| Input | Requested width | Elapsed | Mean rounded to 39 decimal places |
+|---|---:|---:|---|
+| Unit cube | $10^{-39}$ | 1.19 s | 0.151076027132377761877644836188464828565 |
+| Scalene tetrahedron | $10^{-42}$ | 4.90 s | 0.045697331631369670572618078914863704224 |
+| Regular octahedron, circumradius one | $10^{-42}$ | 7.90 s | 0.181272505694171368042796647993297127881 |
+
+## Source layout
+
+| Files | Responsibility |
+|---|---|
+| [main.cpp](main.cpp), [input.hpp](input.hpp) | Command selection, exact coordinate input and outward decimal output |
+| [geometry.hpp](geometry.hpp), [moments.hpp](moments.hpp) | Convex hull, tetrahedralization, rational moments, odd-moment and probability bounds |
+| [mean.hpp](mean.hpp), [cubature.hpp](cubature.hpp) | Plane sections, floating-point estimate, general certified quadrature |
+| [classical.hpp](classical.hpp), [pi.hpp](pi.hpp) | Five classical sampling laws and rational bounds for $\pi$ |
+| [cube.hpp](cube.hpp), [tetrahedron.hpp](tetrahedron.hpp), [octahedron.hpp](octahedron.hpp) | Specialized mean certificates |
+| [check.cpp](check.cpp) | Native regression tests against exact moments and previously certified values |
+
+The rigorous numerical bounds use the geometric and analytic proofs in the manuscripts. The Palomar package checks the formal theorems independently. [Research results and proof coverage](../docs/RESULTS.md)
