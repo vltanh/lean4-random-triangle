@@ -1,0 +1,80 @@
+version: "v0.4"
+project:
+  name: "Mean Euclidean area of a uniform random triangle in the unit cube"
+  description: >-
+    For three independent uniform points of the solid three-dimensional unit cube, the mean triangle
+    area is a convergent series of explicitly specified rational polynomial moments. Finite partial
+    sums have rational lower and upper bounds at every truncation degree, with an explicit uniform error bound.
+  authors: ["The-Anh Vu-Le"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["The-Anh Vu-Le"]
+classification:
+  arxiv: ["math.PR", "math.MG"]
+  msc2020: ["60D05", "52A22"]
+sources:
+  - title: "The mean area of a random triangle in the unit cube"
+    type: "original-proof"
+    relationship: "other"
+    location: "paper/cube_triangle_area.pdf, equation (1)"
+    note: "Companion manuscript. The Lean development gives the detailed binomial-series proof and a finite-degree enclosure."
+  - title: "Cube Triangle Picking"
+    authors: ["Eric W. Weisstein"]
+    id: "https://mathworld.wolfram.com/CubeTrianglePicking.html"
+    type: "reference article"
+    relationship: "background"
+    note: "Poses the sampling problem and records a numerical estimate."
+  - title: "Random polytopes"
+    authors: ["Dominik Beck"]
+    id: "https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf"
+    location: "Charles University, 2025, section 1.2.2, page 29"
+    type: "doctoral thesis"
+    relationship: "background"
+    note: "Prior status of first-order metric moments of triangle area."
+related_formalizations: []
+status:
+  scope: >-
+    The compared results identify the product-volume mean as a rational series and bound it by
+    rational quantities after any finite truncation. The paper also derives a faster section
+    formula, a 39-place enclosure, and a dilogarithm reduction. The geometric derivation of
+    the latter three claims is outside the compared declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 Astra Pro"]
+      framework: "ChatGPT"
+      tool_setup: "Lean 4, Mathlib tactics, Lake, and a separate Lean rational-arithmetic executable"
+      prompting_notes: "The maintainer selected the problem and requested a self-contained Palomar-style proof."
+  notes: >-
+    AI agents derived the formulas, drafted the manuscript and Lean files, and reviewed the
+    statement against the probability model. No human referee report is claimed.
+fidelity:
+  divergences: >-
+    The registered candidates concern the binomial series for the actual cube integral.
+    The manuscript's plane section and special-function arguments are informal. The separate
+    executable evaluates equation (4) using exact arithmetic and is not imported by the proofs.
+review:
+  status: "agent-reviewed"
+  notes: "The Challenge definitions and formal mathematical scope were compared with the manuscript."
+alignment:
+  namespace: "CubeTriangle"
+  statements:
+    - source: "Equation (1)"
+      lean: "CubeTriangle.meanArea_hasSum"
+      module: "Solution"
+      status: "proved"
+    - source: "Binomial-series truncation enclosure"
+      lean: "CubeTriangle.meanArea_bounds"
+      module: "Solution"
+      status: "proved"
+    - source: "Universal truncation error at degree N"
+      lean: "CubeTriangle.meanArea_error_le"
+      module: "Solution"
+      status: "proved"
+    - source: "Euclidean geometry of the area definition"
+      lean: "CubeTriangle.triangleArea_eq_cross_norm"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "The Lean and Mathlib communities and the Palomar template maintainers."
