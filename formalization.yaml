@@ -2,10 +2,13 @@ version: "v0.4"
 project:
   name: "Area of a uniform random triangle in a polytope"
   description: >-
-    Lean proves an exact cube mean, its truncation bounds, rectangular-box inequalities,
-    bounded-law determinacy from even moments, a binomial CDF inequality, and a finite mean-series error bound for a bounded continuous density. Lean executables
-    compute area moments, probabilities and certified means from rational three-polytope vertices.
-    The manuscripts give the geometric derivations, quadrature error bounds and sharp density limit.
+    For three independent uniform points in the solid unit cube, Lean proves that the
+    mean Euclidean triangle area equals an explicit series with rational terms and
+    gives bounds after each finite truncation. Further formal results give rectangular-box
+    inequalities, determinacy of a bounded nonnegative law from even moments, probability
+    bounds, and a bound for a square-root integral with bounded continuous density.
+    The accompanying manuscripts derive geometric integration and error formulas used
+    by the Lean and C++ programs for convex three-polytopes with rational vertices.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
   responsible_maintainers: ["The-Anh Vu-Le"]
@@ -22,13 +25,13 @@ sources:
     authors: ["Ruy Fabila-Monroy", "Clemens Huemer", "Dieter Mitsche"]
     id: "https://doi.org/10.1556/SSCMATH.52.2015.1.1301"
     location: "Proofs of Lemmas 2.2 and 2.3"
-    type: "journal article"
+    type: "paper"
     relationship: "background"
     note: "Records the decreasing planar triangle-area density and its value at zero."
   - title: "On smallest triangles"
     authors: ["Geoffrey Grimmett", "Svante Janson"]
     id: "https://arxiv.org/abs/math/0208044"
-    type: "journal article"
+    type: "paper"
     relationship: "background"
     note: "Planar small-area asymptotics for independent random points."
   - title: "Area moments of random triangles in algebraic three-dimensional polytopes"
@@ -39,7 +42,7 @@ sources:
   - title: "Moments of volumes of lower-dimensional random simplices are not monotone"
     authors: ["Benjamin Reichenwallner"]
     id: "https://doi.org/10.1007/s00605-017-1077-3"
-    type: "journal article"
+    type: "paper"
     relationship: "background"
     note: "Polynomial moment bounds for triangle area in a particular tetrahedron."
   - title: "The mean area of a random triangle in the unit cube"
@@ -50,14 +53,14 @@ sources:
   - title: "Cube Triangle Picking"
     authors: ["Eric W. Weisstein"]
     id: "https://mathworld.wolfram.com/CubeTrianglePicking.html"
-    type: "reference article"
+    type: "other"
     relationship: "background"
     note: "Poses the sampling problem and records a numerical estimate."
   - title: "Random polytopes"
     authors: ["Dominik Beck"]
     id: "https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf"
     location: "Charles University, 2025, section 1.2.2, page 29"
-    type: "doctoral thesis"
+    type: "other"
     relationship: "background"
     note: "Prior status of first-order metric moments of triangle area."
 related_formalizations: []
@@ -77,24 +80,27 @@ automation:
     - method: agent
       models: ["GPT-6 Astra Pro"]
       framework: "ChatGPT"
-      tool_setup: "Lean 4, Mathlib, Lake Comparator, exact rational algorithms in Lean, and exploratory floating quadrature"
+      tool_setup: "Lean 4, Mathlib, Lake Comparator, exact rational algorithms in Lean and C++17/GMP, and floating-point quadrature"
       prompting_notes: "The maintainer selected the problem and requested a self-contained Palomar-style proof."
   notes: >-
-    AI agents derived the formulas, drafted the manuscript and Lean files, and reviewed the
-    statement against the probability model. No human referee report is claimed.
+    AI agents derived formulas, drafted the manuscripts, wrote the Lean and C++ implementations,
+    and reviewed the statements against the probability model. The maintainer selected the
+    question and directed the extensions and implementation.
 fidelity:
   divergences: >-
     The all-polytope moment and special-value results, the geometric cubature formulas and their
     error analyses, the density theorem and cube truncation asymptotic, the CDF convergence rate,
     and the sheared-parallelepiped result have manuscript proofs. The compared box declarations
-    quantify over rectangular boxes. The CLI implements geometric algorithms in Lean and uses
-    exact rational arithmetic for its enclosures. Its floating mean has no error certificate.
+    quantify over rectangular boxes. The two executables use exact arithmetic and outward
+    rounding for their certified intervals and offer a separate floating-point estimate.
 review:
   status: "agent-reviewed"
   notes: >-
-    The Challenge statements and formal scope were compared with the manuscripts. Comparator
-    matched the twelve specified Solution declarations. Numerical and geometric checks used
-    tetrahedra, an octahedron and the unit cube.
+    A prior local Comparator run for commit 4a7de167a005ff55684c4a1e83b90dfaaf38a323
+    matched all twelve declarations. Lean, NanoDa and con-ron accepted the export with
+    Comparator's inner sandbox disabled. For consolidation the package was checked
+    statically. A previous cross-language numerical comparison reproduced the cube,
+    regular-octahedron and scalene-tetrahedron means to 39 decimal places.
 alignment:
   namespace: "CubeTriangle"
   statements:

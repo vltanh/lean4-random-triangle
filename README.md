@@ -27,7 +27,7 @@ The first command after the build gives outward-rounded bounds for the cube mean
 | `plan eps` | Certified-mean method and its work estimate. The cube reports a series degree, angular quadrature reports a node count, and zero nodes means exact moments suffice. |
 | `certify eps` | Outward-rounded decimal endpoints enclosing the mean, with the printed width checked against $\varepsilon$. |
 
-Use a JSON array of coordinate triples, or an object with a `vertices` array. Integers, finite JSON decimals and quoted fractions such as `"1/3"` are exact. Input order is arbitrary. Interior points and duplicate vertices can be included. The program recovers the convex hull and samples with respect to volume. All computations run in Lean. [Octahedron input](examples/octahedron.json) · [Scalene tetrahedron input](examples/scalene-tetrahedron.json)
+Use a JSON array of coordinate triples, or an object with a `vertices` array. Integers, finite JSON decimals and quoted fractions such as `"1/3"` are exact. Input order is arbitrary. Interior points and duplicate vertices can be included. Both programs recover the convex hull and integrate against its uniform volume distribution. The C++ executable runs independently of Lean. [Octahedron input](examples/octahedron.json) · [Scalene tetrahedron input](examples/scalene-tetrahedron.json)
 
 ### How the computation works
 
@@ -86,5 +86,11 @@ lake env lean --run TetrahedronNumerics.lean
 The twelve Comparator declarations cover the cube series and its two error bounds, Euclidean area, three rectangular-box results, an orientation denominator lemma, a tetrahedron section determinant, determinacy of a bounded nonnegative law from its even moments, the binomial CDF inequality, and the finite mean-series error bound for a continuous bounded density. The Challenge module contains the statement placeholders, and Solution imports the proofs. [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Comparator configuration](comparator.json) · [Formalization metadata](formalization.yaml)
 
 The geometric derivations for general polytopes, the numerical error analyses, the density and its normalization, the finite special-function representation and the sheared-parallelepiped inequality have manuscript proofs. The Lean executables implement the resulting algorithms. The square, disk, circle, ball and sphere values in the comparison table come from the cited literature. [Box proofs](CubeTriangle/Boxes.lean) · [Determinacy proof](CubeTriangle/MomentBounds.lean) · [CDF inequality](CubeTriangle/BinomialCDF.lean)
+
+## Palomar submission package
+
+The project is at the repository root. The twelve public statements appear in [Challenge.lean](Challenge.lean), their proofs are imported by [Solution.lean](Solution.lean), and [formalization.yaml](formalization.yaml) records the proof scope, dependencies on prior work and review history. The [results inventory](docs/RESULTS.md) also identifies the manuscript proofs and numerical certificates.
+
+A previous local Comparator run at [4a7de16](https://github.com/vltanh/lean4-random-triangle/commit/4a7de167a005ff55684c4a1e83b90dfaaf38a323) matched all twelve declarations. Lean, NanoDa and con-ron accepted the export with Comparator's inner sandbox disabled. Palomar requires its own full mechanical preflight to pass on the exact public commit submitted for review. Once the [manual workflow](.github/workflows/palomar-preflight.yml) is on the public repository's default branch, it takes the full commit SHA and the submitter's relationship to the work. [Palomar requirements](https://palomar-registry.org/how-to-submit) · [Preflight procedure](https://submit.palomar-registry.org/llms.txt)
 
 Earlier references for the cube problem include Weisstein's estimate $0.15107\pm0.00003$ and Beck's discussion of the first area moment. [MathWorld](https://mathworld.wolfram.com/CubeTrianglePicking.html) · [Beck, 2025, §1.2.2](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf)

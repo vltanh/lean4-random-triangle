@@ -1,19 +1,55 @@
-# What is known about the area?
+# Results and proof status
 
-Choose three points independently and uniformly in a solid convex body, and let $A$ be the ordinary Euclidean area of their triangle. The unit-cube mean has an exact answer. Its positive rational series has explicit finite error bounds, and an independent plane integral gives 0.151076027132377761877644836188464828565 to 39 decimal places. Reichenwallner described the status of three-dimensional means in 2017. Beck still listed the cube's first area moment among unknown values in 2025. These are historical comparisons. [Cube manuscript](../paper/cube_triangle_area.pdf) · [Reichenwallner, §2](https://doi.org/10.1007/s00605-017-1077-3) · [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=40)
+Take three independent uniform points in the specified body. Their straight-line triangle has Euclidean area $A$. The mathematical results below concern volume-uniform points in full-dimensional convex bodies unless a different law is specified. The manuscripts, formalization and software are collected in [PR #4](https://github.com/vltanh/lean4-random-triangle/pull/4).
 
-## How the results fit together
+## Exact mean and moments
 
-| Result | Scope and status |
+| Result | What is established | Proof |
+|---|---|---|
+| Unit cube | A positive rational series sums to the exact mean. Each partial sum gives a rational lower bound on the mean and comes with a computable rational upper bound. The uniform error bound after $N$ terms is $1/\sqrt{N+1}$. Also $0\le A^2\le 3/4$, $\mathbb E A^2=1/32$ and $\mathbb E A^4=11/4800$. | [Series and bounds](../CubeTriangle/Mean.lean) · [Even moments](../CubeTriangle/ExplicitMoments.lean) |
+| Faster cube evaluation | A second series converges geometrically. Its orientation moments lie in $\mathbb Q+\mathbb Q\pi^2$. A finite endpoint rule expresses the mean in logarithms, products of two logarithms and classical dilogarithms over $\mathbb Q(i,\sqrt2,\sqrt3)$. | [Manuscript](../paper/cube_triangle_area.pdf) |
+| Every algebraic three-polytope | All even moments are algebraic. They are rational for rational vertices. Every odd moment has a finite evaluation in algebraic numbers, logarithms, products of logarithms and classical dilogarithms of algebraic arguments. For each fixed polytope, one number field and one finite list of constants suffice for **all** moment orders. In particular, its nonnegative integer moments span a finite-dimensional vector space over $\mathbb Q$. | [Manuscript, Theorem 1 and fixed-polytope corollary](../paper/polytope_moments.pdf) |
+| Shape comparisons | Among parallelepipeds of prescribed volume, the cube uniquely minimizes mean triangle area up to congruence. Among tetrahedra of prescribed volume, the regular tetrahedron uniquely minimizes it. Two-sided bounds use the arithmetic mean and root-mean-square of the three pairwise products of the singular values of the affine map from the reference shape. | [Manuscript](../paper/polytope_moments.pdf) · [Lean rectangular-box bounds and equality condition](../CubeTriangle/Boxes.lean) |
+
+For the cube series put $P=A^2$, $c_n=4^{-n}\binom{2n}{n}$, and define $C$ by linearity from $C(u^\alpha)=\prod_{i=1}^{9}(1+\alpha_i)^{-1}$. Then $\mathbb E[A]=\sum_{n\ge0}c_n C(P(1-P)^n)$. The area polynomial is one quarter the squared norm of the edge cross product. [Definition and geometric identity](../CubeTriangle/Euclidean.lean)
+
+The three-polytope manuscript also treats independent points drawn from **three different algebraic polytopes** with algebraic-coefficient polynomial probability densities. It gives the odd-moment evaluation when one vertex is a prescribed algebraic point. For rational vertices, the algebraic arguments of the special functions can be constructed with straightedge and compass. [Extensions following the fixed-polytope corollary](../paper/polytope_moments.tex)
+
+Reichenwallner described the status of three-dimensional means in 2017. Beck still listed the cube's first area moment among unknown values in 2025. These are historical comparisons. [Cube manuscript](../paper/cube_triangle_area.pdf) · [Reichenwallner, §2](https://doi.org/10.1007/s00605-017-1077-3) · [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=40)
+
+## Distribution and endpoints
+
+For a convex body $K\subset\mathbb R^d$ of volume $V>0$, $d\ge2$, the variable $B=A^{d-1}$ has a **continuous nonincreasing density** $g$. Its CDF is concave. If $\kappa_j$ is unit $j$-ball volume and $X,Y$ are independent uniform points of $K$, then
+
+$$g(0)=\frac{3\,2^{d-1}\kappa_{d-1}}{V}\,\mathbb E\lVert X-Y\rVert^{2-d}.$$
+
+Consequently $\Pr(A\le a)\le g(0)a^{d-1}$ and the two sides are asymptotic as $a\downarrow0$. Equivalently $B$ is a mixture of uniform interval laws, yielding bounds on odd moments from even moments in three dimensions. The planar density result and planar small-area asymptotic predate this project. [Distribution proof and references](../paper/area_distribution.tex)
+
+For the unit cube the small-area coefficient and the asymptotic error $R_N$ of the positive rational mean series are
+
+$$g(0)=12\pi\left[2\log\big((2+\sqrt3)(1+\sqrt2)\big)-2\pi/3+\tfrac25(1+\sqrt2-2\sqrt3)\right],\qquad R_N\sim\frac{2g(0)}{3\sqrt\pi}\,N^{-3/2}.$$
+
+The manuscript proves the specialization to the cube, including the geometric density formula. Lean proves the finite mean-series inequality for a continuous bounded density. [Asymptotic proof](../paper/area_algorithm.pdf) · [Lean inequality](../CubeTriangle/DensityRate.lean)
+
+## Algorithms and numerical results
+
+From $n$ even moments, the algorithm gives simultaneous CDF bounds of uniform width $O_K(n^{-1/2})$. It bounds an odd moment of order $2j+1$ using even moments through order $2j+2n$, with error $O_{K,j}(n^{-j-3/2})$. A bounded nonnegative area law is uniquely determined by all its even moments. The determinacy theorem and the basic binomial CDF inequality have Lean proofs. The quantitative geometric bounds have manuscript proofs. [Reconstruction](../paper/area_algorithm.pdf) · [Determinacy](../CubeTriangle/MomentBounds.lean) · [Binomial bound](../CubeTriangle/BinomialCDF.lean)
+
+For a rational three-polytope triangulated into $t$ tetrahedra, the first $j$ even moments can be computed in $O(tj^3+j^{10})$ exact arithmetic operations after constructing the hull. For fixed $K$, the general certified mean rule uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations for interval width $\varepsilon$. These counts exclude bit growth of exact operands. Specialized section formulas cover cubes, all tetrahedra and regular octahedra. [General algorithm](../paper/algorithm_orientation.tex) · [Tetrahedra](../paper/algorithm_tetrahedron.tex) · [Octahedron](../paper/algorithm_octahedron.tex)
+
+| Solid | Mean area rounded to 39 decimal places |
 |---|---|
-| Exact cube mean | Lean proves the rational series sums to the mean under product-uniform sampling. The cube manuscript also gives a terminating reduction to logarithms and classical dilogarithms. [PR 1](https://github.com/vltanh/lean4-random-triangle/pull/1) |
-| All integer moments | For an algebraic three-polytope, even moments are algebraic, and rational vertices give rational even moments. For each fixed polytope all odd moments use one finite list of algebraic numbers, logarithms, products of logarithms and dilogarithms at algebraic arguments. The reduction is proved in the manuscript. [PR 2](https://github.com/vltanh/lean4-random-triangle/pull/2) · [Moment theorem](../paper/polytope_moments.pdf) |
-| Distribution and certified computation | In every dimension $d\ge2$, the manuscript proves $A^{d-1}$ has a nonincreasing density and computes its initial value. This gives the exact leading small-triangle probability and sharper truncation error for the cube. The Lean reference program computes moments and intervals for rational three-polytopes. Twelve formal comparison statements cover the cube series, several inequalities and supporting lemmas. [PR 3](https://github.com/vltanh/lean4-random-triangle/pull/3) · [Algorithm manuscript](../paper/area_algorithm.pdf) · [Formal scope](../formalization.yaml) |
-| Native computation | The C++17/GMP executable accepts rational vertices and computes certified intervals or exact even moments. A separate command evaluates the five classical means below. The Lean program provides a separate numerical reference. [C++ guide](../cpp/README.md) |
+| Unit cube | 0.151076027132377761877644836188464828565 |
+| Unit-edge regular tetrahedron | 0.043021225179604712053324985871784239980 |
+| Coordinate tetrahedron with vertices $0,e_1,e_2,e_3$ | 0.059178969212877485076139253828067627698 |
+| Scalene tetrahedron in [the example file](../examples/scalene-tetrahedron.json) | 0.045697331631369670572618078914863704224 |
+| Regular octahedron with vertices $\pm e_i$ | 0.181272505694171368042796647993297127881 |
 
-PRs 1–3 build on one another. Review and merge them in order, followed by the C++ implementation.
+For the stated octahedron the first three positive even moments are $9/200$, $937/196000$ and $938881/1185408000$. The C++17/GMP calculator and the Lean reference program provide exact even moments, odd-moment and CDF bounds, a fast floating estimate, work estimates and mean certificates. The numerical enclosures rely on the manuscript derivations and outward arithmetic. [Examples and proofs](../paper/area_algorithm.pdf) · [C++ guide](../cpp/README.md)
 
-For publication, the general moment theorem and its evaluation algorithm belong together, with the cube as the worked example. The distribution theorem has a different domain, extending to all convex bodies and dimensions. It gives a natural second paper with the small-area asymptotic and certified distribution bounds. Keep the C++ implementation as the user-facing tool, the Lean implementation as the numerical reference for cross-language tests, and the formal theorem statements alongside their proofs.
+## Formal comparison
+
+Palomar's package specifies twelve declarations covering the exact cube series, two truncation bounds, Euclidean area, three rectangular-box bounds/equality results, an orientation denominator lemma, a tetrahedron section determinant, moment determinacy, a binomial CDF inequality and a finite density-dependent mean-series bound. Additional Lean results include the two explicit cube moments, an exact tetrahedron section weight, and degree-ten quadrature identities. [Comparator configuration](../comparator.json) · [Scope and axiom declarations](../formalization.yaml)
 
 ## Comparisons that are already known
 
