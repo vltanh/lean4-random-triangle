@@ -167,10 +167,10 @@ theorem areaLaw_eq_of_even_moments (s : ℝ) (hs : 0 ≤ s)
 namespace PolytopeDistribution
 
 /-- Cumulative polynomial for fewer than j successes in n Bernoulli trials. -/
-def binomialTail : ℕ → ℕ → ℝ → ℝ
-  | _, 0, _ => 0
-  | 0, _+1, _ => 1
-  | n+1, j+1, t => (1-t)*binomialTail n (j+1) t + t*binomialTail n j t
+def binomialTail (n j : ℕ) (t : ℝ) : ℝ :=
+  Nat.rec (motive := fun _ => ℕ → ℝ)
+    (fun k => Nat.casesOn k 0 (fun _ => 1))
+    (fun _ tail k => Nat.casesOn k 0 (fun i => (1-t)*tail (i+1) + t*tail i)) n j
 
 /-- Comparing a binomial tail on each side of the threshold bounds the CDF of every law
 on [0,1]. The executable solves these inequalities for the desired probability. -/

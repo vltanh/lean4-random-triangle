@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.Tactic.Linarith
@@ -14,10 +15,10 @@ namespace CubeTriangle.PolytopeDistribution
 open MeasureTheory Set
 
 /-- Cumulative polynomial for fewer than j successes in n Bernoulli trials. -/
-def binomialTail : ℕ → ℕ → ℝ → ℝ
-  | _, 0, _ => 0
-  | 0, _+1, _ => 1
-  | n+1, j+1, t => (1-t)*binomialTail n (j+1) t + t*binomialTail n j t
+def binomialTail (n j : ℕ) (t : ℝ) : ℝ :=
+  Nat.rec (motive := fun _ => ℕ → ℝ)
+    (fun k => Nat.casesOn k 0 (fun _ => 1))
+    (fun _ tail k => Nat.casesOn k 0 (fun i => (1-t)*tail (i+1) + t*tail i)) n j
 
 private theorem tail_mem (n j : ℕ) {t : ℝ} (ht : t ∈ Icc 0 1) :
     binomialTail n j t ∈ Icc 0 1 := by
@@ -31,7 +32,7 @@ private theorem tail_mem (n j : ℕ) {t : ℝ} (ht : t ∈ Icc 0 1) :
       obtain ⟨c,d⟩ := ih j
       constructor
       · exact add_nonneg (mul_nonneg (sub_nonneg.mpr ht.2) a) (mul_nonneg ht.1 c)
-      · change (1-t)*_ + t*_ ≤ 1
+      · change (1-t)*binomialTail n (j+1) t + t*binomialTail n j t ≤ 1
         nlinarith only [mul_nonneg (sub_nonneg.mpr ht.2) (sub_nonneg.mpr b),
           mul_nonneg ht.1 (sub_nonneg.mpr d)]
 
@@ -56,7 +57,7 @@ private theorem tail_antitone (n j : ℕ) {p q : ℝ} (hp : p ∈ Icc 0 1)
     | succ j =>
       calc
         _ ≤ (1-p)*binomialTail n (j+1) q + p*binomialTail n j q := by
-          simp only [binomialTail]
+          change (1-q)*binomialTail n (j+1) q + q*binomialTail n j q ≤ _
           nlinarith only [mul_nonneg (sub_nonneg.mpr hpq)
             (sub_nonneg.mpr (tail_count_mono n j hq))]
         _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left (ih (j+1)) (sub_nonneg.mpr hp.2))
