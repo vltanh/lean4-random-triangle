@@ -5,7 +5,12 @@
     "CubeTriangle.meanArea_hasSum",
     "CubeTriangle.meanArea_bounds",
     "CubeTriangle.meanArea_error_le",
-    "CubeTriangle.triangleArea_eq_cross_norm"
+    "CubeTriangle.triangleArea_eq_cross_norm",
+    "CubeTriangle.boxMeanArea_surface_lower",
+    "CubeTriangle.boxMeanArea_surface_upper",
+    "CubeTriangle.boxMeanArea_fixed_volume",
+    "CubeTriangle.Polytope.lineForm_segment_ne_zero",
+    "CubeTriangle.Tetrahedron.section_det"
   ],
   "definition_names": [],
   "permitted_axioms": [

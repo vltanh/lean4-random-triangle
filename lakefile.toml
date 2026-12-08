@@ -1,6 +1,6 @@
 name = "CubeTriangle"
 version = "0.1.0"
-defaultTargets = ["CubeTriangle", "Challenge", "Solution", "Numerics", "CubeTriangle.ExplicitMoments"]
+defaultTargets = ["CubeTriangle", "Challenge", "Solution", "Numerics", "TetrahedronNumerics", "CubeTriangle.ExplicitMoments"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,6 @@ name = "Solution"
 
 [[lean_lib]]
 name = "Numerics"
+
+[[lean_lib]]
+name = "TetrahedronNumerics"

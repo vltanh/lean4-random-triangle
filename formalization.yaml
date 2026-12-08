@@ -1,10 +1,11 @@
 version: "v0.4"
 project:
-  name: "Mean Euclidean area of a uniform random triangle in the unit cube"
+  name: "Area of a uniform random triangle in a polytope"
   description: >-
-    For three independent uniform points of the solid three-dimensional unit cube, the mean triangle
-    area is a convergent series of explicitly specified rational polynomial moments. Finite partial
-    sums have rational lower and upper bounds at every truncation degree, with an explicit uniform error bound.
+    The formal results give a rational series and truncation bounds for the unit cube, bounds and
+    fixed-volume equality for rectangular boxes, a nonvanishing lemma for integrating over orientations,
+    and a determinant formula for quadrilateral sections. The accompanying manuscript treats all
+    integer triangle-area moments of algebraic three-dimensional polytopes.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
   responsible_maintainers: ["The-Anh Vu-Le"]
@@ -12,6 +13,17 @@ classification:
   arxiv: ["math.PR", "math.MG"]
   msc2020: ["60D05", "52A22"]
 sources:
+  - title: "Area moments of random triangles in algebraic three-dimensional polytopes"
+    type: "original-proof"
+    relationship: "other"
+    location: "paper/polytope_moments.pdf"
+    note: "The formal declarations cover selected lemmas and the rectangular-box inequalities."
+  - title: "Moments of volumes of lower-dimensional random simplices are not monotone"
+    authors: ["Benjamin Reichenwallner"]
+    id: "https://doi.org/10.1007/s00605-017-1077-3"
+    type: "journal article"
+    relationship: "background"
+    note: "Polynomial moment bounds for triangle area in a particular tetrahedron."
   - title: "The mean area of a random triangle in the unit cube"
     type: "original-proof"
     relationship: "other"
@@ -33,10 +45,10 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The compared results identify the product-volume mean as a rational series and bound it by
-    rational quantities after any finite truncation. Supporting Lean theorems evaluate the second
-    and fourth area moments. The manuscript derives the faster plane-section formula, the 39-place
-    enclosure, and the dilogarithm reduction.
+    The compared results prove the cube series, two error bounds, its Euclidean interpretation,
+    two rectangular-box bounds, fixed-volume equality, a stereographic denominator lemma and the
+    determinant identity for a tetrahedron section. Further Lean results compute the second and
+    fourth cube moments and a specific tetrahedron section weight.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -45,16 +57,16 @@ automation:
     - method: agent
       models: ["GPT-6 Astra Pro"]
       framework: "ChatGPT"
-      tool_setup: "Lean 4, Mathlib tactics, Lake, and a separate Lean rational-arithmetic executable"
+      tool_setup: "Lean 4, Mathlib tactics, Lake, and independent numerical executables in Lean with exact rational arithmetic"
       prompting_notes: "The maintainer selected the problem and requested a self-contained Palomar-style proof."
   notes: >-
     AI agents derived the formulas, drafted the manuscript and Lean files, and reviewed the
     statement against the probability model. No human referee report is claimed.
 fidelity:
   divergences: >-
-    The compared statements concern the binomial series for the actual cube integral.
-    The manuscript's plane section and special-function arguments are informal. The separate
-    executable evaluates equation (4) using exact arithmetic and is not imported by the proofs.
+    The all-polytope moment theorem, its finite set of special values, the geometric interpretation
+    of the fast numerical formulas and the result for sheared parallelepipeds are manuscript proofs.
+    The compared box declarations quantify over rectangular boxes.
 review:
   status: "agent-reviewed"
   notes: "The Challenge definitions and formal mathematical scope were compared with the manuscript."
@@ -75,6 +87,26 @@ alignment:
       status: "proved"
     - source: "Euclidean geometry of the area definition"
       lean: "CubeTriangle.triangleArea_eq_cross_norm"
+      module: "Solution"
+      status: "proved"
+    - source: "Rectangular-box face-area lower bound"
+      lean: "CubeTriangle.boxMeanArea_surface_lower"
+      module: "Solution"
+      status: "proved"
+    - source: "Rectangular-box root-mean-square upper bound"
+      lean: "CubeTriangle.boxMeanArea_surface_upper"
+      module: "Solution"
+      status: "proved"
+    - source: "Equality at fixed rectangular-box volume"
+      lean: "CubeTriangle.boxMeanArea_fixed_volume"
+      module: "Solution"
+      status: "proved"
+    - source: "Anchored orientation segment avoids every denominator pole for t less than one"
+      lean: "CubeTriangle.Polytope.lineForm_segment_ne_zero"
+      module: "Solution"
+      status: "proved"
+    - source: "Quadrilateral section determinant"
+      lean: "CubeTriangle.Tetrahedron.section_det"
       module: "Solution"
       status: "proved"
 acknowledgements: "The Lean and Mathlib communities and the Palomar template maintainers."

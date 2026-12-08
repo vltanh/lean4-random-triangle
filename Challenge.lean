@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 public import Mathlib.Data.Nat.Choose.Central
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
@@ -10,12 +13,14 @@ public import Mathlib.MeasureTheory.Integral.Pi
 @[expose] public section
 
 /-!
-# Mean area of a uniform random triangle in the unit cube
+# Mean triangle area in three-dimensional polytopes
 
 Three independent uniform vertices are represented by nine product-uniform real coordinates.
 The Euclidean area is half the norm of the cross product of the two edges. Each rational
 series coefficient is given solely by finite polynomial arithmetic. All definitions
-appearing in the compared statement are specified below.
+appearing in the compared statements are specified below. The box results use the same uniform
+coordinates under diagonal scaling. The last two statements concern a stereographic denominator
+and the moment matrix for two triangular pieces of a tetrahedron section.
 -/
 open MeasureTheory Set MvPolynomial Matrix
 open scoped BigOperators
@@ -88,5 +93,69 @@ theorem meanArea_error_le (N : ℕ) :
     |meanArea - ((∑ n ∈ Finset.range N, seriesTerm n : ℚ) : ℝ)| ≤
       1 / Real.sqrt ((N : ℝ) + 1) := by
   sorry
+
+/-- Stretch each of the three vertices by the diagonal map with entries `a,b,c`. -/
+def boxCoordinates (a b c : ℝ) (x : Sample) (i : Fin 9) : ℝ :=
+  ![a, b, c] ((finProdFinEquiv (m := 3) (n := 3)).symm i).2 * (x i : ℝ)
+
+/-- Mean Euclidean area for independent uniform points in the box with the given side lengths. -/
+def boxMeanArea (a b c : ℝ) : ℝ :=
+  ∫ x : Sample, triangleArea (boxCoordinates a b c x) ∂cubeMeasure
+
+/-- Lower bound in terms of the box surface area, sharp at every cube. -/
+theorem boxMeanArea_surface_lower (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    (b*c+c*a+a*b)/3 * meanArea ≤ boxMeanArea a b c := by sorry
+
+/-- The root mean square of the three face areas gives the complementary upper bound. -/
+theorem boxMeanArea_surface_upper (a b c : ℝ) : boxMeanArea a b c ≤
+    Real.sqrt (((b*c)^2+(c*a)^2+(a*b)^2)/3) * meanArea := by sorry
+
+/-- Among positive rectangular boxes with the volume of the side-`t` cube,
+the cube uniquely minimizes mean area. -/
+theorem boxMeanArea_fixed_volume (a b c t : ℝ) (ha : 0 < a) (hb : 0 < b)
+    (hc : 0 < c) (ht : 0 < t) (hvol : a*b*c = t^3) :
+    boxMeanArea t t t ≤ boxMeanArea a b c ∧
+    (boxMeanArea a b c = boxMeanArea t t t ↔ a=t ∧ b=t ∧ c=t) := by sorry
+
+namespace Polytope
+open Complex
+open scoped ComplexConjugate
+
+/-- Numerator of a real affine slope form after stereographic substitution. -/
+noncomputable def lineForm (c : ℝ) (a z w : ℂ) : ℂ :=
+  c * (1 - z*w) + a*z + (conj a)*w
+
+/-- An interior anchor prevents poles even above a chamber boundary until the endpoint. -/
+theorem lineForm_segment_ne_zero {c t : ℝ} (a z : ℂ) (hc : 0 < c)
+    (ht : 0 ≤ t) (ht' : t < 1) (hz : 0 ≤ (lineForm c a z (conj z)).re) :
+    lineForm c a z ((t : ℂ) * conj z) ≠ 0 := by sorry
+
+end Polytope
+
+namespace Tetrahedron
+
+/-- The integral on the reference triangle with vertices (0,0), (1,0), (0,1). -/
+def reference (f : ℝ → ℝ → ℝ) : ℝ :=
+  ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1-x, f x y
+
+/-- The pullback along the two affine triangles of the quadrilateral
+(0,0), (1,0), (a,b), (0,1). Their oriented Jacobians are b and a. -/
+def sectionIntegral (a b : ℝ) (f : ℝ → ℝ → ℝ) : ℝ :=
+  b * reference (fun r s => f (r+a*s) (b*s)) +
+  a * reference (fun r s => f (a*r) (b*r+s))
+
+/-- Six entries of the symmetric raw moment matrix in the order 1,x,y. -/
+def sectionMatrix (a b : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  let m := sectionIntegral a b
+  !![m (fun _ _ => 1), m (fun x _ => x), m (fun _ y => y);
+     m (fun x _ => x), m (fun x _ => x^2), m (fun x y => x*y);
+     m (fun _ y => y), m (fun x y => x*y), m (fun _ y => y^2)]
+
+/-- Determinant of the actual iterated-integral moment matrix of the section. -/
+theorem section_det (a b : ℝ) :
+    3456 * (sectionMatrix a b).det =
+      (a+b)^5 - 4*(a+b)*a*b*(a+b-1) := by sorry
+
+end Tetrahedron
 
 end CubeTriangle
