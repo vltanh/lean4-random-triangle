@@ -32,7 +32,21 @@ Use a JSON array of coordinate triples or an object with a `vertices` array. Int
 | `plan 1e-12` | Chosen method and series degree or quadrature node count for a mean certificate. A zero node count denotes a certificate obtained from exact moments. |
 | `certify 1e-12` | Decimal bounds calculated with outward rounding. The program checks that their difference is at most $10^{-12}$. |
 
-The certificate algorithms recognize cubes and regular octahedra in arbitrary orientations. A specialized 24-ordering formula is available for every tetrahedron. For other hulls, inexpensive moment bounds can suffice at coarse tolerances. The general angular method can require millions of exact evaluations, depending on shape and tolerance. Use `plan` to inspect the work. Higher moment orders also grow costly as the polynomial expansion gains terms. [Method and error analysis](../docs/paper/main.pdf)
+The certificate algorithms recognize cubes and regular octahedra in arbitrary orientations. A specialized 24-ordering formula is available for every tetrahedron. Moment bounds can suffice at coarse tolerances. [Method and error analysis](../docs/paper/main.pdf)
+
+## Computational complexity
+
+| Task | Bound |
+| --- | --- |
+| General mean certificate of absolute width $\varepsilon$ | $O_K(\log^2(1/\varepsilon))$ orientation evaluations for fixed $K$. The panel subdivision depends on the shape, and a tensor quadrature rule of degree $O_K(\log(1/\varepsilon))$ supplies the precision. |
+| Even moments through order $2j$ | $O(tj^3+j^{10})$ exact arithmetic operations given a partition into $t$ tetrahedra. Point moments account for the first term. Expanding and integrating the powers of squared area accounts for the second. |
+
+Hull construction and tetrahedralization precede these estimates. The mean
+bound counts integrand evaluations. Quadrature setup and the growth of GMP
+operands also affect elapsed time. Use `plan` with the desired tolerance to
+see the selected backend and its degree or node count before running the
+certificate.
+[Mean cost analysis](../docs/paper/sections/mean/orientation.tex) · [Even-moment cost analysis](../docs/paper/sections/even-moments.tex)
 
 ## Sample runs
 

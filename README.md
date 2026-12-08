@@ -36,6 +36,21 @@ $10^{-14}$. [C++ evaluator guide](cpp/README.md) · [Example inputs](examples/)
 
 [Full results and numerical examples](docs/results.md)
 
+## Evaluator complexity
+
+For a fixed rational three-polytope $K$, the general mean certificate of width
+$\varepsilon$ uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations.
+The panel subdivision depends on $K$. A degree-$d$ tensor rule uses $(d+1)^2$
+nodes per panel, with $d=O_K(\log(1/\varepsilon))$.
+[Mean certificate and cost](docs/paper/sections/mean/orientation.tex)
+
+Given a decomposition into $t$ tetrahedra, computing even moments through
+order $2j$ uses $O(tj^3+j^{10})$ exact arithmetic operations. Hull
+preprocessing, quadrature rule construction, and exact operand sizes
+also affect runtime. The `plan` command reports the selected backend and
+its degree or node count.
+[Even-moment cost](docs/paper/sections/even-moments.tex) · [C++ planning command](cpp/README.md#computational-complexity)
+
 ## How the proofs work
 
 Even powers of area remove the square root. A tetrahedralization of the solid
