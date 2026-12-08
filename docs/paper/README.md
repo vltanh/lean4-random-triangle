@@ -16,4 +16,4 @@ from the same sources. Run `make check` to check references and overflowing
 lines.
 
 [main.tex](main.tex) defines the notation and orders the sections. The proofs
-are in [sections/](sections/) and the bibliography is in [references.tex](references.tex).
+are in [sections/](sections/) and [appendices/](appendices/). The bibliography is in [references.tex](references.tex).

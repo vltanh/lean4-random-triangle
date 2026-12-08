@@ -47,7 +47,26 @@ Integrating these triangular contributions gives the first two terms.
 
 In the middle slab put $t=s+(u-s)r$. The four projected vertices,
 in boundary order, are $(0,0),(X,0),(1-r,r),(0,Y)$. For the
-quadrilateral $(0,0),(1,0),(a,b),(0,1)$ one has
+quadrilateral $(0,0),(1,0),(a,b),(0,1)$ the reference triangle and
+the quadrilateral have the following raw integrals:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Monomial & Reference triangle & Quadrilateral \\
+\midrule
+$1$ & $1/2$ & $(a+b)/2$ \\
+$x$ & $1/6$ & $[b(1+a)+a^2]/6$ \\
+$y$ & $1/6$ & $[b^2+a(1+b)]/6$ \\
+$x^2$ & $1/12$ & $[b(1+a+a^2)+a^3]/12$ \\
+$xy$ & $1/24$ & $[a^2+b^2+2ab(a+b)]/24$ \\
+$y^2$ & $1/12$ & $[b^3+a(1+b+b^2)]/12$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Integrate on $0\le x\le1$, $0\le y\le1-x$ for the reference values.
+The quadrilateral values follow from applying the two affine pullbacks
+$(r,s)\mapsto(r+as,bs)$ and $(r,s)\mapsto(ar,br+s)$ with Jacobians
+$b$ and $a$. The section moment matrix satisfies
 \[
  3456\det M=(a+b)^5-4(a+b)ab(a+b-1).
 \]
@@ -58,8 +77,9 @@ by integration of the barycentric coordinate products. Add the two
 triangle matrices and expand the determinant. Scaling the coordinate axes
 by $X,Y$ multiplies this determinant by $(XY)^5$. Insert
 $a=(1-r)/X$, $b=r/Y$ and use $l-XY=c\,r(1-r)$ to obtain
-\eqref{eq:tetra-weight}. An exact check is
-$d(1/3,2/3)=1613/127733760$.
+\eqref{eq:tetra-weight}. For the coordinate tetrahedron the slopes $(1/3,2/3)$ give
+$d(1/3,2/3)=1613/127733760$. Evaluating the end integrals and
+the middle determinant at these slopes gives the stated rational value.
 
 \paragraph{The unit-edge regular tetrahedron.}
 Here $L^{\mathsf T}L=(I+\mathbf1\mathbf1^{\mathsf T})/2$ and
@@ -104,7 +124,7 @@ Divide each axis into eight equal panels. On each use the interpolatory rule of 
 at nodes $n_j/1024$, where $n_j$ is the nearest integer to
 $512(1-\cos(j\pi/48))$, $0\le j\le48$. The executable lists the
 $49$ integers explicitly. The weights are the integrals of the Lagrange basis on $[0,1]$
-for these rational nodes. The program \texttt{TetrahedronNumerics.lean} evaluates the
+for these rational nodes. The program \texttt{scripts/TetrahedronCertificate.lean} evaluates the
 weights as rational numbers, checks positivity and all $49$ monomial
 identities, and uses integer square roots to round down each radical term
 to a multiple of $10^{-50}$. Their real multipliers are nonnegative by the section determinant formula and continuity at the chart boundaries. Both the direct integral for $\Phi$ and the polynomial used in the executable have degree at most five in each variable, so equality at the $6\times6$ rational interpolation grid verifies the polynomial identity.
@@ -142,5 +162,5 @@ coordinate and then in the other bounds the tensor rule error by four
 times that Taylor tail. Directed evaluation adds at most $2\cdot10^{-50}$ for the regular tetrahedron
 and $8\cdot10^{-50}$ for the coordinate tetrahedron, using respectively two
 and eight radicals per node. The executable
-\texttt{TetrahedronNumerics.lean} verifies that both resulting endpoints
+\texttt{scripts/TetrahedronCertificate.lean} verifies that both resulting endpoints
 give the displayed rounding for each mean.

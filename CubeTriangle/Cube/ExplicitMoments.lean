@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.Geometry
-public import CubeTriangle.Moments
+public import CubeTriangle.Geometry.Area
+public import CubeTriangle.Cube.Moments
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Tactic.FinCases
 

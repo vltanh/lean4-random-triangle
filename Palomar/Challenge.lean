@@ -13,18 +13,18 @@ public import Mathlib.MeasureTheory.Integral.Pi
 @[expose] public section
 
 /-!
-# Mean triangle area in three-dimensional polytopes
+# Triangle area, moments and probability bounds
 
-Group nine independent uniform coordinates in `[0,1]` into three vertices in the unit cube.
-Mean area is the integral of half the Euclidean norm of the edge cross product.
-The rational series evaluates this mean with explicit bounds for each partial sum.
-The box results apply diagonal scaling to the same sample and give sharp face-area bounds
-and uniqueness at fixed volume.
+For bounded laws the square-root series and binomial polynomials give integral and
+probability bounds. Even moments determine the law. A bounded continuous density gives
+a sharper truncation bound for the square-root series.
+The geometric results give an anchored stereographic denominator, tetrahedron section
+integrals, and quadrature exactness through degree ten.
 
-The orientation and section results give a nonvanishing denominator along an anchored
-stereographic segment and a determinant formula for a tetrahedron section.
-The probability results give determinacy by even moments, a binomial bound for the
-cumulative distribution function, and a truncation bound for a continuous bounded density.
+For the unit cube, nine independent uniform coordinates form three vertices. The area is
+half the Euclidean norm of the edge cross product. Polynomial integration gives exact
+even moments and a rational series for the mean with finite truncation bounds. Diagonal
+scaling gives face-area bounds for rectangular boxes and uniqueness at fixed volume.
 -/
 open MeasureTheory Set MvPolynomial Matrix
 open scoped BigOperators
@@ -62,6 +62,18 @@ theorem triangleArea_eq_cross_norm (x : Fin 9 → ℝ) :
       ‖WithLp.toLp 2 ((vertex x 1 - vertex x 0) ⨯₃ (vertex x 2 - vertex x 0))‖ / 2 := by
   sorry
 
+/-- The area is half the product of two edge lengths and the sine of their angle. -/
+theorem triangleArea_eq_sine (x : Fin 9 → ℝ) :
+    let u := WithLp.toLp 2 (vertex x 1 - vertex x 0)
+    let v := WithLp.toLp 2 (vertex x 2 - vertex x 0)
+    triangleArea x = ‖u‖ * ‖v‖ * Real.sin (InnerProductGeometry.angle u v) / 2 := by
+  sorry
+
+/-- The squared area of a triangle in the unit cube lies in [0,3/4]. -/
+theorem areaSq_mem (x : Fin 9 → ℝ) (hx : ∀ i, x i ∈ Icc 0 1) :
+    areaSq x ∈ Icc 0 (3/4) := by
+  sorry
+
 /-- Three cube points, with the coordinates of each point stored consecutively. -/
 abbrev Sample := Fin 9 → unitInterval
 
@@ -73,6 +85,22 @@ def cubeMeasure : Measure Sample :=
 of the polynomial and its definition only uses finite sums, finite products and rational arithmetic. -/
 def cubeMoment (p : MvPolynomial (Fin 9) ℚ) : ℚ :=
   ∑ d ∈ p.support, p.coeff d * ∏ i : Fin 9, ((d i : ℚ) + 1)⁻¹
+
+/-- Every rational polynomial integrates to its rational moment functional. -/
+theorem integral_eval_cube (p : MvPolynomial (Fin 9) ℚ) :
+    (∫ x : Sample, MvPolynomial.eval₂ (algebraMap ℚ ℝ) (fun i => (x i : ℝ)) p ∂cubeMeasure) =
+      (cubeMoment p : ℝ) := by
+  sorry
+
+/-- The exact second area moment is 1/32. -/
+theorem second_area_moment :
+    (∫ x : Sample, triangleArea (fun i => (x i : ℝ)) ^ 2 ∂cubeMeasure) = 1/32 := by
+  sorry
+
+/-- The exact fourth area moment is 11/4800. -/
+theorem fourth_area_moment :
+    (∫ x : Sample, triangleArea (fun i => (x i : ℝ)) ^ 4 ∂cubeMeasure) = 11/4800 := by
+  sorry
 
 /-- The mean with respect to nine independent uniform coordinates. -/
 def meanArea : ℝ := ∫ x : Sample, triangleArea (fun i => (x i : ℝ)) ∂cubeMeasure
@@ -114,6 +142,10 @@ theorem boxMeanArea_surface_lower (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h
 theorem boxMeanArea_surface_upper (a b c : ℝ) : boxMeanArea a b c ≤
     Real.sqrt (((b*c)^2+(c*a)^2+(a*b)^2)/3) * meanArea := by sorry
 
+/-- Uniform scaling multiplies the mean area by the square of the scale. -/
+theorem boxMeanArea_cube (t : ℝ) : boxMeanArea t t t = t^2 * meanArea := by
+  sorry
+
 /-- Among positive rectangular boxes with the volume of the side-`t` cube,
 the cube uniquely minimizes mean area. -/
 theorem boxMeanArea_fixed_volume (a b c t : ℝ) (ha : 0 < a) (hb : 0 < b)
@@ -129,6 +161,12 @@ open scoped ComplexConjugate
 noncomputable def lineForm (c : ℝ) (a z w : ℂ) : ℂ :=
   c * (1 - z*w) + a*z + (conj a)*w
 
+/-- The real part of the denominator along the anchored segment. -/
+theorem lineForm_segment_re (c t : ℝ) (a z : ℂ) :
+    2 * (lineForm c a z ((t : ℂ) * conj z)).re =
+      (1-t) * c * (1 + normSq z) + (1+t) * (lineForm c a z (conj z)).re := by
+  sorry
+
 /-- An interior anchor prevents poles even above a chamber boundary until the endpoint. -/
 theorem lineForm_segment_ne_zero {c t : ℝ} (a z : ℂ) (hc : 0 < c)
     (ht : 0 ≤ t) (ht' : t < 1) (hz : 0 ≤ (lineForm c a z (conj z)).re) :
@@ -141,6 +179,12 @@ namespace Tetrahedron
 /-- The integral on the reference triangle with vertices (0,0), (1,0), (0,1). -/
 def reference (f : ℝ → ℝ → ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1-x, f x y
+
+/-- The integral of an arbitrary quadratic on the unit reference triangle. -/
+theorem reference_quadratic (c x y xx xy yy : ℝ) :
+    reference (fun r s => c + x*r + y*s + xx*r^2 + xy*r*s + yy*s^2) =
+      c/2 + (x+y)/6 + (xx+yy)/12 + xy/24 := by
+  sorry
 
 /-- The pullback along the two affine triangles of the quadrilateral
 (0,0), (1,0), (a,b), (0,1). Their oriented Jacobians are b and a. -/
@@ -155,12 +199,51 @@ def sectionMatrix (a b : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
      m (fun x _ => x), m (fun x _ => x^2), m (fun x y => x*y);
      m (fun _ y => y), m (fun x y => x*y), m (fun _ y => y^2)]
 
+/-- The affine pullbacks integrate every quadratic over the section. -/
+theorem section_quadratic (a b c x y xx xy yy : ℝ) :
+    sectionIntegral a b (fun r s => c+x*r+y*s+xx*r^2+xy*r*s+yy*s^2) =
+      c*(a+b)/2 +
+      x*(b*(1+a)+a^2)/6 + y*(b^2+a*(1+b))/6 +
+      xx*(b*(1+a+a^2)+a^3)/12 + xy*(a^2+b^2+2*a*b*(a+b))/24 +
+      yy*(b^3+a*(1+b+b^2))/12 := by
+  sorry
+
 /-- Determinant of the actual iterated-integral moment matrix of the section. -/
 theorem section_det (a b : ℝ) :
     3456 * (sectionMatrix a b).det =
       (a+b)^5 - 4*(a+b)*a*b*(a+b-1) := by sorry
 
+/-- The height integral at slopes (1/3,2/3) in the coordinate tetrahedron. -/
+def rightSectionAtThirds : ℝ :=
+  (∫ t in (0 : ℝ)..1,
+    let L := (2-t)/2
+    let H := (1+t)/2
+    2*(t^2/2)^5/3456 + (L*H)^5*(sectionMatrix ((1-t)/L) (t/H)).det) / 3
+
+/-- The integrated section determinant at these slopes is exactly 1613/127733760. -/
+theorem rightSectionAtThirds_value : rightSectionAtThirds = 1613/127733760 := by
+  sorry
+
 end Tetrahedron
+
+/-- The square-root series integrates termwise over any finite measure. -/
+theorem hasSum_integral_sqrt {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsFiniteMeasure μ] (f : Ω → ℝ) (hf : Measurable f)
+    (hbound : ∀ᵐ u ∂μ, 0 ≤ f u ∧ f u ≤ 1) :
+    HasSum (fun n : ℕ => ((n.centralBinom : ℝ) / 4 ^ n) *
+      ∫ u, f u * (1 - f u) ^ n ∂μ) (∫ u, Real.sqrt (f u) ∂μ) := by
+  sorry
+
+/-- Polynomial integrals bound the square-root integral at every truncation degree. -/
+theorem integral_sqrt_bounds {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsFiniteMeasure μ] (f : Ω → ℝ) (hf : Measurable f)
+    (hbound : ∀ᵐ u ∂μ, 0 ≤ f u ∧ f u ≤ 1) (N : ℕ) :
+    let L := ∑ n ∈ Finset.range N, ((n.centralBinom : ℝ) / 4 ^ n) *
+      ∫ u, f u * (1 - f u) ^ n ∂μ
+    L ≤ (∫ u, Real.sqrt (f u) ∂μ) ∧
+      (∫ u, Real.sqrt (f u) ∂μ) ≤ L + ((N.centralBinom : ℝ) / 4 ^ N) *
+        ∫ u, (1 - f u)^N ∂μ := by
+  sorry
 
 /-- The even moments determine the probability law of a nonnegative area bounded by s. -/
 theorem areaLaw_eq_of_even_moments (s : ℝ) (hs : 0 ≤ s)
@@ -198,5 +281,18 @@ theorem integral_sqrt_density_error (g : ℝ → ℝ) (hg : ContinuousOn g (Set.
       (∫ x in (0 : ℝ)..1, Real.sqrt x * g x) - S ≤
         2 * L * ((N.centralBinom : ℝ) / 4^N) / (3*((N : ℝ)+1)) := by
   sorry
+
+namespace SectionAlgebra
+
+/-- The rational rule at the nodes j/10 integrates monomials through degree ten. -/
+theorem quadrature_rule_monomials : ∀ k : Fin 11,
+    let weights : List Rat :=
+      [16067, 106300, -48525, 272400, -260550, 427368,
+        -260550, 272400, -48525, 106300, 16067]
+    (weights.zipIdx.map (fun (w, j) => w * ((j : Rat) / 10) ^ k.val)).sum / 598752 =
+      1 / ((k.val : Rat) + 1) := by
+  sorry
+
+end SectionAlgebra
 
 end CubeTriangle

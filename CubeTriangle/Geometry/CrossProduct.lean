@@ -1,6 +1,6 @@
 module
 
-public import CubeTriangle.Geometry
+public import CubeTriangle.Geometry.Area
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 
 @[expose] public section

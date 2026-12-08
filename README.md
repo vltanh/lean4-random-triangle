@@ -1,75 +1,86 @@
-# The mean area of a random triangle in the unit cube, in Lean 4
+# Random triangle areas in convex polytopes
 
 [![Lean Action CI](https://github.com/vltanh/lean4-random-triangle/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-random-triangle/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-How large is the triangle formed by three independent uniform points in a solid unit cube?
-Its mean area is
+Choose three independent points uniformly by volume in a convex body, and let
+$A$ be the Euclidean area of their triangle. For every full-dimensional convex
+three-polytope with algebraic vertices, even moments of $A$ are algebraic and odd
+moments have finite evaluations in logarithms and classical dilogarithms at
+algebraic arguments. Given rational vertices, the calculators return exact even
+moments and certified intervals for odd moments, cumulative probabilities, and
+the mean. [Manuscript](docs/paper/main.pdf)
 
-  `0.151076027132377761877644836188464828565…`.
+## Results
 
-Lean 4 and Mathlib prove an exact series of rational terms for the mean and bound the
-error of every partial sum. A plane-section calculation certifies the decimal value.
-The [manuscript](docs/paper/main.pdf) also gives exact moment formulas for algebraic
-three-polytopes, a density theorem for convex bodies, and algorithms for computing
-moments and probabilities from rational vertices.
+| Setting | Result |
+| --- | --- |
+| Algebraic three-polytopes | For a fixed polytope, a common number field and finite list of special values suffice for every nonnegative integer order. The argument also applies to distinct sampling polytopes with polynomial densities and to a prescribed algebraic vertex. |
+| Convex bodies in dimension $d\ge2$ | $A^{d-1}$ has a continuous nonincreasing density. Its value at zero is a two-point energy and determines the leading small-area probability. |
+| Parallelepipeds and tetrahedra | The cube and the regular tetrahedron uniquely minimize mean area in their respective classes at fixed volume, up to congruence. |
+| Rational three-polytopes | Even moments are rational and determine the area law. The algorithms enclose odd moments and the CDF from the even moments. For fixed geometry, the mean certificate uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations for width $\varepsilon$. |
+| Unit cube | The mean has a positive rational series and a faster plane-section series. The latter certifies `0.151076027132377761877644836188464828565…`. The second and fourth moments are $1/32$ and $11/4800$. |
 
-## Definitions
+[Full results, proof coverage, and numerical examples](docs/results.md)
 
-The sample consists of nine independent coordinates in `[0,1]`, grouped into three
-vertices. Its measure is the product of Lebesgue probability measures on the unit
-interval. If the vertices are $X,Y,Z$, let $P=\|(Y-X)\times(Z-X)\|^2/4$. The area is
-$\sqrt P$. Integrating every monomial over the cube defines a rational functional
-$\mathcal C(u^\alpha)=\prod_{i=1}^{9}(1+\alpha_i)^{-1}$. The definitions and
-the geometric interpretation of the area are in [Challenge.lean](Palomar/Challenge.lean).
+## Lean statements
 
-## Statements
-
-The exact mean is
-
-$$
-\mathbb E[A]=\sum_{n\ge0}\frac{\binom{2n}{n}}{4^n}\mathcal C\bigl(P(1-P)^n\bigr).
-$$
-
-For rectangular boxes the area scales with the three pairwise products of the side
-lengths. Their arithmetic mean and root mean square give lower and upper bounds
-relative to the mean in the unit cube.
+[Challenge.lean](Palomar/Challenge.lean) states the results in Mathlib's
+vocabulary. [Solution.lean](Palomar/Solution.lean) imports their proofs.
 
 | Theorems | In words |
 | --- | --- |
-| `meanArea_hasSum`, `meanArea_bounds`, `meanArea_error_le` | The rational series sums to the cube mean. Its first $N$ terms give a lower bound with a rational upper endpoint and absolute error at most $1/\sqrt{N+1}$. |
-| `triangleArea_eq_cross_norm` | The coordinate area equals half the Euclidean norm of the edge cross product. |
-| `boxMeanArea_surface_lower`, `boxMeanArea_surface_upper`, `boxMeanArea_fixed_volume` | The face-area bounds are sharp for cubes. At fixed volume a positive rectangular box attains the minimum only when its sides are equal. |
-| `lineForm_segment_ne_zero`, `section_det` | The anchored stereographic segment avoids a denominator zero before its endpoint. The quadrilateral section moment matrix has an explicit determinant. |
-| `areaLaw_eq_of_even_moments`, `binomial_cdf_enclosure`, `integral_sqrt_density_error` | Even moments determine a bounded nonnegative area law. A binomial polynomial bounds the CDF, and a density bound controls the finite square-root series error. |
+| `hasSum_integral_sqrt`, `integral_sqrt_bounds`, `integral_sqrt_density_error` | The square-root series integrates under a finite measure for an arbitrary measurable function with values in $[0,1]$ almost everywhere. Finite polynomial integrals enclose the result, with a sharper bound under a continuous bounded density. |
+| `areaLaw_eq_of_even_moments`, `binomial_cdf_enclosure` | Even moments determine every bounded nonnegative probability law. Binomial polynomials give CDF bounds for any probability law on $[0,1]$. |
+| `lineForm_segment_re`, `lineForm_segment_ne_zero` | The stereographic denominator has an explicit real part on the anchored segment and stays nonzero before the endpoint. |
+| `reference_quadratic`, `section_quadratic`, `section_det`, `rightSectionAtThirds_value` | Explicit integrals give the section moment matrix, its determinant, and an exact height integral in the coordinate tetrahedron. |
+| `quadrature_rule_monomials` | The rational rule integrates every monomial of degree at most ten exactly on the unit interval. |
+| `triangleArea_eq_cross_norm`, `triangleArea_eq_sine`, `areaSq_mem` | The area agrees with the cross-product and sine formulas. Squared area in the unit cube is at most $3/4$. |
+| `integral_eval_cube`, `second_area_moment`, `fourth_area_moment`, `meanArea_hasSum`, `meanArea_bounds`, `meanArea_error_le` | Exact cube polynomial integration gives the moments and the rational mean series, with a rational enclosure and a uniform error bound at every truncation. |
+| `boxMeanArea_surface_lower`, `boxMeanArea_surface_upper`, `boxMeanArea_cube`, `boxMeanArea_fixed_volume` | The face-area bounds for rectangular boxes are sharp at a cube, and equality in the fixed-volume minimum forces equal sides. |
 
-[Challenge.lean](Palomar/Challenge.lean) states the results and
-[Solution.lean](Palomar/Solution.lean) imports the proofs. The library also proves the
-second and fourth cube moments, $1/32$ and $11/4800$. [Proof coverage](docs/RESULTS.md)
+The manuscript gives the general algebraic-polytope moment theorem, the geometric
+density theorem, the full affine shape comparisons, and the correctness and error
+analysis for the vertex algorithms. [Formalization metadata](Palomar/formalization.yaml)
 
-## How the proof works
+## How the proofs work
 
-Each component of the cross product is twice the signed area of a projected triangle
-in a unit square, so $0\le P\le3/4$. The binomial expansion of $(1-(1-P))^{-1/2}$,
-multiplied by $P$, expresses the area as a sum of nonnegative terms, with each term
-zero when $P=0$. Monotone convergence moves the expectation through the series.
-Each term is then the integral of a rational polynomial. Bounding the remaining
-binomial coefficients by the first omitted coefficient gives a geometric tail bound
-before integration. [Lean proof](CubeTriangle/Mean.lean)
+Parameterize the plane of the triangle by its height and normal. The projected
+triangle determinant appears in both the area and the Jacobian. For an odd
+moment, their product has an even power of the determinant, so integration in the
+projected vertices and plane height yields a rational function of the slopes.
+Stereographic coordinates and Stokes' theorem reduce the remaining integral to
+rational and logarithmic edge integrals.
 
-For faster evaluation, parameterize a triangle by its plane and its three projected
-vertices. The area and the Jacobian each supply a factor of the projected
-determinant. Integrating their product reduces it to the determinant of a planar
-section moment matrix. The remaining integral gives the cube certificate and leads
-to the general polytope moment formulas. [Manuscript](docs/paper/main.pdf)
+The density proof conditions on the line through the first pair of points. A
+polar change of variables expresses the density through overlaps of superlevel
+sets of the chord-length function. These sets are nested and convex. Their
+overlaps decrease with the translation distance by Brunn-Minkowski. The overlap
+at zero gives the two-point energy. [Manuscript source](docs/paper/README.md)
+
+## Compute from vertices
+
+```sh
+lake exe triangleMoments examples/scalene-tetrahedron.json certify 1e-14
+make -C cpp
+cpp/build/triangle-moments examples/octahedron.json even 4
+```
+
+Both calculators accept rational vertices of a full-dimensional convex
+three-polytope. [Example inputs](examples/) · [Calculator commands](cpp/README.md)
 
 ## Prior work
 
-Weisstein records the estimate $0.15107\pm0.00003$ in *Cube Triangle Picking*.
-Beck discusses the cube's first triangle-area moment in his survey of metric
-moments. Reichenwallner gives bounds for the mean area in a tetrahedron.
-[MathWorld](https://mathworld.wolfram.com/CubeTrianglePicking.html) · [Beck, §1.2.2](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=40) · [Reichenwallner](https://doi.org/10.1007/s00605-017-1077-3)
+Reichenwallner studies triangle-area moments in a tetrahedron and Beck surveys
+metric moments of random simplices. Fabila-Monroy, Huemer and Mitsche give the
+planar density at zero, and Grimmett and Janson obtain the planar small-area
+asymptotic. Weisstein records a numerical estimate for the unit cube.
+[Reichenwallner](https://doi.org/10.1007/s00605-017-1077-3) · [Beck](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=40) · [Fabila-Monroy, Huemer and Mitsche](https://doi.org/10.1556/SSCMATH.52.2015.1.1301) · [Grimmett and Janson](https://arxiv.org/abs/math/0208044) · [MathWorld](https://mathworld.wolfram.com/CubeTrianglePicking.html)
 
-## Verification
+## Layout and verification
+
+The Lean library groups geometry, cube results, probability and numerics by
+subject. The [layout guide](docs/layout.md) points to the library modules,
+calculators, manuscript, and Palomar entry points.
 
 ```sh
 lake exe cache get
@@ -77,24 +88,10 @@ lake build
 lake test
 lake env lean scripts/Audit.lean
 lake env lake comparator --config=Palomar/comparator.json
-```
-
-Lean and Mathlib are pinned at `v4.35.0-rc2`. The audit checks the library for
-dependencies beyond `propext`, `Classical.choice` and `Quot.sound`. Comparator
-checks the Challenge against the Solution with Lean and NanoDa. The
-[Palomar metadata](Palomar/formalization.yaml) maps each comparison target to the
-manuscript. [Verification guide](docs/verification.md)
-
-## Compute from vertices
-
-```sh
-lake exe triangleMoments examples/unit-cube.json certify 1e-39
 make -C cpp test
-cpp/build/triangle-moments examples/octahedron.json even 4
 ```
 
-Both implementations accept rational vertices of a full-dimensional convex
-three-polytope. They compute exact even moments and enclose odd moments,
-cumulative probabilities and the mean. The general geometry and numerical
-error guarantees are proved in the manuscript. [C++ guide](cpp/README.md) ·
-[Manuscript source and build](docs/paper/README.md)
+Lean and Mathlib are pinned at `v4.35.0-rc2`. The library audit checks that
+proofs depend only on `propext`, `Classical.choice` and `Quot.sound`.
+Comparator checks the exported proofs against the Challenge statements.
+[Verification guide](docs/verification.md)

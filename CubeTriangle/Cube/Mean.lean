@@ -1,8 +1,8 @@
 module
 
-public import CubeTriangle.Geometry
-public import CubeTriangle.Moments
-public import CubeTriangle.Rate
+public import CubeTriangle.Geometry.Area
+public import CubeTriangle.Cube.Moments
+public import CubeTriangle.Probability.SqrtSeriesTail
 
 @[expose] public section
 

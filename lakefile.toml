@@ -1,7 +1,7 @@
 name = "CubeTriangle"
 version = "0.1.0"
 testDriver = "polytopeCliTest"
-defaultTargets = ["CubeTriangle", "Palomar", "Numerics", "TetrahedronNumerics", "triangleMoments"]
+defaultTargets = ["CubeTriangle", "Palomar", "Certificates", "triangleMoments"]
 
 [[require]]
 name = "mathlib"
@@ -17,16 +17,17 @@ name = "Palomar"
 globs = ["Palomar.+"]
 
 [[lean_lib]]
-name = "Numerics"
-
-[[lean_lib]]
-name = "TetrahedronNumerics"
+name = "Certificates"
+srcDir = "scripts"
+roots = ["CubeCertificate", "TetrahedronCertificate"]
 
 [[lean_exe]]
 name = "triangleMoments"
-root = "PolytopeNumerics"
+srcDir = "app"
+root = "TriangleMoments"
 
 [[lean_exe]]
 name = "polytopeCliTest"
-root = "PolytopeCLITest"
+srcDir = "tests"
+root = "TriangleMomentsTest"
 needs = ["triangleMoments"]

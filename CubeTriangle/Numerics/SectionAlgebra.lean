@@ -7,7 +7,7 @@ public section
 /-!
 # Exact arithmetic for the two section polynomials
 
-After multiplication by (pq)^5 the two sides of paper (3) have total degree
+After multiplication by (pq)^5 the two sides of the cube section weight formula have total degree
 at most 11. Each raw moment of bidegree (i,j) has degree at most i+j+2 in
 (h,p,q). In each determinant product the three bidegrees sum to total order
 4, giving degree 10. Integrating between linear knots adds at most one.
@@ -23,12 +23,12 @@ def corrections : List (Nat × Nat × Int) :=
 def basePolynomial : List (Nat × Int) :=
   [(0, 140), (2, 84), (3, -40), (4, 19), (5, -5)]
 
-def weights : List Rat :=
+@[expose] def weights : List Rat :=
   [16067, 106300, -48525, 272400, -260550, 427368,
     -260550, 272400, -48525, 106300, 16067]
 
 /-- Closed eleven-node quadrature on [0,1]. -/
-def quadrature (f : Rat → Rat) : Rat :=
+@[expose] def quadrature (f : Rat → Rat) : Rat :=
   (weights.zipIdx.map (fun (w,j) => w * f ((j : Rat) / 10))).sum / 598752
 
 set_option maxRecDepth 32768 in

@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.PolytopeGeometry
-public import CubeTriangle.SectionAlgebra
+public import CubeTriangle.Numerics.Polytope.Hull
+public import CubeTriangle.Numerics.SectionAlgebra
 
 public section
 

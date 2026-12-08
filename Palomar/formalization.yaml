@@ -1,15 +1,23 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "The mean area of a random triangle in the unit cube, in Lean 4"
+  name: "Random triangle areas in convex polytopes"
   description: >-
-    For three independent uniform points in the solid unit cube, Lean proves that the
-    mean Euclidean triangle area equals an explicit series with rational terms and
-    gives bounds after each finite truncation. Further formal results give rectangular-box
-    inequalities, determinacy of a bounded nonnegative law from even moments, probability
-    bounds, and a bound for a square-root integral with bounded continuous density.
-    The manuscript derives geometric integration and error formulas for the suite of
-    certified computations on convex three-polytopes with rational vertices.
+    The manuscript evaluates all nonnegative integer moments of the area of a triangle
+    with independent volume-uniform vertices in a convex three-polytope with algebraic
+    vertices. Even moments are algebraic.
+    Odd moments use logarithms and dilogarithms, with a fixed finite set of special
+    values per polytope. For convex bodies in dimension d at least two, the
+    (d minus one)st power of area has a continuous nonincreasing density with an
+    explicit value at zero. For rational three-polytopes the algorithms compute
+    exact even moments and certify odd moments, cumulative probabilities and the mean.
+
+
+    Lean proves determinacy of bounded nonnegative laws by even moments, binomial
+    CDF bounds, square-root integral series and error bounds, and identities for
+    stereographic denominators, tetrahedron sections and rational quadrature.
+    It also proves the exact cube mean series with truncation bounds, exact cube
+    moments, and fixed-volume optimality among rectangular boxes.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
   responsible_maintainers: ["The-Anh Vu-Le"]
@@ -21,7 +29,7 @@ sources:
     type: "original-proof"
     relationship: "other"
     location: "docs/paper/main.pdf"
-    note: "The cube-area series and the compared auxiliary results are proved in Lean. The general polytope and distribution results and the numerical error analysis are proved in the manuscript."
+    note: "The manuscript gives the moment, distribution, shape comparison and computational results. The alignment below identifies the mathematical statements with Lean proofs."
   - title: "Empty non-convex and convex four-gons in random point sets"
     authors: ["Ruy Fabila-Monroy", "Clemens Huemer", "Dieter Mitsche"]
     id: "https://doi.org/10.1556/SSCMATH.52.2015.1.1301"
@@ -57,15 +65,18 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The compared results prove the cube series with truncation bounds and its Euclidean interpretation,
-    rectangular-box bounds and fixed-volume equality, a stereographic denominator lemma and the
-    determinant identity for a tetrahedron section, determination of a bounded nonnegative law by
-    its even moments, the binomial CDF inequality, and the finite density-dependent truncation
-    bound for the mean series. Further Lean results prove the second and fourth cube moments and
-    a specific tetrahedron section weight.
+    The compared results cover even-moment determinacy, the binomial CDF inequality,
+    square-root integral series and finite bounds over arbitrary finite measures,
+    and the sharper finite bound under a bounded continuous density. They also cover
+    the anchored orientation denominator, tetrahedron section moments and determinant,
+    an exact coordinate-tetrahedron section weight, and the exactness of rational
+    quadrature on monomials through degree ten. The cube results cover Euclidean area,
+    the squared-area bound, rational polynomial integrals, the exact second and
+    fourth moments, the mean series and its bounds, scaling, and the fixed-volume
+    inequality and equality for rectangular boxes.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  axioms: []
 automation:
   methods:
     - method: agent
@@ -99,6 +110,30 @@ review:
 alignment:
   namespace: "CubeTriangle"
   statements:
+    - source: "The rational series for the unit cube, definition of squared area P"
+      lean: "CubeTriangle.triangleArea_eq_cross_norm"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The rational series for the unit cube, angle formula"
+      lean: "CubeTriangle.triangleArea_eq_sine"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The rational series for the unit cube, support bound for squared area"
+      lean: "CubeTriangle.areaSq_mem"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The rational series for the unit cube, polynomial integration functional"
+      lean: "CubeTriangle.integral_eval_cube"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The rational series for the unit cube, exact even moments"
+      lean: "CubeTriangle.second_area_moment"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The rational series for the unit cube, exact even moments"
+      lean: "CubeTriangle.fourth_area_moment"
+      module: "Palomar.Solution"
+      status: "proved"
     - source: "The rational series for the unit cube, displayed mean"
       lean: "CubeTriangle.meanArea_hasSum"
       module: "Palomar.Solution"
@@ -111,10 +146,6 @@ alignment:
       lean: "CubeTriangle.meanArea_error_le"
       module: "Palomar.Solution"
       status: "proved"
-    - source: "The rational series for the unit cube, definition of squared area P"
-      lean: "CubeTriangle.triangleArea_eq_cross_norm"
-      module: "Palomar.Solution"
-      status: "proved"
     - source: "Sharp comparisons for parallelepipeds and tetrahedra, lower bound for diagonal maps"
       lean: "CubeTriangle.boxMeanArea_surface_lower"
       module: "Palomar.Solution"
@@ -123,16 +154,44 @@ alignment:
       lean: "CubeTriangle.boxMeanArea_surface_upper"
       module: "Palomar.Solution"
       status: "proved"
+    - source: "Sharp comparisons for parallelepipeds and tetrahedra, similarities"
+      lean: "CubeTriangle.boxMeanArea_cube"
+      module: "Palomar.Solution"
+      status: "proved"
     - source: "Sharp comparisons for parallelepipeds and tetrahedra, equality for diagonal maps"
       lean: "CubeTriangle.boxMeanArea_fixed_volume"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "A pole-free primitive on a slope polygon, real-part identity"
+      lean: "CubeTriangle.Polytope.lineForm_segment_re"
       module: "Palomar.Solution"
       status: "proved"
     - source: "A pole-free primitive on a slope polygon, nonvanishing along the anchored segment"
       lean: "CubeTriangle.Polytope.lineForm_segment_ne_zero"
       module: "Palomar.Solution"
       status: "proved"
+    - source: "An explicit formula for every tetrahedron, reference triangle moments"
+      lean: "CubeTriangle.Tetrahedron.reference_quadratic"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "An explicit formula for every tetrahedron, quadrilateral raw moments"
+      lean: "CubeTriangle.Tetrahedron.section_quadratic"
+      module: "Palomar.Solution"
+      status: "proved"
     - source: "An explicit formula for every tetrahedron, determinant of the quadrilateral section moment matrix"
       lean: "CubeTriangle.Tetrahedron.section_det"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "An explicit formula for every tetrahedron, section weight at slopes (1/3,2/3)"
+      lean: "CubeTriangle.Tetrahedron.rightSectionAtThirds_value"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The rational series for the unit cube, square-root integral and truncation"
+      lean: "CubeTriangle.hasSum_integral_sqrt"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "The rational series for the unit cube, square-root integral and truncation"
+      lean: "CubeTriangle.integral_sqrt_bounds"
       module: "Palomar.Solution"
       status: "proved"
     - source: "Exact even moments from rational vertices, moment determinacy proposition"
@@ -145,6 +204,10 @@ alignment:
       status: "proved"
     - source: "Odd moments and the sharp cube series error, finite bound for j = 0 and h = 1"
       lean: "CubeTriangle.integral_sqrt_density_error"
+      module: "Palomar.Solution"
+      status: "proved"
+    - source: "A plane-section evaluation for the cube, rational quadrature rule"
+      lean: "CubeTriangle.SectionAlgebra.quadrature_rule_monomials"
       module: "Palomar.Solution"
       status: "proved"
 acknowledgements: "The Lean and Mathlib communities and the Palomar template maintainers."

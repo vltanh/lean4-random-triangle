@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.CubeNumerics
-meta import CubeTriangle.CubeNumerics
+public import CubeTriangle.Numerics.Cube
+meta import CubeTriangle.Numerics.Cube
 
 public section
 
@@ -15,4 +15,4 @@ def main (args : List String) : IO Unit := do
     match degree.toNat? with
     | some n => CubeTriangle.Numerics.display n
     | none => throw (IO.userError "The degree must be a natural number")
-  | _ => throw (IO.userError "usage: lean --run Numerics.lean [degree]")
+  | _ => throw (IO.userError "usage: lean --run scripts/CubeCertificate.lean [degree]")

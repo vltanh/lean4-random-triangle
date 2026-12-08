@@ -2,30 +2,30 @@ module
 
 public meta import Lean.Elab.Command
 import all CubeTriangle
-import all CubeTriangle.Analytic
-import all CubeTriangle.BinomialCDF
-import all CubeTriangle.Boxes
-import all CubeTriangle.Chamber
-import all CubeTriangle.CubeNumerics
-import all CubeTriangle.DensityRate
-import all CubeTriangle.Euclidean
-import all CubeTriangle.ExplicitMoments
-import all CubeTriangle.Geometry
-import all CubeTriangle.Mean
-import all CubeTriangle.MomentBounds
-import all CubeTriangle.Moments
-import all CubeTriangle.OctahedronCubature
-import all CubeTriangle.PolytopeCubature
-import all CubeTriangle.PolytopeDistribution
-import all CubeTriangle.PolytopeEnclosure
-import all CubeTriangle.PolytopeGeometry
-import all CubeTriangle.PolytopeMoments
-import all CubeTriangle.PolytopeSections
-import all CubeTriangle.Rate
-import all CubeTriangle.SectionAlgebra
-import all CubeTriangle.SlopeCells
-import all CubeTriangle.Tetrahedron
-import all CubeTriangle.TetrahedronCubature
+import all CubeTriangle.Cube.Boxes
+import all CubeTriangle.Cube.ExplicitMoments
+import all CubeTriangle.Cube.Mean
+import all CubeTriangle.Cube.Moments
+import all CubeTriangle.Geometry.Area
+import all CubeTriangle.Geometry.CrossProduct
+import all CubeTriangle.Geometry.Stereographic
+import all CubeTriangle.Geometry.TetrahedronSection
+import all CubeTriangle.Numerics.Cube
+import all CubeTriangle.Numerics.Octahedron
+import all CubeTriangle.Numerics.Polytope.Cubature
+import all CubeTriangle.Numerics.Polytope.Distribution
+import all CubeTriangle.Numerics.Polytope.Enclosures
+import all CubeTriangle.Numerics.Polytope.Hull
+import all CubeTriangle.Numerics.Polytope.Moments
+import all CubeTriangle.Numerics.Polytope.Sections
+import all CubeTriangle.Numerics.Polytope.SlopeCells
+import all CubeTriangle.Numerics.SectionAlgebra
+import all CubeTriangle.Numerics.Tetrahedron
+import all CubeTriangle.Probability.BinomialCDF
+import all CubeTriangle.Probability.DensityTail
+import all CubeTriangle.Probability.EvenMomentDeterminacy
+import all CubeTriangle.Probability.SqrtSeries
+import all CubeTriangle.Probability.SqrtSeriesTail
 import all Palomar.Solution
 
 /-! Check the axioms of the triangle-area library, including private declarations. -/

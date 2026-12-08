@@ -17,7 +17,7 @@ cpp/build/triangle-moments examples/scalene-tetrahedron.json plan 1e-14
 
 The cube certificate contains $0.151076027132377761877644836188464828565\ldots$. The octahedron's fourth moment is exactly $937/196000$. The tetrahedron plan chooses three panels per axis and 21,609 tensor nodes. Compiling and running the native program requires no Lean installation.
 
-To evaluate a classical mean directly, use `cpp/build/triangle-moments classical SHAPE [SIZE [TOLERANCE]]`. The result includes an exact expression in rational numbers and $\pi$, plus outward-rounded decimal bounds. The supported laws are the square interior, disk interior, circle circumference, ball interior and sphere surface. The square takes its side length and the others take a radius. The defaults are unit size and absolute width $10^{-18}$. For example, `classical circle 2` gives $6/\pi$. [Classical results and sources](../docs/RESULTS.md)
+To evaluate a classical mean directly, use `cpp/build/triangle-moments classical SHAPE [SIZE [TOLERANCE]]`. The result includes an exact expression in rational numbers and $\pi$, plus outward-rounded decimal bounds. The supported laws are the square interior, disk interior, circle circumference, ball interior and sphere surface. The square takes its side length and the others take a radius. The defaults are unit size and absolute width $10^{-18}$. For example, `classical circle 2` gives $6/\pi$. [Classical results and sources](../docs/results.md)
 
 ## Inputs and outputs
 
@@ -48,11 +48,11 @@ These elapsed times are single runs of the public command on an AMD EPYC 9V74 wi
 
 | Files | Responsibility |
 |---|---|
-| [main.cpp](main.cpp), [input.hpp](input.hpp) | Command selection, exact coordinate input and outward decimal output |
-| [geometry.hpp](geometry.hpp), [moments.hpp](moments.hpp) | Convex hull, tetrahedralization, rational moments, odd-moment and probability bounds |
-| [mean.hpp](mean.hpp), [cubature.hpp](cubature.hpp) | Plane sections, floating-point estimate, general certified quadrature |
-| [classical.hpp](classical.hpp), [pi.hpp](pi.hpp) | Five classical sampling laws and rational bounds for $\pi$ |
-| [cube.hpp](cube.hpp), [tetrahedron.hpp](tetrahedron.hpp), [octahedron.hpp](octahedron.hpp) | Specialized mean certificates |
-| [check.cpp](check.cpp) | Native regression tests against exact moments and previously certified values |
+| [main.cpp](src/main.cpp), [input.hpp](include/triangle/input.hpp) | Command selection, exact coordinate input and outward decimal output |
+| [geometry.hpp](include/triangle/geometry.hpp), [moments.hpp](include/triangle/moments.hpp) | Convex hull, tetrahedralization, rational moments, odd-moment and probability bounds |
+| [mean.hpp](include/triangle/mean.hpp), [cubature.hpp](include/triangle/cubature.hpp) | Plane sections, floating-point estimate, general certified quadrature |
+| [classical.hpp](include/triangle/classical.hpp), [pi.hpp](include/triangle/pi.hpp) | Classical sampling laws and rational bounds for $\pi$ |
+| [cube.hpp](include/triangle/cube.hpp), [tetrahedron.hpp](include/triangle/tetrahedron.hpp), [octahedron.hpp](include/triangle/octahedron.hpp) | Specialized mean certificates |
+| [check.cpp](tests/check.cpp) | Native regression tests against exact moments and certified mean enclosures |
 
-The rigorous numerical bounds use the geometric and analytic proofs in the manuscripts. The Palomar package checks the formal theorems independently. [Research results and proof coverage](../docs/RESULTS.md)
+The rigorous numerical bounds use the geometric and analytic proofs in the manuscript. The Palomar package checks the formal theorems independently. [Research results and proof coverage](../docs/results.md)

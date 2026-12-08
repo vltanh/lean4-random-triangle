@@ -1,8 +1,8 @@
 module
 
-public import CubeTriangle.SectionAlgebra
-public import CubeTriangle.PolytopeGeometry
-meta import CubeTriangle.SectionAlgebra
+public import CubeTriangle.Numerics.SectionAlgebra
+public import CubeTriangle.Numerics.Polytope.Hull
+meta import CubeTriangle.Numerics.SectionAlgebra
 
 public section
 
@@ -10,7 +10,7 @@ public section
 # Certified mean triangle area in a rational tetrahedron
 
 The degree-48 rule and section weights are shared with the regular and
-coordinate tetrahedron benchmarks in `TetrahedronNumerics.lean`. The
+coordinate tetrahedron benchmarks in `scripts/TetrahedronCertificate.lean`. The
 geometric reduction and analytic error estimates are given in the manuscripts.
 -/
 

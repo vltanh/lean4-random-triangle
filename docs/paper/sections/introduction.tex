@@ -6,17 +6,8 @@ Even moments can be integrated as polynomials in the vertex coordinates.
 The mean and other odd moments involve a square root, and their evaluation
 depends on how the body cuts the planes of possible triangles.
 
-For the solid unit cube, Weisstein \cite{weisstein} records the estimate
-$0.15107\pm0.00003$, and Beck \cite[\S1.2.2]{beck} discusses the first area
-moment. Integrating the binomial expansion of $\sqrt{A^2}$ gives the exact
-rational series \eqref{eq:cube-series}. Its coefficients require only the
-integrals of monomials on the cube. Section~\ref{sec:cube-quadrature} uses
-the plane through the vertices to obtain a faster series and a certified
-enclosure. Section~\ref{sec:cube-dilog} specifies a finite endpoint evaluation
-over $\Q(i,\sqrt2,\sqrt3)$.
-
-The same plane coordinates yield a finite special-function evaluation for
-odd moments of any full-dimensional algebraic three-polytope
+Coordinates for the plane through the three points give a finite
+special-function evaluation for odd moments of any full-dimensional algebraic three-polytope
 (Theorem~\ref{thm:main}). On each region of fixed vertex-height order, the
 moments of the projected section are rational in the slopes after integration
 in the plane height. Stereographic coordinates turn the remaining integrand
@@ -32,3 +23,12 @@ translated intersections give monotonicity (Theorem~\ref{thm:area-density}).
 The value at zero gives the small-area limit and controls truncation of
 positive series for odd moments. For rational polytopes, exact even-moment
 integration and orientation quadrature give complementary certificates.
+
+For the solid unit cube, Weisstein \cite{weisstein} records the estimate
+$0.15107\pm0.00003$, and Beck \cite[\S1.2.2]{beck} discusses the first area
+moment. Integrating the binomial expansion of $\sqrt{A^2}$ gives the exact
+rational series \eqref{eq:cube-series}. Its coefficients require only the
+integrals of monomials on the cube. Appendix~\ref{sec:cube-quadrature} uses
+the plane through the vertices to obtain a faster series and a certified
+enclosure. Appendix~\ref{sec:cube-dilog} specifies a finite endpoint evaluation
+over $\Q(i,\sqrt2,\sqrt3)$.

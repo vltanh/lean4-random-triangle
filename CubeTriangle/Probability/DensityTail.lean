@@ -1,6 +1,6 @@
 module
 
-public import CubeTriangle.Rate
+public import CubeTriangle.Probability.SqrtSeriesTail
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 public section

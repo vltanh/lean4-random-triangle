@@ -1,6 +1,6 @@
 module
 
-public import CubeTriangle.PolytopeCubature
+public import CubeTriangle.Numerics.Polytope.Cubature
 
 public section
 

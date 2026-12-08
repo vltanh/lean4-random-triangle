@@ -1,6 +1,6 @@
 module
 
-public import CubeTriangle.Analytic
+public import CubeTriangle.Probability.SqrtSeries
 
 public section
 

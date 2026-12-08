@@ -1,10 +1,10 @@
-#include "classical.hpp"
-#include "cube.hpp"
-#include "cubature.hpp"
-#include "input.hpp"
-#include "moments.hpp"
-#include "octahedron.hpp"
-#include "tetrahedron.hpp"
+#include "triangle/classical.hpp"
+#include "triangle/cube.hpp"
+#include "triangle/cubature.hpp"
+#include "triangle/input.hpp"
+#include "triangle/moments.hpp"
+#include "triangle/octahedron.hpp"
+#include "triangle/tetrahedron.hpp"
 
 #include <charconv>
 #include <iomanip>

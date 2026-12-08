@@ -2,9 +2,9 @@ CXX ?= c++
 CXXFLAGS ?= -O2
 CPPFLAGS ?=
 LDLIBS += -lgmpxx -lgmp
-FLAGS = $(CPPFLAGS) $(CXXFLAGS) -std=c++17 -Wall -Wextra -Wpedantic
+FLAGS = -Iinclude $(CPPFLAGS) $(CXXFLAGS) -std=c++17 -Wall -Wextra -Wpedantic
 PROGRAM = build/triangle-moments
-HEADERS = $(wildcard *.hpp)
+HEADERS = $(wildcard include/triangle/*.hpp)
 
 .PHONY: all test clean
 all: $(PROGRAM)
@@ -12,10 +12,10 @@ all: $(PROGRAM)
 build:
 	mkdir -p $@
 
-$(PROGRAM): main.cpp $(HEADERS) | build
+$(PROGRAM): src/main.cpp $(HEADERS) Makefile | build
 	$(CXX) $(FLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
 
-build/check: check.cpp $(HEADERS) | build
+build/check: tests/check.cpp $(HEADERS) Makefile | build
 	$(CXX) $(FLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
 
 test: $(PROGRAM) build/check

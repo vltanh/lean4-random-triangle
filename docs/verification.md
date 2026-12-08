@@ -22,8 +22,8 @@ Mathlib-only Challenge. The Solution re-exports their proved counterparts.
 ## Certificates
 
 ```sh
-lake env lean --run Numerics.lean
-lake env lean --run TetrahedronNumerics.lean
+lake env lean --run scripts/CubeCertificate.lean
+lake env lean --run scripts/TetrahedronCertificate.lean
 lake exe triangleMoments examples/octahedron.json certify 1e-42
 make -C cpp test
 make -C docs/paper check
@@ -33,7 +33,7 @@ The numerical programs evaluate rational expressions, interpolate with rational
 weights and round radicals outwards. The manuscript proves the validity of the
 plane change of variables and the analytic error bounds. The even-moment
 identities for the unit cube also have kernel-checked proofs.
-[Manuscript](paper/main.pdf) · [Cube moments in Lean](../CubeTriangle/ExplicitMoments.lean)
+[Manuscript](paper/main.pdf) · [Cube moments in Lean](../CubeTriangle/Cube/ExplicitMoments.lean)
 
 ## Palomar
 

@@ -26,33 +26,33 @@
 \maketitle
 
 \begin{abstract}
-Three independent uniform points in the solid unit cube span a Euclidean triangle
-of mean area $0.151076027132377761877644836188464828565\ldots$. An exact positive
-rational series gives finite truncation bounds, and a geometrically convergent
-plane-section series certifies the decimal value. For a three-dimensional convex
-polytope with algebraic vertices, every odd area moment admits a finite evaluation
-in logarithms and classical dilogarithms at algebraic arguments, and a common
-finite set of special values suffices for all orders. For a convex body in
-dimension $d\ge2$, the $(d-1)$st power of the area has a continuous
-nonincreasing density whose value at zero is a two-point energy. The density
-gives the leading truncation error of the cube's rational series and quantitative
-bounds for recovering moments and probabilities. We give certified algorithms
-from rational vertices and describe the accompanying Lean formalization.
+For three independent volume-uniform points in a convex three-polytope with
+algebraic vertices, every even moment of the Euclidean triangle area is
+algebraic. Every odd moment has a finite evaluation in logarithms and
+classical dilogarithms at algebraic arguments. A common finite set of special
+values suffices for all orders of a fixed three-polytope. For a convex body
+in dimension $d\ge2$, the $(d-1)$st power of the area has a continuous
+nonincreasing density whose value at zero is a two-point energy. For rational
+three-polytopes we give algorithms for exact even moments and certified
+intervals for odd moments, cumulative probabilities and the mean. In the
+unit cube an exact rational series gives explicit truncation bounds, and a
+plane-section series certifies the mean
+$0.151076027132377761877644836188464828565\ldots$.
 \end{abstract}
 
 \input{sections/introduction}
-\input{sections/cube_series}
-\input{sections/polytope_moments}
-\input{sections/shape_comparisons}
-\input{sections/even_moments}
-\input{sections/area_distribution}
-\input{sections/odd_moments}
-\input{sections/mean_computation}
+\input{sections/polytope-moments}
+\input{sections/shape-comparisons}
+\input{sections/even-moments}
+\input{sections/area-distribution}
+\input{sections/cube-series}
+\input{sections/odd-moments}
+\input{sections/mean-computation}
 \input{sections/verification}
 
 \appendix
-\input{sections/cube_plane}
-\input{sections/cube_dilogarithms}
-\input{sections/tetrahedron_sections}
+\input{appendices/cube-section-series}
+\input{appendices/cube-dilogarithms}
+\input{appendices/tetrahedron-sections}
 \input{references}
 \end{document}

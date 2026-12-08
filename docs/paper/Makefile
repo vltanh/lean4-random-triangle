@@ -1,4 +1,4 @@
-SOURCES := main.tex references.tex $(wildcard sections/*.tex)
+SOURCES := main.tex references.tex $(wildcard sections/*.tex sections/mean/*.tex appendices/*.tex)
 TECTONIC ?=
 
 .PHONY: pdf check

@@ -34,7 +34,21 @@ This follows by integrating monomials over the triangle with legs $t$. Insert th
 \[
  0,\ q,\ p,\ \min(1,p+q),\ \max(1,p+q),\ 1+q,\ 1+p,\ 1+p+q .
 \]
-Division by $(pq)^5$ converts the integrated determinant back to $(x,y)$ coordinates and yields \eqref{eq:cube-weight}. The program \texttt{Numerics.lean} checks the two polynomial identities by rational interpolation.
+Division by $(pq)^5$ converts the integrated determinant back to $(x,y)$ coordinates and yields \eqref{eq:cube-weight}. The program \texttt{scripts/CubeCertificate.lean} checks the two polynomial identities by rational interpolation.
+
+
+For each normalized height slab, the determinant is a polynomial of degree
+at most ten. The closed rational rule on $[0,1]$ uses nodes $j/10$ with
+the following numerators for its weights:
+\[
+\begin{split}
+ &(16067,106300,-48525,272400,-260550,427368,\\
+ &\qquad -260550,272400,-48525,106300,16067).
+\end{split}
+\]
+The common denominator is $598752$. Applying the rule to $x^k$ gives
+$1/(k+1)$ for $0\le k\le10$, by rational arithmetic. Linearity then
+gives the exact integral of each determinant polynomial.
 
 \subsection{The geometrically convergent series}
 Write $L[f]=72\int_W f(p,q)d(p,q)\dd p\dd q$, $M_k=L[(p^2+q^2)^k]$, and $T_n=\sum_{k=0}^n(-1)^{n-k}\binom nk M_k$. The fast series is

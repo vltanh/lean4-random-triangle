@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.PolytopeSections
-public import CubeTriangle.SlopeCells
+public import CubeTriangle.Numerics.Polytope.Sections
+public import CubeTriangle.Numerics.Polytope.SlopeCells
 
 public section
 

@@ -1,14 +1,14 @@
 module
 
-public import CubeTriangle.SectionAlgebra
-meta import CubeTriangle.SectionAlgebra
+public import CubeTriangle.Numerics.SectionAlgebra
+meta import CubeTriangle.Numerics.SectionAlgebra
 
 public section
 
 /-!
 # Rational evaluation of the plane-section series
 
-Run `lake env lean --run Numerics.lean` for the 39-decimal enclosure in the
+Run `lake env lean --run scripts/CubeCertificate.lean` for the 39-decimal enclosure in the
 paper. All arithmetic is exact. The analytic justification of this faster
 series is in the paper. The Palomar solution proves the rational series for
 the cube mean independently, and does not import this executable.

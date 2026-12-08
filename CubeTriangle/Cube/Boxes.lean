@@ -1,8 +1,8 @@
 module
 
-public import CubeTriangle.ExplicitMoments
-public import CubeTriangle.Mean
-public import CubeTriangle.Euclidean
+public import CubeTriangle.Cube.ExplicitMoments
+public import CubeTriangle.Cube.Mean
+public import CubeTriangle.Geometry.CrossProduct
 public import Mathlib.Tactic.FinCases
 
 @[expose] public section

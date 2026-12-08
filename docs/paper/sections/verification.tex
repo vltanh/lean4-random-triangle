@@ -23,25 +23,25 @@ Octahedron with vertices $\pm e_i$ & $0.181272505694171368042796647993297127881$
 \caption{Mean areas for independent volume-uniform points.}\label{tab:means}
 \end{table}
 
-The companion Lean 4 development uses the product of Lebesgue probability
-measures on $[0,1]$ for the cube sample. Its area definition is identified with
-half the Euclidean cross-product norm. The statements in
-\texttt{Palomar/Challenge.lean} and their proofs correspond to the following
-arguments.
+The Lean 4 declarations in \texttt{Palomar/Challenge.lean} correspond to
+the following results.
 \begin{itemize}
-\item Section~\ref{sec:cube-series} gives the rational cube series and both
-finite truncation bounds. Lean also proves the explicit second and fourth
-cube moments.
-\item Equation~\eqref{eq:shape-bounds} and the equality case are formalized
-for rectangular boxes. The general affine comparison and its tetrahedron
-application use the area-weighted normal argument in the text.
-\item Equation~\eqref{eq:anchor-identity} yields the anchored-segment
-nonvanishing theorem. Lean also proves the iterated-integral determinant
-identity in Section~\ref{sec:tetrahedron}.
 \item Proposition~\ref{prop:determinacy} gives determinacy by even moments.
-Proposition~\ref{prop:binomial-cdf} gives the formal binomial inequality
-for an arbitrary probability law on $[0,1]$. The formal square-root integral estimate is the finite
-$j=0$ case of \eqref{eq:odd-error} for a bounded continuous density.
+Proposition~\ref{prop:binomial-cdf} gives a binomial inequality for any
+probability law on $[0,1]$. Section~\ref{sec:cube-series} gives the
+general finite-measure square-root series and its truncation bound.
+The finite $j=0$ case of \eqref{eq:odd-error} covers a bounded continuous density.
+\item Equation~\eqref{eq:anchor-identity} is the real-part identity for the
+stereographic denominator and gives nonvanishing along the anchored segment.
+Appendix~\ref{sec:tetrahedron} gives the quadratic integrals, the
+determinant identity and the exact height integral at slopes $(1/3,2/3)$.
+The rule in Appendix~\ref{sec:cube-quadrature} integrates monomials through
+degree ten.
+\item Section~\ref{sec:cube-series} gives the Euclidean area formulas,
+the squared-area bound and exact rational polynomial integration on the
+cube, as well as the second and fourth moments and the series for the mean.
+The inequalities in \eqref{eq:shape-bounds}, the scaling law and the
+equality case are formalized for rectangular boxes.
 \end{itemize}
 
 The geometric density theorem, the sharp asymptotic, the general

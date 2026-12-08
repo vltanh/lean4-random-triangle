@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.PolytopeMoments
-public import CubeTriangle.PolytopeDistribution
+public import CubeTriangle.Numerics.Polytope.Moments
+public import CubeTriangle.Numerics.Polytope.Distribution
 
 public section
 

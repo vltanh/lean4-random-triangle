@@ -1,12 +1,12 @@
 module
 
 public import Lean.Data.Json
-public import CubeTriangle.CubeNumerics
-public import CubeTriangle.PolytopeEnclosure
-public import CubeTriangle.PolytopeDistribution
-public import CubeTriangle.PolytopeCubature
-public import CubeTriangle.OctahedronCubature
-public import CubeTriangle.TetrahedronCubature
+public import CubeTriangle.Numerics.Cube
+public import CubeTriangle.Numerics.Polytope.Enclosures
+public import CubeTriangle.Numerics.Polytope.Distribution
+public import CubeTriangle.Numerics.Polytope.Cubature
+public import CubeTriangle.Numerics.Octahedron
+public import CubeTriangle.Numerics.Tetrahedron
 
 public section
 

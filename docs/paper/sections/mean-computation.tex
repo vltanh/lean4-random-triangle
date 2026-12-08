@@ -4,8 +4,8 @@ Equation~\eqref{eq:chamber} with $m=1$ gives the mean as an integral of a projec
 section determinant. For computation, use the three charts where a fixed coordinate
 of the plane normal has largest absolute value. Within each chart the section
 weight is piecewise rational in the two slopes.
-\input{sections/algorithm_orientation}
+\input{sections/mean/orientation}
 \paragraph{Cubes in arbitrary orientations.}
 The executable recognizes a cube by its three shortest edge vectors from one corner, tests their pairwise orthogonality and checks all eight subset sums. For these inputs it uses the faster cube section series in \eqref{eq:cube-fast-series}. The area scales by the common squared edge length, which is rational for rational vertices even when the edge length is irrational. For a unit-cube tolerance $\tau$, it takes $N=1+\lfloor\log_2\max(1,\lceil 4/\tau\rceil)\rfloor$, applies the analytic error bound $2^{-(N+1)}$ on each side, and rounds the remaining arithmetic outwards. The CLI checks the final width.
-\input{sections/algorithm_tetrahedron}
-\input{sections/algorithm_octahedron}
+\input{sections/mean/tetrahedron}
+\input{sections/mean/octahedron}

@@ -1,0 +1,47 @@
+\section{The rational series for the unit cube}\label{sec:cube-series}
+Let $X,Y,Z$ be independent uniform points of $[0,1]^3$, and let $A$ be their triangle area. Write the nine coordinates as $u_1,\ldots,u_9$. Set
+\[
+ P(u)=\tfrac14\big\|(Y-X)\mathbin{\times}(Z-X)\big\|^2,\qquad
+ \mathcal C\!\left(\sum_{\alpha}c_\alpha u^\alpha\right)
+    =\sum_{\alpha}\frac{c_\alpha}{\prod_{j=1}^9(\alpha_j+1)} .
+\]
+For $e=Y-X$ and $f=Z-X$ the cross-product identity writes the area as
+$\tfrac12\|e\|\|f\|\sin\angle(e,f)$, with zero area if either edge vanishes.
+Independence and the uniform law send each monomial $u^\alpha$ in the nine
+sample coordinates to $1/\prod_j(\alpha_j+1)$. Thus $\mathcal C$ integrates
+every rational polynomial under the cube law.
+
+The exact mean is
+\begin{equation}
+ \boxed{\displaystyle\E A=
+ \sum_{n=0}^{\infty}\frac{\binom{2n}{n}}{4^n}\,
+           \mathcal C\!\left(P(1-P)^n\right).} \label{eq:cube-series}
+\end{equation}
+Each coordinate of the cross product is twice a signed triangle area in a unit square. Its absolute value is at most one, since the oriented determinant is separately affine in the six coordinates and its extrema occur at corners. Hence $0\le P=A^2\le3/4$. The identity
+\[
+ \sqrt{x}=x\sum_{n\ge0}\binom{2n}{n}4^{-n}(1-x)^n
+\]
+holds for $0<x\le1$ by the binomial theorem. At $x=0$ the left side
+and each summand vanish. More generally, put $c_n=4^{-n}\binom{2n}{n}$.
+For a finite measure $\mu$ and a measurable $f$ with values in $[0,1]$
+almost everywhere, monotone convergence gives
+\[
+ \int \sqrt f\,\dd\mu
+   =\sum_{n\ge0}c_n\int f(1-f)^n\,\dd\mu .
+\]
+With $S_N$ the first $N$ terms of this sum, one has
+\[
+ 0\le \int\sqrt f\,\dd\mu-S_N
+   \le c_N\int (1-f)^N\,\dd\mu .
+\]
+For $f>0$ the upper bound follows by replacing $c_n$ in the tail
+by $c_N$ and summing the geometric series. At $f=0$ the residual is zero.
+Taking $f=P$ and integrating polynomials by $\mathcal C$ proves
+\eqref{eq:cube-series} and the rational enclosure.
+
+\paragraph{Exact even moments.} Direct polynomial evaluation gives $\mathcal C(P)=1/32$ and $\mathcal C(P^2)=11/4800$. The first two contributions to \eqref{eq:cube-series} are therefore $1/32$ and $139/9600$.
+
+\paragraph{Truncation bounds.} For the first $N$ terms of \eqref{eq:cube-series}, the rational error
+bound is $c_N\mathcal C((1-P)^N)$. Since the moment of $(1-P)^N$ is at most
+one, the uniform bound $1/\sqrt{N+1}$ follows from $(N+1)c_N^2\le1$ by
+induction using $c_{N+1}/c_N=(N+1/2)/(N+1)$.

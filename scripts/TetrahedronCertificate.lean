@@ -1,7 +1,7 @@
 module
 
-public import CubeTriangle.TetrahedronCubature
-meta import CubeTriangle.TetrahedronCubature
+public import CubeTriangle.Numerics.Tetrahedron
+meta import CubeTriangle.Numerics.Tetrahedron
 
 public section
 
