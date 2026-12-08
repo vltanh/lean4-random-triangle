@@ -11,20 +11,32 @@ to contain the point. Join the points to make a triangle.
 **If you repeat this over and over, what average triangle area do you get?
 Can you calculate that average exactly from the shape's corners?**
 
-![A triangle inside each of two equal-volume solids. As more triangles are sampled, the running averages approach about 0.15108 square units for the cube and 0.17898 for the regular tetrahedron.](docs/figures/triangle-areas.png)
-
-*Both solids have volume one. The curves show running averages from random
-samples. The dotted lines mark the calculated averages.*
-
 Beck's 2025 thesis reports that in three dimensions and higher, balls were
 the only solids with a known exact average. [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=39)
 
 The paper gives an exact recipe for any solid with flat faces and no dents,
 as long as its corner coordinates are algebraic numbers, such as fractions
-or square roots of whole numbers. For a cube with sides of length one, the
-average is about **0.151076 square units**. Lean verifies an infinite sum of
-fractions that gives the exact value and bounds the error when you stop
-adding terms. [Manuscript](docs/paper/main.pdf) · [Lean proof of the cube mean](RandomTriangle/Cube/Mean.lean)
+or square roots of whole numbers. [Manuscript](docs/paper/main.pdf) · [Try the C++ evaluator](#try-the-c-evaluator)
+
+![A triangle inside each of two equal-volume solids. As more triangles are sampled, the running averages approach about 0.15108 square units for the cube and 0.17898 for the regular tetrahedron.](docs/figures/triangle-areas.png)
+
+*Both solids have volume one. The curves show running averages from random
+samples. The dotted lines mark the calculated averages.*
+
+## Results
+
+Write $A$ for the triangle area. Its moment of order $m$ is the average of
+$A^m$, written $\mathbb E[A^m]$. The mean area is the moment of order one.
+
+| Setting | Result |
+| --- | --- |
+| **Algebraic coordinates** | In a convex three-dimensional polytope, even moments are algebraic and odd moments have a finite evaluation using algebraic numbers, logarithms, and dilogarithms. For a fixed shape, one finite list of special values suffices for all orders. |
+| **Rational coordinates** | Even moments are exact fractions and determine the area distribution. For a fixed shape $K$, the general calculator certifies the mean to interval width $\varepsilon$ using $O_K(\log^2(1/\varepsilon))$ orientation evaluations. |
+| **Unit cube** | The mean is about **0.151076 square units**. Lean proves an exact sum of fractions with an error bound for every partial sum. The second and fourth moments are $1/32$ and $11/4800$. |
+| **Parallelepipeds and tetrahedra** | At fixed volume, the cube minimizes mean area among parallelepipeds and the regular tetrahedron minimizes it among tetrahedra. Each is unique up to congruence. |
+| **Convex bodies in dimension $d\ge2$** | The transformed area $A^{d-1}$ has a continuous, nonincreasing density. Its value at zero gives the leading small-area probability. |
+
+[Full results, numerical values, and proof coverage](docs/results.md)
 
 ## Try the C++ evaluator
 
@@ -44,37 +56,13 @@ For this tetrahedron, `certify` encloses the average near `0.04569733163137`
 in an interval of width at most $10^{-14}$. The exact average of the squared
 areas is `98677/30720000`. [C++ evaluator guide](cpp/README.md) · [Example inputs](examples/)
 
-## Results
+### Mean area formula
 
-| Setting | Result |
-| --- | --- |
-| **Algebraic three-polytopes** | Even area moments are algebraic. Odd moments reduce to algebraic numbers, logarithms, products of logarithms, and dilogarithms at algebraic arguments. For a fixed polytope, one number field and a finite list of special values suffice for all nonnegative integer moments. |
-| **Rational three-polytopes** | Even moments are rational and determine the area law. The evaluator integrates them exactly and uses them to bound odd moments and cumulative probabilities. |
-| **Unit cube** | A positive rational series gives the exact mean. A faster plane-section series certifies `0.151076027132377761877644836188464828565…`. The second and fourth moments are $1/32$ and $11/4800$. |
-| **Parallelepipeds and tetrahedra** | At fixed volume, the cube and regular tetrahedron uniquely minimize mean area in their respective classes, up to congruence. |
-| **Convex bodies in dimension $d\ge2$** | The power $A^{d-1}$ has a continuous nonincreasing density. Its value at zero is an explicit two-point energy and determines the leading small-area probability. |
-
-[Full results and numerical examples](docs/results.md)
-
-## What the evaluator computes
-
-Write $V=\operatorname{vol}(K)$ and
-$Q(X,Y,Z)=\|(Y-X)\times(Z-X)\|^2/4$ for the squared area. The `even` command
-computes
-
-$$
-\mathbb E[A^{2j}]
-=\frac{1}{V^3}\int_{K^3}Q(X,Y,Z)^j\,\mathrm dX\,\mathrm dY\,\mathrm dZ.
-$$
-
-It tetrahedralizes $K$ and integrates the resulting polynomial exactly.
-The `odd` and `cdf` commands use polynomial bounds in $Q$.
-[Even-moment integration](docs/paper/sections/even-moments.tex)
-
-To compute the mean, group the unoriented planes by the dominant coordinate
-of their normal. In chart $i$, put that coordinate last and write the plane
-as $z=h-px-qy$ with $(p,q)\in[-1,1]^2$. Let $S_i(p,q,h)$ be the projection
-of the section of $K$ onto the $(x,y)$ plane, and set
+The mean calculation groups triangles by the plane through their vertices.
+For a solid $K$ of volume $V$, group the planes by the dominant coordinate
+$i$ of their normal. Put that coordinate last and write the plane as
+$z=h-px-qy$ with $(p,q)\in[-1,1]^2$. Project its slice through $K$ onto the
+$(x,y)$ plane to get $S_i(p,q,h)$, and define
 
 $$
 M_i(p,q,h)=\int_{S_i(p,q,h)}v(x,y)v(x,y)^{\mathsf T}\,\mathrm dx\,\mathrm dy,
@@ -91,80 +79,81 @@ $$
 \mathrm dp\,\mathrm dq.
 $$
 
-At each rational slope, the certificate integrates the height polynomial
-exactly between successive vertex heights. The general quadrature then
-encloses the integral over the slopes.
+At a given rational slope $(p,q)$, the general evaluator integrates over
+the plane height $h$ exactly between successive vertex heights. A quadrature
+rule with an error bound encloses the remaining integral over the slopes.
 [Plane-section derivation](docs/paper/sections/polytope-moments.tex) · [C++ implementation](cpp/include/triangle/cubature.hpp)
 
-## Evaluator complexity
+### Even moments and probabilities
 
-For a fixed polytope, the geometry determines the panel subdivision.
-To certify more digits, the planner increases the quadrature degree on
-that same subdivision. A degree-$d$ rule uses $d+1$ nodes along each of
-the two slope coordinates, for $(d+1)^2$ nodes per panel. At a requested
-width of $2^{-b}$, the degree is at most the degree for width one plus
-$b$. This gives $O_K(\log^2(1/\varepsilon))$ orientation evaluations to
-certify the mean to width $\varepsilon$.
+For three points $X,Y,Z$ in $K$, put
+$Q(X,Y,Z)=\|(Y-X)\times(Z-X)\|^2/4$, the squared area. The `even` command
+computes
+
+$$
+\mathbb E[A^{2j}]
+=\frac{1}{V^3}\int_{K^3}Q(X,Y,Z)^j\,\mathrm dX\,\mathrm dY\,\mathrm dZ.
+$$
+
+It splits $K$ into tetrahedra and integrates the polynomial exactly.
+The `odd` and `cdf` commands use polynomial bounds in $Q$.
+[Even-moment integration](docs/paper/sections/even-moments.tex) · [Distribution bounds](docs/results.md#recovering-the-distribution)
+
+### Evaluator complexity
+
+**Mean.** For a fixed polytope $K$, the general rule needs
+$O_K(\log^2(1/\varepsilon))$ orientation evaluations to enclose the mean
+in an interval of width $\varepsilon$. The slope regions stay fixed as
+the requested precision increases. At width $2^{-b}$, the degree is at most
+the degree for width one plus $b$, and a rule of degree $d$ uses $(d+1)^2$
+nodes per region.
 [Mean certificate and cost](docs/paper/sections/mean/orientation.tex) · [Lean proof for the executable planner](RandomTriangle/Numerics/Polytope/Complexity.lean)
 
-The manuscript bounds the even-moment calculation through order $2j$
-by $O(tj^3+j^{10})$ exact arithmetic operations given a decomposition of
-the hull into $t$ tetrahedra. Hull preprocessing, quadrature rule
-construction, and exact operand sizes also affect runtime. The `plan`
-command reports the selected backend and its degree or node count.
+**Even moments.** Given a decomposition of the hull into $t$ tetrahedra,
+the moments through order $2j$ take $O(tj^3+j^{10})$ exact arithmetic
+operations. Hull preprocessing, quadrature rule construction, and operand
+sizes also affect runtime. The `plan` command reports the selected method
+and its degree or node count.
 [Even-moment cost](docs/paper/sections/even-moments.tex) · [C++ planning command](cpp/README.md#computational-complexity)
-
-## How the proofs work
-
-For an odd moment of order $2j+1$, the projected determinant appears with
-power $2j+2$ because the plane change of variables contributes one factor
-of its absolute value. The even power makes the projected integral
-polynomial. Integrating it over the section vertices and height leaves a
-piecewise rational weight in the slopes. Stereographic coordinates and
-Stokes' theorem reduce the remaining integral to rational and logarithmic
-edge integrals.
-
-The cube's symmetries reduce its plane integral to one slope wedge. For shape
-comparisons, the cube and regular tetrahedron have isotropic area-weighted
-normal distributions. Under an affine map, the singular values control the
-change of area. The resulting bounds have equality at fixed volume exactly for
-the original shapes up to congruence.
-
-The density proof conditions on the line through the first pair of points. A
-polar change of variables expresses the density through overlaps of nested
-convex superlevel sets of the chord-length function. Brunn-Minkowski makes the
-overlaps decrease with translation distance, and evaluating the overlap at zero
-gives the two-point energy. [Manuscript source](docs/paper/README.md)
 
 ## Lean statements
 
-[Challenge.lean](Palomar/Challenge.lean) states the Palomar comparison
-targets in Mathlib's vocabulary. [Solution.lean](Palomar/Solution.lean)
-imports their proofs.
+The general moment formulas, density theorem, affine shape comparisons, and
+analytic error bounds have manuscript proofs. The Lean results below are
+stated in the Palomar Challenge. [Challenge](Palomar/Challenge.lean) · [Solution](Palomar/Solution.lean) · [Statement alignment](Palomar/formalization.yaml)
 
 | Theorems | In words |
 | --- | --- |
-| `hasSum_integral_sqrt`, `integral_sqrt_bounds`, `integral_sqrt_density_error` | The square-root series integrates under a finite measure for an arbitrary measurable function with values in $[0,1]$ almost everywhere. Finite polynomial integrals enclose the result, with a sharper bound under a continuous bounded density. |
-| `areaLaw_eq_of_even_moments`, `binomial_cdf_enclosure` | Even moments determine every bounded nonnegative probability law. Binomial polynomials give CDF bounds for any probability law on $[0,1]$. |
 | `lineForm_segment_re`, `lineForm_segment_ne_zero` | The stereographic denominator has an explicit real part on the anchored segment and stays nonzero before the endpoint. |
+| `areaLaw_eq_of_even_moments`, `binomial_cdf_enclosure` | Even moments determine every bounded nonnegative probability law. Binomial polynomials give CDF bounds for any probability law on $[0,1]$. |
 | `reference_quadratic`, `section_quadratic`, `section_det`, `rightSectionAtThirds_value` | Explicit integrals give the section moment matrix, its determinant, and an exact height integral in the coordinate tetrahedron. |
 | `quadrature_rule_monomials` | The rational rule integrates every monomial of degree at most ten exactly on the unit interval. |
 | [`cubature_nodes_at_precision`](Palomar/Challenge.lean#L292) | For a target width of at least $2^{-b}$, the mean evaluator uses a rule of degree at most $d_0+b$ and at most $P(d_0+b+1)^2$ orientation nodes, where $d_0$ is the degree for width one and $P$ is the panel count. The arithmetic error budget is at most the target width. |
+| `hasSum_integral_sqrt`, `integral_sqrt_bounds`, `integral_sqrt_density_error` | The square-root series integrates under a finite measure for an arbitrary measurable function with values in $[0,1]$ almost everywhere. Finite polynomial integrals enclose the result, with a sharper bound under a continuous bounded density. |
 | `triangleArea_eq_cross_norm`, `triangleArea_eq_sine`, `areaSq_mem` | The area agrees with the cross-product and sine formulas. Squared area in the unit cube is at most $3/4$. |
-| `integral_eval_cube`, `second_area_moment`, `fourth_area_moment`, `meanArea_hasSum`, `meanArea_bounds`, `meanArea_error_le` | Exact cube polynomial integration gives the moments and the rational mean series, with a rational enclosure and a uniform error bound at every truncation. |
+| `integral_eval_cube`, `second_area_moment`, `fourth_area_moment`, [`meanArea_hasSum`](RandomTriangle/Cube/Mean.lean#L56), `meanArea_bounds`, `meanArea_error_le` | Exact cube polynomial integration gives the moments and the rational mean series, with a rational enclosure and a uniform error bound at every truncation. |
 | `boxMeanArea_surface_lower`, `boxMeanArea_surface_upper`, `boxMeanArea_cube`, `boxMeanArea_fixed_volume` | The face-area bounds for rectangular boxes are sharp at a cube, and equality in the fixed-volume minimum forces equal sides. |
 
-The manuscript gives the general algebraic-polytope moment theorem, the geometric
-density theorem, the full affine shape comparisons, and the correctness and error
-analysis for the vertex algorithms. [Formalization metadata](Palomar/formalization.yaml)
+## Proof outline
 
-## Prior work
+For odd moments, the change of variables from the vertices to their plane
+adds one power of the projected determinant. The resulting even power
+makes the integral over triangle positions polynomial. After integrating
+over plane height, stereographic coordinates and Stokes' theorem reduce
+the slope integrals to rational and logarithmic integrals along edges.
+[Moment proof](docs/paper/sections/polytope-moments.tex)
 
-Reichenwallner studies triangle-area moments in a tetrahedron. Fabila-Monroy,
-Huemer and Mitsche give the planar density at zero, and Grimmett and Janson
-obtain the planar small-area asymptotic. Weisstein records a numerical
-estimate for the unit cube.
-[Reichenwallner](https://doi.org/10.1007/s00605-017-1077-3) · [Fabila-Monroy, Huemer and Mitsche](https://doi.org/10.1556/SSCMATH.52.2015.1.1301) · [Grimmett and Janson](https://arxiv.org/abs/math/0208044) · [MathWorld](https://mathworld.wolfram.com/CubeTrianglePicking.html)
+The cube's symmetries reduce its plane integral to one slope wedge. For the
+shape comparisons, the cube and regular tetrahedron have isotropic
+area-weighted normal distributions. The singular values of an affine map
+give the area bounds and characterize equality at fixed volume.
+[Cube evaluation](docs/paper/appendices/cube-section-series.tex) · [Shape comparison proof](docs/paper/sections/shape-comparisons.tex)
+
+The density proof starts with the line through the first two points.
+Brunn-Minkowski shows that the relevant overlaps of chord-length
+superlevel sets decrease as one set is translated away from the other.
+Evaluating the overlap at zero displacement gives the small-area coefficient.
+[Density proof](docs/paper/sections/area-distribution.tex) · [Prior work](docs/results.md#prior-work-and-classical-comparisons)
 
 ## Layout and verification
 

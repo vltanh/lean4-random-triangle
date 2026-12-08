@@ -10,14 +10,46 @@ The moment theorem also treats independent points drawn from distinct algebraic 
 
 ## Rational vertices and the C++ evaluator
 
-For rational vertices, the even moments are rational. From $n$ even moments, the evaluator gives simultaneous CDF bounds of uniform width $O_K(n^{-1/2})$. It bounds an odd moment of order $2j+1$ using even moments through order $2j+2n$, with error $O_{K,j}(n^{-j-3/2})$. A bounded nonnegative area law is uniquely determined by all its even moments. The determinacy theorem and the basic binomial CDF inequality have Lean proofs. The quantitative geometric bounds have manuscript proofs. [Reconstruction](paper/main.pdf) · [Determinacy](../RandomTriangle/Probability/EvenMomentDeterminacy.lean) · [Binomial bound](../RandomTriangle/Probability/BinomialCDF.lean)
+The C++17/GMP calculator and the Lean reference program take rational
+vertices and provide exact even moments and bounds on odd moments and
+cumulative probabilities. They can estimate the mean quickly or enclose
+it in a certified interval.
+[C++ guide](../cpp/README.md) · [Example inputs](../examples/)
 
-For a rational three-polytope already partitioned into $t$ tetrahedra, the even moments through order $2j$ require $O(tj^3+j^{10})$ exact arithmetic operations. For fixed $K$, the general certified mean rule uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations for interval width $\varepsilon$. The panel counts depend on the shape of $K$, and the degree grows logarithmically with $1/\varepsilon$. Rule construction and exact operand sizes affect bit cost. Specialized section formulas cover cubes, all tetrahedra and regular octahedra. [General algorithm](paper/sections/mean/orientation.tex) · [Even moments](paper/sections/even-moments.tex) · [C++ planning command](../cpp/README.md#computational-complexity) · [Tetrahedra](paper/sections/mean/tetrahedron.tex) · [Octahedron](paper/sections/mean/octahedron.tex)
+### Recovering the distribution
 
-Lean proves the general planner's exact node count, the quadratic bound in
-tolerance bits, and the arithmetic budget for the requested width. The
-analytic quadrature error and the even-moment operation count have manuscript
-proofs. [Lean planner proof](../RandomTriangle/Numerics/Polytope/Complexity.lean)
+For rational vertices, the even moments are rational. A bounded nonnegative
+area law is uniquely determined by all its even moments. From $n$ even
+moments, the evaluator gives simultaneous CDF bounds of uniform width
+$O_K(n^{-1/2})$. It bounds an odd moment of order $2j+1$ using even moments
+through order $2j+2n$, with error $O_{K,j}(n^{-j-3/2})$.
+[Quantitative bounds](paper/main.pdf)
+
+Lean proves even-moment determinacy and the binomial CDF inequality.
+[Determinacy](../RandomTriangle/Probability/EvenMomentDeterminacy.lean) · [Binomial bound](../RandomTriangle/Probability/BinomialCDF.lean)
+
+### Computational cost
+
+For fixed $K$, the general mean rule uses $O_K(\log^2(1/\varepsilon))$
+orientation evaluations for interval width $\varepsilon$. The panel count
+depends on the shape of $K$, and the degree grows logarithmically with
+$1/\varepsilon$. Lean proves the planner's exact node count, the quadratic
+bound in tolerance bits, and the arithmetic error budget. The manuscript
+proves the analytic quadrature error bound.
+[Mean algorithm](paper/sections/mean/orientation.tex) · [Lean planner proof](../RandomTriangle/Numerics/Polytope/Complexity.lean)
+
+Given a partition into $t$ tetrahedra, the even moments through order $2j$
+take $O(tj^3+j^{10})$ exact arithmetic operations. Rule construction and
+exact operand sizes affect bit cost. The calculator's `plan` command
+reports the chosen method and its degree or node count.
+[Even-moment cost](paper/sections/even-moments.tex) · [Planning command](../cpp/README.md#computational-complexity)
+
+### Numerical examples
+
+Specialized section formulas cover cubes, all tetrahedra, and regular
+octahedra. The intervals used to round these means follow from the
+manuscript formulas and outward arithmetic.
+[Cube](paper/appendices/cube-section-series.tex) · [Tetrahedra](paper/sections/mean/tetrahedron.tex) · [Octahedron](paper/sections/mean/octahedron.tex)
 
 | Solid | Mean area rounded to 39 decimal places |
 |---|---|
@@ -27,7 +59,9 @@ proofs. [Lean planner proof](../RandomTriangle/Numerics/Polytope/Complexity.lean
 | Scalene tetrahedron in [the example file](../examples/scalene-tetrahedron.json) | 0.045697331631369670572618078914863704224 |
 | Regular octahedron with vertices $\pm e_i$ | 0.181272505694171368042796647993297127881 |
 
-For the stated octahedron the first three positive even moments are $9/200$, $937/196000$ and $938881/1185408000$. The C++17/GMP calculator and the Lean reference program provide exact even moments, odd-moment and CDF bounds, a fast floating estimate, work estimates and mean certificates. The numerical enclosures rely on the manuscript derivations and outward arithmetic. [Examples and proofs](paper/main.pdf) · [C++ guide](../cpp/README.md)
+For the stated octahedron, $\mathbb E[A^2]=9/200$,
+$\mathbb E[A^4]=937/196000$, and $\mathbb E[A^6]=938881/1185408000$.
+[Examples and proofs](paper/main.pdf)
 
 ## The unit cube
 
@@ -62,9 +96,15 @@ The compared theorems give the square-root integral series and truncation bounds
 
 ## Prior work and classical comparisons
 
-Beck's 2025 thesis reports that exact mean triangle areas in dimension three and higher were known only for balls. Reichenwallner gives polynomial moment bounds for the mean in a tetrahedron. [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=39) · [Reichenwallner, §2](https://doi.org/10.1007/s00605-017-1077-3)
+Beck's 2025 thesis reports that exact mean triangle areas in dimension three
+and higher were known only for balls. Weisstein records a numerical estimate
+for the cube, and Reichenwallner gives polynomial moment bounds for the mean
+in a tetrahedron. [Beck, §1.2.2, p. 29](https://www2.karlin.mff.cuni.cz/~beckd/lectures/DISSERTATION.pdf#page=39) · [MathWorld](https://mathworld.wolfram.com/CubeTrianglePicking.html) · [Reichenwallner, §2](https://doi.org/10.1007/s00605-017-1077-3)
 
 The mean in the unit square is $11/144$. For radius one the means are $35/(48\pi)$ in the disk, $3/(2\pi)$ on the circle, $9\pi/77$ in the ball, and $\pi/5$ on the sphere in three dimensions. Circle and sphere here use uniform boundary points joined by straight chords. Planar area-density monotonicity also predates this project. [Square](https://mathworld.wolfram.com/SquareTrianglePicking.html) · [Disk](https://mathworld.wolfram.com/DiskTrianglePicking.html) · [Circle](https://mathworld.wolfram.com/CircleTrianglePicking.html) · [Ball, Buchta–Müller](https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/random-polytopes-in-a-ball/35C9530881B0C052B51A8F38E0B88FF0) · [Sphere, Akopyan–Edelsbrunner–Nikitenko, Thm. 9](https://pub.ista.ac.at/~edels/Papers/2021-J-05-RandomTriangle.pdf) · [Planar density, Fabila-Monroy–Huemer–Mitsche, Lemma 2.2](https://doi.org/10.1556/SSCMATH.52.2015.1.1301)
+
+Grimmett and Janson derive the small-area asymptotic in the plane.
+[On smallest triangles](https://arxiv.org/abs/math/0208044)
 
 Exact polynomial integration on rational simplices also has established algorithms. The even-moment calculation applies such integration after tetrahedralizing the solid and exploiting the independence of the three sampled points. The odd-moment reduction must additionally integrate an area radical. [Baldoni et al., *How to integrate a polynomial over a simplex*](https://www.math.ucdavis.edu/~deloera/researchsummary/mathcompintegration.pdf)
 
