@@ -17,9 +17,8 @@ project:
     CDF bounds, square-root integral series and error bounds, and identities for
     stereographic denominators, tetrahedron sections and rational quadrature.
     It also proves the exact cube mean series with truncation bounds, exact cube
-    moments, and fixed-volume optimality among rectangular boxes. The Lean
-    library verifies the quadratic node bound in tolerance bits for the
-    general cubature planner.
+    moments, and fixed-volume optimality among rectangular boxes. The general
+    cubature planner has a quadratic node bound in tolerance bits.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
   responsible_maintainers: ["The-Anh Vu-Le"]
@@ -72,15 +71,17 @@ status:
     and the sharper finite bound under a bounded continuous density. They also cover
     the anchored orientation denominator, tetrahedron section moments and determinant,
     an exact coordinate-tetrahedron section weight, and the exactness of rational
-    quadrature on monomials through degree ten. The cube results cover Euclidean area,
+    quadrature on monomials through degree ten. For fixed geometric parameters,
+    they also cover the general cubature planner's quadratic node bound, dyadic
+    degree bound and arithmetic width budget. The cube results cover Euclidean area,
     the squared-area bound, rational polynomial integrals, the exact second and
     fourth moments, the mean series and its bounds, scaling, and the fixed-volume
     inequality and equality for rectangular boxes.
 
 
-    The Lean library also proves the general planner's node count, dyadic
-    degree bound and arithmetic width budget. The manuscript gives the
-    analytic error proof and the exact-operation bound for even moments.
+    The Lean library connects the cubature bounds to the evaluator's
+    executable planner. The manuscript gives the analytic error proof and
+    the exact-operation bound for even moments.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -213,6 +214,11 @@ alignment:
       lean: "RandomTriangle.integral_sqrt_density_error"
       module: "Palomar.Solution"
       status: "proved"
+    - source: "Mean evaluation by plane integration, rational rule, enclosure and cost"
+      lean: "RandomTriangle.PolytopeCubature.cubature_nodes_at_precision"
+      module: "Palomar.Solution"
+      status: "proved"
+      note: "The fixed panel count, sector count and integrand bound come from the polytope geometry. The library theorem plan_nodes_at_precision applies this arithmetic bound to the executable planner."
     - source: "A plane-section evaluation for the cube, rational quadrature rule"
       lean: "RandomTriangle.SectionAlgebra.quadrature_rule_monomials"
       module: "Palomar.Solution"

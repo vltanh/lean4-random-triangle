@@ -58,7 +58,7 @@ Consequently $\Pr(A\le a)\le g(0)a^{d-1}$ and the two sides are asymptotic as $a
 
 ## Formal comparison
 
-The compared theorems give the square-root integral series and truncation bounds for arbitrary finite measures, even-moment determinacy, a binomial CDF inequality, and a finite bound under a continuous bounded density. The geometric identities include the stereographic denominator formula, tetrahedron section integrals and the exact height integral at slopes $(1/3,2/3)$. The cube comparison includes exact polynomial integration, the second and fourth area moments, the mean series and its truncation bounds, and extremality among rectangular boxes. The section quadrature is exact on monomials through degree ten. [Challenge](../Palomar/Challenge.lean) · [Statement alignment](../Palomar/formalization.yaml)
+The compared theorems give the square-root integral series and truncation bounds for arbitrary finite measures, even-moment determinacy, a binomial CDF inequality, and a finite bound under a continuous bounded density. The geometric identities include the stereographic denominator formula, tetrahedron section integrals and the exact height integral at slopes $(1/3,2/3)$. The cube comparison includes exact polynomial integration, the second and fourth area moments, the mean series and its truncation bounds, and extremality among rectangular boxes. The cubature statements cover degree-ten exactness of the height rule and the general planner's quadratic orientation node bound and arithmetic width budget. [Challenge](../Palomar/Challenge.lean) · [Statement alignment](../Palomar/formalization.yaml)
 
 ## Prior work and classical comparisons
 

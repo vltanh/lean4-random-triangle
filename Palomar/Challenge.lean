@@ -7,6 +7,7 @@ public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Data.Nat.Log
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.MeasureTheory.Integral.Pi
 
@@ -20,6 +21,8 @@ probability bounds. Even moments determine the law. A bounded continuous density
 a sharper truncation bound for the square-root series.
 The geometric results give an anchored stereographic denominator, tetrahedron section
 integrals, and quadrature exactness through degree ten.
+For fixed geometry, the mean evaluator's cubature node budget is quadratic in the
+number of requested precision bits.
 
 For the unit cube, nine independent uniform coordinates form three vertices. The area is
 half the Euclidean norm of the edge cross product. Polynomial integration gives exact
@@ -281,6 +284,23 @@ theorem integral_sqrt_density_error (g : ℝ → ℝ) (hg : ContinuousOn g (Set.
       (∫ x in (0 : ℝ)..1, Real.sqrt x * g x) - S ≤
         2 * L * ((N.centralBinom : ℝ) / 4^N) / (3*((N : ℝ)+1)) := by
   sorry
+
+namespace PolytopeCubature
+
+/-- The geometric panel and sector counts and the integrand bound determine the
+degree, number of orientation evaluations, and arithmetic width budget. -/
+theorem cubature_nodes_at_precision (bound target : ℚ) (panels sectors bits : ℕ)
+    (htarget : 1 / (2 : ℚ) ^ bits ≤ target) :
+    let degreeAt (width : ℚ) := Nat.clog 2 (16 * bound / width).ceil.toNat
+    let initialDegree := degreeAt 1
+    let degree := degreeAt target
+    let scale := max 1 (2 * (sectors : ℚ) / target).ceil.toNat
+    degree ≤ initialDegree + bits ∧
+      Nat.pow (degree + 1) 2 * panels ≤ Nat.pow (initialDegree + bits + 1) 2 * panels ∧
+      2 * (4 * bound / (2 : ℚ) ^ degree) + (sectors : ℚ) / scale ≤ target := by
+  sorry
+
+end PolytopeCubature
 
 namespace SectionAlgebra
 

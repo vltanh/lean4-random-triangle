@@ -121,18 +121,20 @@ gives the two-point energy. [Manuscript source](docs/paper/README.md)
 ### Mean evaluator
 
 ```lean
-public theorem plan_nodes_at_precision (vs : Array Point) (volume : ℚ)
-    (hvolume : 0 < volume) (hvertices : 4 ≤ vs.size) :
-    ∃ panels initialDegree : ℕ, ∀ (bits : ℕ) (target : ℚ), 1 / (2 : ℚ) ^ bits ≤ target →
-      ∃ cfg : Plan, plan vs volume target = .ok cfg ∧
-        cfg.degree ≤ initialDegree + bits ∧
-        cfg.nodes = (cfg.degree + 1) ^ 2 * panels ∧
-        cfg.nodes ≤ (initialDegree + bits + 1) ^ 2 * panels ∧ cfg.bound ≤ target
+theorem cubature_nodes_at_precision (bound target : ℚ) (panels sectors bits : ℕ)
+    (htarget : 1 / (2 : ℚ) ^ bits ≤ target) :
+    let degreeAt (width : ℚ) := Nat.clog 2 (16 * bound / width).ceil.toNat
+    let initialDegree := degreeAt 1
+    let degree := degreeAt target
+    let scale := max 1 (2 * (sectors : ℚ) / target).ceil.toNat
+    degree ≤ initialDegree + bits ∧
+      Nat.pow (degree + 1) 2 * panels ≤ Nat.pow (initialDegree + bits + 1) 2 * panels ∧
+      2 * (4 * bound / (2 : ℚ) ^ degree) + (sectors : ℚ) / scale ≤ target
 ```
 
-[Planner proof](RandomTriangle/Numerics/Polytope/Complexity.lean)
+[Palomar Challenge](Palomar/Challenge.lean) · [Proof and connection to the executable planner](RandomTriangle/Numerics/Polytope/Complexity.lean)
 
-### Palomar comparison
+### Other Palomar statements
 
 [Challenge.lean](Palomar/Challenge.lean) states the Palomar comparison
 targets in Mathlib's vocabulary. [Solution.lean](Palomar/Solution.lean)
