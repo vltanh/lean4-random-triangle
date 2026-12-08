@@ -12,8 +12,8 @@ open Matrix
 namespace CubeTriangle
 
 /-- Read one of the three vertices from the nine sample coordinates. -/
-def vertex (x : Fin 9 → ℝ) (v : Fin 3) : Fin 3 → ℝ :=
-  ![![x 0, x 1, x 2], ![x 3, x 4, x 5], ![x 6, x 7, x 8]] v
+def vertex (x : Fin 9 → ℝ) (v i : Fin 3) : ℝ :=
+  x (finProdFinEquiv (v, i))
 
 /-- The area in the recorded theorem is half the L² length of the edge cross product. -/
 theorem triangleArea_eq_cross_norm (x : Fin 9 → ℝ) :
