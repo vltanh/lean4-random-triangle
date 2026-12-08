@@ -44,7 +44,15 @@ The inequalities in \eqref{eq:shape-bounds}, the scaling law and the
 equality case are formalized for rectangular boxes.
 \end{itemize}
 
+The general cubature planner satisfies a kernel-checked node bound. For fixed
+vertices and volume, let $P$ be the number of panel pairs and let $d_0$ be the
+planned degree at absolute width one. For any requested width at least $2^{-b}$,
+the planner uses degree at most $d_0+b$ and at most $P(d_0+b+1)^2$ nodes.
+It also satisfies the arithmetic error budget for the requested width.
+The proofs are in \path{RandomTriangle/Numerics/Polytope/Complexity.lean}.
+
 The geometric density theorem, the sharp asymptotic, the general
-special-function reduction and the quadrature error analysis are proved in
-the text. The Lean and C++ programs implement the rational algorithms and
+special-function reduction, the exact-operation count for even moments and the
+analytic quadrature error bounds are proved in the text.
+The Lean and C++ programs implement the rational algorithms and
 directed rounding used for the certificates.

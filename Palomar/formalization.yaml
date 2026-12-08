@@ -17,7 +17,9 @@ project:
     CDF bounds, square-root integral series and error bounds, and identities for
     stereographic denominators, tetrahedron sections and rational quadrature.
     It also proves the exact cube mean series with truncation bounds, exact cube
-    moments, and fixed-volume optimality among rectangular boxes.
+    moments, and fixed-volume optimality among rectangular boxes. The Lean
+    library verifies the quadratic node bound in tolerance bits for the
+    general cubature planner.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
   responsible_maintainers: ["The-Anh Vu-Le"]
@@ -74,6 +76,11 @@ status:
     the squared-area bound, rational polynomial integrals, the exact second and
     fourth moments, the mean series and its bounds, scaling, and the fixed-volume
     inequality and equality for rectangular boxes.
+
+
+    The Lean library also proves the general planner's node count, dyadic
+    degree bound and arithmetic width budget. The manuscript gives the
+    analytic error proof and the exact-operation bound for even moments.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

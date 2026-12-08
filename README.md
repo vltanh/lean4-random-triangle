@@ -82,13 +82,17 @@ For a fixed rational three-polytope $K$, the general mean certificate of width
 $\varepsilon$ uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations.
 The panel subdivision depends on $K$. A degree-$d$ tensor rule uses $(d+1)^2$
 nodes per panel, with $d=O_K(\log(1/\varepsilon))$.
-[Mean certificate and cost](docs/paper/sections/mean/orientation.tex)
+The Lean theorem `plan_nodes_at_precision` proves that for a requested
+width at least $2^{-b}$, the planner reports at most $P(d_0+b+1)^2$ nodes,
+where $P$ is the fixed number of panel pairs and $d_0$ is the degree at
+width one.
+[Lean planner proof](RandomTriangle/Numerics/Polytope/Complexity.lean) · [Mean certificate and cost](docs/paper/sections/mean/orientation.tex)
 
-Given a decomposition into $t$ tetrahedra, computing even moments through
-order $2j$ uses $O(tj^3+j^{10})$ exact arithmetic operations. Hull
-preprocessing, quadrature rule construction, and exact operand sizes
-also affect runtime. The `plan` command reports the selected backend and
-its degree or node count.
+The manuscript bounds the even-moment calculation through order $2j$
+by $O(tj^3+j^{10})$ exact arithmetic operations given a decomposition of
+the hull into $t$ tetrahedra. Hull preprocessing, quadrature rule
+construction, and exact operand sizes also affect runtime. The `plan`
+command reports the selected backend and its degree or node count.
 [Even-moment cost](docs/paper/sections/even-moments.tex) · [C++ planning command](cpp/README.md#computational-complexity)
 
 ## How the proofs work

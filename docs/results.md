@@ -14,6 +14,11 @@ For rational vertices, the even moments are rational. From $n$ even moments, the
 
 For a rational three-polytope already partitioned into $t$ tetrahedra, the even moments through order $2j$ require $O(tj^3+j^{10})$ exact arithmetic operations. For fixed $K$, the general certified mean rule uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations for interval width $\varepsilon$. The panel counts depend on the shape of $K$, and the degree grows logarithmically with $1/\varepsilon$. Rule construction and exact operand sizes affect bit cost. Specialized section formulas cover cubes, all tetrahedra and regular octahedra. [General algorithm](paper/sections/mean/orientation.tex) · [Even moments](paper/sections/even-moments.tex) · [C++ planning command](../cpp/README.md#computational-complexity) · [Tetrahedra](paper/sections/mean/tetrahedron.tex) · [Octahedron](paper/sections/mean/octahedron.tex)
 
+Lean proves the general planner's exact node count, the quadratic bound in
+tolerance bits, and the arithmetic budget for the requested width. The
+analytic quadrature error and the even-moment operation count have manuscript
+proofs. [Lean planner proof](../RandomTriangle/Numerics/Polytope/Complexity.lean)
+
 | Solid | Mean area rounded to 39 decimal places |
 |---|---|
 | Unit cube | 0.151076027132377761877644836188464828565 |

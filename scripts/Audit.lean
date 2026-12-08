@@ -12,6 +12,7 @@ import all RandomTriangle.Geometry.Stereographic
 import all RandomTriangle.Geometry.TetrahedronSection
 import all RandomTriangle.Numerics.Cube
 import all RandomTriangle.Numerics.Octahedron
+import all RandomTriangle.Numerics.Polytope.Complexity
 import all RandomTriangle.Numerics.Polytope.Cubature
 import all RandomTriangle.Numerics.Polytope.Distribution
 import all RandomTriangle.Numerics.Polytope.Enclosures

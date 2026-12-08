@@ -212,16 +212,24 @@ structure Plan where
   scale : Nat
 deriving Repr
 
-private def makePlan (vs : Array Point) (volume target : Rat) (jobs : Array Task) : Plan := Id.run do
+private def panelPairs (jobs : Array Task) : Nat :=
+  jobs.foldl (fun pairs job => pairs + job.nr * job.nt) 0
+
+private def integrandBound (vs : Array Point) (volume : Rat) (jobs : Array Task) : Rat :=
   let h := vs.foldl (fun x v => max x (max (absQ v.x) (max (absQ v.y) (absQ v.z)))) 1
   let totalJac := jobs.foldl (fun x j => x+j.sec.jac) 0
-  let panels := jobs.foldl (fun x j => x+j.nr*j.nt) 0
-  let m := 1000 * ((vs.size : Rat)+1)^7 * (7*h)^11 * totalJac / volume^3
-  let needed := ((16*m)/target).ceil.toNat
-  let degree := if needed ≤ 1 then 0 else (needed-1).log2+1
+  1000 * ((vs.size : Rat)+1)^7 * (7*h)^11 * totalJac / volume^3
+
+private def degreeFor (bound target : Rat) : Nat :=
+  let needed := (16 * bound / target).ceil.toNat
+  if needed ≤ 1 then 0 else (needed - 1).log2 + 1
+
+private def makePlan (vs : Array Point) (volume target : Rat) (jobs : Array Task) : Plan :=
+  let m := integrandBound vs volume jobs
+  let degree := degreeFor m target
   let err := 4*m/(2^degree)
   let scale := max 1 ((2*(jobs.size : Rat))/target).ceil.toNat
-  return ⟨degree,jobs.size,(degree+1)^2*panels,2*err+(jobs.size : Rat)/scale,err,scale⟩
+  ⟨degree,jobs.size,(degree+1)^2*panelPairs jobs,2*err+(jobs.size : Rat)/scale,err,scale⟩
 
 /-- Compute the work and error bound before starting the exact cubature. -/
 def plan (vs : Array Point) (volume target : Rat) : Except String Plan := do
@@ -253,7 +261,8 @@ private def rootsAt (n mesh : Nat) : Array Rat := Id.run do
   return out
 
 /-- Integrals of the Lagrange basis on [0,1]. Compute the common node polynomial once. -/
-private def weightsAt (xs : Array Rat) : Array (Rat × Rat) := Id.run do
+private def weightsAt (xs : Array Rat) :
+    {rule : Array (Rat × Rat) // rule.size = xs.size} := Id.run do
   let mut poly : Array Rat := #[1]
   for x in xs do
     let mut next := Array.replicate (poly.size+1) (0 : Rat)
@@ -261,8 +270,7 @@ private def weightsAt (xs : Array Rat) : Array (Rat × Rat) := Id.run do
       next := next.set! k (next[k]! - x*poly[k]!)
       next := next.set! (k+1) (next[k+1]! + poly[k]!)
     poly := next
-  let mut rule := #[]
-  for x in xs do
+  let rule := xs.map fun x => Id.run do
     let mut b : Rat := 0
     let mut top : Rat := 0
     let mut bottom : Rat := 0
@@ -271,16 +279,20 @@ private def weightsAt (xs : Array Rat) : Array (Rat × Rat) := Id.run do
       b := poly[k]! + x*b
       top := top + b/k
       bottom := x*bottom+b
-    rule := rule.push (x,top/bottom)
-  return rule
+    return (x,top/bottom)
+  return ⟨rule, Array.size_map⟩
+
+private instance (n : Nat) : Inhabited {rule : Array (Rat × Rat) // rule.size = n} :=
+  ⟨⟨Array.replicate n (0, 0), Array.size_replicate⟩⟩
 
 /-- As the mesh is refined these interior nodes converge to the distinct Gauss nodes.
 The interpolatory weights then converge to the strictly positive Gauss weights. -/
-private partial def positiveRule (n mesh : Nat) : Array (Rat × Rat) :=
+private partial def positiveRule (n mesh : Nat) :
+    {rule : Array (Rat × Rat) // rule.size = n} :=
   let xs := rootsAt n mesh
-  if xs.size == n then
-    let rule := weightsAt xs
-    if rule.all (fun (x,w) => 0 < x && x < 1 && 0 < w) then rule
+  if h : xs.size = n then
+    let ⟨rule, hsize⟩ := weightsAt xs
+    if rule.all (fun (x,w) => 0 < x && x < 1 && 0 < w) then ⟨rule, hsize.trans h⟩
     else positiveRule n (2*mesh)
   else positiveRule n (2*mesh)
 
@@ -291,13 +303,16 @@ private def compositeRule (cells : Nat) (rule : Array (Rat × Nat)) : Array (Rat
       out := out.push (((i : Rat)+x)/cells, w)
   return out
 
-/-- Interior positive rational rule of the requested degree, verified on every monomial. -/
-def checkedRule (degree : Nat) : Except String (Array (Rat × Rat)) := do
-  let n := degree+1
-  let rule := positiveRule n (max 4 (2*n*n))
+private def checkMoments (n : Nat) (rule : Array (Rat × Rat)) : Except String Unit := do
   for k in [:n] do
     let moment := rule.foldl (fun a (x,w) => a+w*x^k) 0
     unless moment == (1 : Rat)/(k+1 : Nat) do throw "angular quadrature moment mismatch"
+
+/-- Interior positive rational rule of the requested degree, verified on every monomial. -/
+def checkedRule (degree : Nat) : Except String (Array (Rat × Rat)) := do
+  let n := degree+1
+  let rule := (positiveRule n (max 4 (2*n*n))).val
+  checkMoments n rule
   return rule
 
 /-- Rational enclosure with total width ≤ target. The planning pass reports the exact

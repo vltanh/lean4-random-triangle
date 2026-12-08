@@ -86,6 +86,10 @@ see the selected backend and its degree or node count before running the
 certificate.
 [Mean cost analysis](../docs/paper/sections/mean/orientation.tex) · [Even-moment cost analysis](../docs/paper/sections/even-moments.tex)
 
+Lean proves the general planner's tensor grid count and its quadratic
+bound in the number of tolerance bits.
+[Lean planner proof](../RandomTriangle/Numerics/Polytope/Complexity.lean)
+
 ## Sample runs
 
 These elapsed times are single runs of the public command on an AMD EPYC 9V74 with GCC 14.2, GMP and `-O2`. Timings depend on the machine. Each interval below overlaps the independently computed Lean enclosure.
