@@ -78,10 +78,13 @@ encloses the integral over the slopes.
 
 ## Evaluator complexity
 
-For a fixed rational three-polytope $K$, the general mean certificate of width
-$\varepsilon$ uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations.
-The panel subdivision depends on $K$. A degree-$d$ tensor rule uses $(d+1)^2$
-nodes per panel, with $d=O_K(\log(1/\varepsilon))$.
+For a fixed polytope, the geometry determines the panel subdivision.
+To certify more digits, the planner increases the quadrature degree on
+that same subdivision. A degree-$d$ rule uses $d+1$ nodes along each of
+the two slope coordinates, for $(d+1)^2$ nodes per panel. At a requested
+width of $2^{-b}$, the degree is at most the degree for width one plus
+$b$. This gives $O_K(\log^2(1/\varepsilon))$ orientation evaluations to
+certify the mean to width $\varepsilon$.
 [Mean certificate and cost](docs/paper/sections/mean/orientation.tex)
 
 The manuscript bounds the even-moment calculation through order $2j$
@@ -115,6 +118,22 @@ gives the two-point energy. [Manuscript source](docs/paper/README.md)
 
 ## Lean statements
 
+### Mean evaluator
+
+```lean
+public theorem plan_nodes_at_precision (vs : Array Point) (volume : ℚ)
+    (hvolume : 0 < volume) (hvertices : 4 ≤ vs.size) :
+    ∃ panels initialDegree : ℕ, ∀ (bits : ℕ) (target : ℚ), 1 / (2 : ℚ) ^ bits ≤ target →
+      ∃ cfg : Plan, plan vs volume target = .ok cfg ∧
+        cfg.degree ≤ initialDegree + bits ∧
+        cfg.nodes = (cfg.degree + 1) ^ 2 * panels ∧
+        cfg.nodes ≤ (initialDegree + bits + 1) ^ 2 * panels ∧ cfg.bound ≤ target
+```
+
+[Planner proof](RandomTriangle/Numerics/Polytope/Complexity.lean)
+
+### Palomar comparison
+
 [Challenge.lean](Palomar/Challenge.lean) states the Palomar comparison
 targets in Mathlib's vocabulary. [Solution.lean](Palomar/Solution.lean)
 imports their proofs.
@@ -126,7 +145,6 @@ imports their proofs.
 | `lineForm_segment_re`, `lineForm_segment_ne_zero` | The stereographic denominator has an explicit real part on the anchored segment and stays nonzero before the endpoint. |
 | `reference_quadratic`, `section_quadratic`, `section_det`, `rightSectionAtThirds_value` | Explicit integrals give the section moment matrix, its determinant, and an exact height integral in the coordinate tetrahedron. |
 | `quadrature_rule_monomials` | The rational rule integrates every monomial of degree at most ten exactly on the unit interval. |
-| [`plan_nodes_at_precision`](RandomTriangle/Numerics/Polytope/Complexity.lean) | For a requested width at least $2^{-b}$, the planner uses at most $P(d_0+b+1)^2$ orientation nodes, where $P$ is the fixed number of panel pairs and $d_0$ is the degree at width one. The plan also satisfies its arithmetic error budget. |
 | `triangleArea_eq_cross_norm`, `triangleArea_eq_sine`, `areaSq_mem` | The area agrees with the cross-product and sine formulas. Squared area in the unit cube is at most $3/4$. |
 | `integral_eval_cube`, `second_area_moment`, `fourth_area_moment`, `meanArea_hasSum`, `meanArea_bounds`, `meanArea_error_le` | Exact cube polynomial integration gives the moments and the rational mean series, with a rational enclosure and a uniform error bound at every truncation. |
 | `boxMeanArea_surface_lower`, `boxMeanArea_surface_upper`, `boxMeanArea_cube`, `boxMeanArea_fixed_volume` | The face-area bounds for rectangular boxes are sharp at a cube, and equality in the fixed-volume minimum forces equal sides. |
