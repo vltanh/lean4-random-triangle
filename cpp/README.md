@@ -32,7 +32,45 @@ Use a JSON array of coordinate triples or an object with a `vertices` array. Int
 | `plan 1e-12` | Chosen method and series degree or quadrature node count for a mean certificate. A zero node count denotes a certificate obtained from exact moments. |
 | `certify 1e-12` | Decimal bounds calculated with outward rounding. The program checks that their difference is at most $10^{-12}$. |
 
-The certificate algorithms recognize cubes and regular octahedra in arbitrary orientations. A specialized 24-ordering formula is available for every tetrahedron. Moment bounds can suffice at coarse tolerances. [Method and error analysis](../docs/paper/main.pdf)
+## Formulas
+
+Let $V$ be the volume of the input hull $K$ and let
+$Q(X,Y,Z)=\|(Y-X)\times(Z-X)\|^2/4$. The `even` command evaluates
+
+$$
+\mathbb E[A^{2j}]
+=V^{-3}\int_{K^3}Q(X,Y,Z)^j\,\mathrm dX\,\mathrm dY\,\mathrm dZ.
+$$
+
+The integrals of the monomials in $Q^j$ factor into moments of one uniform
+point in $K$. The `odd` command bounds $Q^{j+1/2}$ and the `cdf` command
+bounds $\Pr(Q\le a^2)$ for an area cutoff $a\ge0$. Both evaluate polynomial
+bounds using moments of $Q$.
+[Moment integration](../docs/paper/sections/even-moments.tex) · [Moment and probability bounds](../docs/results.md#rational-vertices-and-the-c-evaluator)
+
+The general `mean` and `certify` routines use the same plane-section integral.
+Let $i$ index the dominant coordinate of the normal, and write $z=h-px-qy$
+after putting that coordinate last. For the section projected onto the
+$(x,y)$ plane, let $M_i(p,q,h)$ be the raw moment matrix of $(1,x,y)$.
+Then
+
+$$
+\mathbb E[A]=\frac{3}{V^3}\sum_{i=1}^3\int_{[-1,1]^2}
+\sqrt{1+p^2+q^2}\left(\int_{\mathbb R}\det M_i(p,q,h)\,\mathrm dh\right)
+\mathrm dp\,\mathrm dq.
+$$
+
+If $D$ is the projected doubled signed triangle area, the area contributes
+$|D|\sqrt{1+p^2+q^2}/2$ and the plane Jacobian contributes $|D|$.
+Integrating $D^2$ over the three projected vertices gives $6\det M_i$, so
+the multiplier is $3/V^3$. In certificate mode, the determinant is
+integrated exactly in height at each slope node. Directed rounding at
+the nodes and an analytic quadrature error bound give the mean interval.
+[Projected moment matrix](../README.md#what-the-evaluator-computes) · [Derivation and error bound](../docs/paper/sections/mean/orientation.tex)
+
+`certify` also uses symmetry reductions for cubes and regular octahedra
+and a specialized formula for tetrahedra. Even-moment bounds can certify
+the same mean at coarse tolerances. [Specialized formulas](../docs/paper/main.pdf)
 
 ## Computational complexity
 

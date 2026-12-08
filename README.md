@@ -36,6 +36,46 @@ $10^{-14}$. [C++ evaluator guide](cpp/README.md) · [Example inputs](examples/)
 
 [Full results and numerical examples](docs/results.md)
 
+## What the evaluator computes
+
+Write $V=\operatorname{vol}(K)$ and
+$Q(X,Y,Z)=\|(Y-X)\times(Z-X)\|^2/4$ for the squared area. The `even` command
+computes
+
+$$
+\mathbb E[A^{2j}]
+=\frac{1}{V^3}\int_{K^3}Q(X,Y,Z)^j\,\mathrm dX\,\mathrm dY\,\mathrm dZ.
+$$
+
+It tetrahedralizes $K$ and integrates the resulting polynomial exactly.
+The `odd` and `cdf` commands use polynomial bounds in $Q$.
+[Even-moment integration](docs/paper/sections/even-moments.tex)
+
+To compute the mean, group the unoriented planes by the dominant coordinate
+of their normal. In chart $i$, put that coordinate last and write the plane
+as $z=h-px-qy$ with $(p,q)\in[-1,1]^2$. Let $S_i(p,q,h)$ be the projection
+of the section of $K$ onto the $(x,y)$ plane, and set
+
+$$
+M_i(p,q,h)=\int_{S_i(p,q,h)}v(x,y)v(x,y)^{\mathsf T}\,\mathrm dx\,\mathrm dy,
+\qquad v(x,y)=(1,x,y)^{\mathsf T}.
+$$
+
+The general mean formula is
+
+$$
+\mathbb E[A]
+= \frac{3}{V^3}\sum_{i=1}^{3}
+\int_{[-1,1]^2}\sqrt{1+p^2+q^2}
+\left(\int_{\mathbb R}\det M_i(p,q,h)\,\mathrm dh\right)
+\mathrm dp\,\mathrm dq.
+$$
+
+At each rational slope, the certificate integrates the height polynomial
+exactly between successive vertex heights. The general quadrature then
+encloses the integral over the slopes.
+[Plane-section derivation](docs/paper/sections/polytope-moments.tex) · [C++ implementation](cpp/include/triangle/cubature.hpp)
+
 ## Evaluator complexity
 
 For a fixed rational three-polytope $K$, the general mean certificate of width
@@ -53,13 +93,13 @@ its degree or node count.
 
 ## How the proofs work
 
-Even powers of area remove the square root. A tetrahedralization of the solid
-then reduces each integral to polynomial moments on simplices. For odd powers,
-the triangle's plane is the better coordinate system. The projected determinant
-appears in both the area and the Jacobian, so integrating over the plane height
-and the projected vertices leaves a rational function of the slopes.
-Stereographic coordinates and Stokes' theorem reduce the remaining integral to
-rational and logarithmic edge integrals.
+For an odd moment of order $2j+1$, the projected determinant appears with
+power $2j+2$ because the plane change of variables contributes one factor
+of its absolute value. The even power makes the projected integral
+polynomial. Integrating it over the section vertices and height leaves a
+piecewise rational weight in the slopes. Stereographic coordinates and
+Stokes' theorem reduce the remaining integral to rational and logarithmic
+edge integrals.
 
 The cube's symmetries reduce its plane integral to one slope wedge. For shape
 comparisons, the cube and regular tetrahedron have isotropic area-weighted
