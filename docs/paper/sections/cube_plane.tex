@@ -1,0 +1,70 @@
+\section{A plane-section evaluation for the cube}\label{sec:cube-quadrature}
+Except for a null set, the plane through the three points can be written $z=h-px-qy$ after a symmetry of the cube, with $(p,q)$ in the wedge
+\[
+ W=\{(p,q):0\le q\le p\le1\}.
+\]
+There are $24$ equal contributions. The dominant normal coordinate can be chosen in three ways, the two slopes have four sign choices, and their absolute values admit two orderings.
+
+For a fixed plane, let $S_h=\{(x,y)\in[0,1]^2:h-1\le px+qy\le h\}$ and let $D$ be the determinant of the matrix with rows $(1,x_i,y_i)$ for the three projected vertices. With the six projected coordinates held fixed, the absolute Jacobian of $(h,p,q)\mapsto(z_1,z_2,z_3)$ is $|D|$. The area is $|D|\sqrt{1+p^2+q^2}/2$. If $M_h=\int_{S_h}(1,x,y)^{\mathsf T}(1,x,y)\dd x\dd y$, expansion of the two determinants gives $\int_{S_h^3}D^2=3!\det M_h$. Therefore
+\begin{equation}
+ \E A=72\int_W\sqrt{1+p^2+q^2}\,d(p,q)\dd p\dd q,\qquad
+ d(p,q)=\int_{\mathbb R}\det M_h\dd h . \label{eq:cube-plane}
+\end{equation}
+To state the section weight, put $s=(p+q-1)_+$ and set
+\[
+ H(t)=140+84t^2-40t^3+19t^4-5t^5.
+\]
+With boundaries interpreted by integration from the interior, the result is
+\begin{equation}
+ d(p,q)=\frac{210-pH(q/p)}{30240}
+       -\frac{1}{1995840}\sum_{r,m}c_{rm}\frac{s^r}{(pq)^m}. \label{eq:cube-weight}
+\end{equation}
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrr}
+$r$ &11&10&9&9&8&7&7&6&5\\
+$m$ &5&5&5&4&4&4&3&3&2\\ \midrule
+$c_{rm}$&40&110&110&$-440$&$-693$&$-396$&1716&924&$-2772$\\
+\end{tabular}
+\end{center}
+\paragraph{Section moments.} Scale to $U=px,V=qy$ and compute the six raw moments of $1,U,V,U^2,UV,V^2$ on the scaled section. Inclusion-exclusion uses translated triangles indexed by $i,j,k\in\{0,1\}$ with sign $(-1)^{i+j+k}$. Put $a=ip$, $b=jq$ and $t=(h-a-b-k)_+$. Writing $B=12t^2$, $C=4t^3$, $F=t^4$, each triangle contributes the following vector divided by 24, with its sign:
+\[
+ (B,\ aB+C,\ bB+C,\ a^2 B+2aC+2F,\ abB+(a+b)C+F,\ b^2 B+2bC+2F).
+\]
+This follows by integrating monomials over the triangle with legs $t$. Insert the resulting six sums into the symmetric moment matrix. Integrate its determinant as a polynomial on the successive intervals with endpoints
+\[
+ 0,\ q,\ p,\ \min(1,p+q),\ \max(1,p+q),\ 1+q,\ 1+p,\ 1+p+q .
+\]
+Division by $(pq)^5$ converts the integrated determinant back to $(x,y)$ coordinates and yields \eqref{eq:cube-weight}. The program \texttt{Numerics.lean} checks the two polynomial identities by rational interpolation.
+
+\subsection{The geometrically convergent series}
+Write $L[f]=72\int_W f(p,q)d(p,q)\dd p\dd q$, $M_k=L[(p^2+q^2)^k]$, and $T_n=\sum_{k=0}^n(-1)^{n-k}\binom nk M_k$. The fast series is
+\begin{equation}
+ \boxed{\displaystyle \E A=\sqrt2\sum_{n=0}^{\infty}
+           2^{-n}\binom{1/2}{n}\,T_n,\qquad
+ |\mathrm{tail}_{N}|\le \sqrt2\,\frac{719473}{5821200}\,2^{-N}.} \label{eq:cube-fast-series}
+\end{equation}
+Indeed, $|p^2+q^2-1|\le1$ on $W$, and $d\ge0$ by its moment determinant representation. Thus $|T_n|\le L[1]=719473/5821200$. Expand $\sqrt{1+p^2+q^2}=\sqrt2(1+(p^2+q^2-1)/2)^{1/2}$ and bound $|\binom{1/2}{n}|\le1$ in the tail.
+
+Here are fully explicit coefficients. Write $H(t)=\sum_j h_jt^j$ and $B_j(k)=\sum_{i=0}^k\binom ki/(2i+j+1)$. Then
+\begin{align}
+ M_k={}&\frac1{420}\left(\frac{210B_0(k)}{2k+2}-\frac{\sum_j h_j B_j(k)}{2k+3}\right)\notag\\
+ &-\frac1{55440}\sum_{r,m}c_{rm}\sum_{i=0}^k\binom ki
+      J_r(2i-m,2k-2i-m). \label{eq:cube-orientation}
+\end{align}
+For the first term set $q=pt$. For the second, symmetry gives half the integral over $p+q\ge1$ in the unit square. On this upper triangle $J_r(a,b)$ denotes the integral of $p^aq^b(p+q-1)^r$. Setting $p=z$ and $q=1-zv$ gives $J_r(a,b)=\int_0^1\!\int_0^1 z^{a+r+1}(1-v)^r(1-zv)^b\dd v\dd z$. Both $a$ and $b$ are at least $-m$ and $r\ge m$.
+
+If either exponent is nonnegative, use symmetry to take $b\ge0$. Expanding the final factor gives a finite sum, with $\mathrm B$ the beta function:
+\[
+ J_r(a,b)=\sum_{j=0}^b(-1)^j\binom bj\frac{\mathrm B(j+1,r+1)}{a+r+2+j},
+ \qquad \mathrm B(j+1,r+1)=\frac1{(j+r+1)\binom{j+r}{r}} .
+\]
+If $a,b<0$, set $d=-b$, $A_0=a+r+2$. The same expansion gives the sum over $j\ge0$ of the rational function
+\[
+ \frac{r!}{(d-1)!}\frac{1}{(j+A_0)\prod_{\ell=d}^{r+1}(j+\ell)} .
+\]
+Use partial fractions. A simple pole $1/(j+\ell)$ contributes $-H_{\ell-1}$ after the common harmonic divergence cancels. A double pole contributes $\zeta(2)-H^{(2)}_{\ell-1}$, where $H^{(s)}_n=\sum_{j=1}^n j^{-s}$. This is a finite evaluation of every $M_k$ in $\Q+\Q\pi^2$.
+
+\paragraph{Numerical certificate.} At $N=132$ the rational calculations in \eqref{eq:cube-fast-series} and \eqref{eq:cube-orientation}, with $\sqrt2$ and $\pi$ enclosed by integer square roots and Machin's arctangent formula, give
+\[
+ 1\times10^{-40}< \E A-0.151076027132377761877644836188464828565 <4\times10^{-40}.
+\]

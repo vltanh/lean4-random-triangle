@@ -1,0 +1,50 @@
+\section{Examples and formal verification}\label{sec:verification}
+
+Table~\ref{tab:means} gives certified means rounded to 39 decimal places.
+For the octahedron with vertices $\pm e_i$, exact polynomial integration
+gives squared, fourth and sixth area moments $9/200$, $937/196000$ and
+$938881/1185408000$. The scalene tetrahedron has vertices
+$(0,0,0)$, $(1,0,0)$, $(1/4,1,0)$ and $(1/3,1/5,3/4)$.
+Here $e_i$ are the standard coordinate vectors.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Solid & Mean area\\
+\midrule
+Unit cube & $0.151076027132377761877644836188464828565$\\
+Unit-edge regular tetrahedron & $0.043021225179604712053324985871784239980$\\
+Tetrahedron with vertices $0,e_1,e_2,e_3$ & $0.059178969212877485076139253828067627698$\\
+Scalene tetrahedron & $0.045697331631369670572618078914863704224$\\
+Octahedron with vertices $\pm e_i$ & $0.181272505694171368042796647993297127881$\\
+\bottomrule
+\end{tabular}
+\caption{Mean areas for independent volume-uniform points.}\label{tab:means}
+\end{table}
+
+The companion Lean 4 development uses the product of Lebesgue probability
+measures on $[0,1]$ for the cube sample. Its area definition is identified with
+half the Euclidean cross-product norm. The statements in
+\texttt{Palomar/Challenge.lean} and their proofs correspond to the following
+arguments.
+\begin{itemize}
+\item Section~\ref{sec:cube-series} gives the rational cube series and both
+finite truncation bounds. Lean also proves the explicit second and fourth
+cube moments.
+\item Equation~\eqref{eq:shape-bounds} and the equality case are formalized
+for rectangular boxes. The general affine comparison and its tetrahedron
+application use the area-weighted normal argument in the text.
+\item Equation~\eqref{eq:anchor-identity} yields the anchored-segment
+nonvanishing theorem. Lean also proves the iterated-integral determinant
+identity in Section~\ref{sec:tetrahedron}.
+\item Proposition~\ref{prop:determinacy} gives determinacy by even moments.
+Proposition~\ref{prop:binomial-cdf} gives the formal binomial inequality
+for an arbitrary probability law on $[0,1]$. The formal square-root integral estimate is the finite
+$j=0$ case of \eqref{eq:odd-error} for a bounded continuous density.
+\end{itemize}
+
+The geometric density theorem, the sharp asymptotic, the general
+special-function reduction and the quadrature error analysis are proved in
+the text. The Lean and C++ programs implement the rational algorithms and
+directed rounding used for the certificates.

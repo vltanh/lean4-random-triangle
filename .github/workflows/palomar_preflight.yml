@@ -29,4 +29,4 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: >-
-        {"comparator_config_path":"comparator.json","authorization_relationship":${{ toJSON(inputs.authorization_relationship) }}}
+        {"comparator_config_path":"Palomar/comparator.json","formalization_metadata_path":"Palomar/formalization.yaml","authorization_relationship":${{ toJSON(inputs.authorization_relationship) }}}

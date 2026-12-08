@@ -1,0 +1,22 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+      - name: Match library modules to audit imports
+        run: |
+          diff <(find CubeTriangle -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort) \
+               <(sed -n 's/^import all \(CubeTriangle\..*\)$/\1/p' scripts/Audit.lean | sort)
+      - name: Audit axioms
+        run: lake env lean scripts/Audit.lean

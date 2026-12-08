@@ -1,14 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "Area of a uniform random triangle in a polytope"
+  name: "The mean area of a random triangle in the unit cube, in Lean 4"
   description: >-
     For three independent uniform points in the solid unit cube, Lean proves that the
     mean Euclidean triangle area equals an explicit series with rational terms and
     gives bounds after each finite truncation. Further formal results give rectangular-box
     inequalities, determinacy of a bounded nonnegative law from even moments, probability
     bounds, and a bound for a square-root integral with bounded continuous density.
-    The accompanying manuscripts derive geometric integration and error formulas used
-    by the Lean and C++ programs for convex three-polytopes with rational vertices.
+    The manuscript derives geometric integration and error formulas for the suite of
+    certified computations on convex three-polytopes with rational vertices.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
   responsible_maintainers: ["The-Anh Vu-Le"]
@@ -16,11 +17,11 @@ classification:
   arxiv: ["math.PR", "math.MG"]
   msc2020: ["60D05", "52A22"]
 sources:
-  - title: "Computing the area distribution of random triangles in convex solids"
+  - title: "Moments and distributions of random triangle areas in convex bodies"
     type: "original-proof"
     relationship: "other"
-    location: "paper/area_algorithm.pdf"
-    note: "The bounded-law determinacy, the generic binomial CDF inequality and the finite square-root integral error bound for a bounded continuous density have Lean proofs. The polytope algorithms and distributional geometry have manuscript proofs."
+    location: "docs/paper/main.pdf"
+    note: "The cube-area series and the compared auxiliary results are proved in Lean. The general polytope and distribution results and the numerical error analysis are proved in the manuscript."
   - title: "Empty non-convex and convex four-gons in random point sets"
     authors: ["Ruy Fabila-Monroy", "Clemens Huemer", "Dieter Mitsche"]
     id: "https://doi.org/10.1556/SSCMATH.52.2015.1.1301"
@@ -34,22 +35,12 @@ sources:
     type: "paper"
     relationship: "background"
     note: "Planar small-area asymptotics for independent random points."
-  - title: "Area moments of random triangles in algebraic three-dimensional polytopes"
-    type: "original-proof"
-    relationship: "other"
-    location: "paper/polytope_moments.pdf"
-    note: "The formal declarations cover selected lemmas and the rectangular-box inequalities."
   - title: "Moments of volumes of lower-dimensional random simplices are not monotone"
     authors: ["Benjamin Reichenwallner"]
     id: "https://doi.org/10.1007/s00605-017-1077-3"
     type: "paper"
     relationship: "background"
     note: "Polynomial moment bounds for triangle area in a particular tetrahedron."
-  - title: "The mean area of a random triangle in the unit cube"
-    type: "original-proof"
-    relationship: "other"
-    location: "paper/cube_triangle_area.pdf, equation (1)"
-    note: "Companion manuscript. The Lean development gives the detailed binomial-series proof and a finite-degree enclosure."
   - title: "Cube Triangle Picking"
     authors: ["Eric W. Weisstein"]
     id: "https://mathworld.wolfram.com/CubeTrianglePicking.html"
@@ -66,8 +57,8 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The compared results prove the cube series, two error bounds, its Euclidean interpretation,
-    two rectangular-box bounds, fixed-volume equality, a stereographic denominator lemma and the
+    The compared results prove the cube series with truncation bounds and its Euclidean interpretation,
+    rectangular-box bounds and fixed-volume equality, a stereographic denominator lemma and the
     determinant identity for a tetrahedron section, determination of a bounded nonnegative law by
     its even moments, the binomial CDF inequality, and the finite density-dependent truncation
     bound for the mean series. Further Lean results prove the second and fourth cube moments and
@@ -80,76 +71,80 @@ automation:
     - method: agent
       models: ["GPT-6 Astra Pro"]
       framework: "ChatGPT"
-      tool_setup: "Lean 4, Mathlib, Lake Comparator, exact rational algorithms in Lean and C++17/GMP, and floating-point quadrature"
-      prompting_notes: "The maintainer selected the problem and requested a self-contained Palomar-style proof."
-  notes: >-
-    AI agents derived formulas, drafted the manuscripts, wrote the Lean and C++ implementations,
-    and reviewed the statements against the probability model. The maintainer selected the
-    question and directed the extensions and implementation.
+      tool_setup: "Lean 4, Mathlib, Lake Comparator and exact rational arithmetic in Lean and C++17/GMP"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4, Mathlib, Lake Comparator, PalomarSubmission validation scripts and Tectonic"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+  notes: "The maintainer selected the problem and directed the development. See docs/CREDITS.md for provenance."
 fidelity:
   divergences: >-
-    The all-polytope moment and special-value results, the geometric cubature formulas and their
-    error analyses, the density theorem and cube truncation asymptotic, the CDF convergence rate,
-    and the sheared-parallelepiped result have manuscript proofs. The compared box declarations
-    quantify over rectangular boxes. The two executables use exact arithmetic and outward
-    rounding for their certified intervals and offer a separate floating-point estimate.
+    The formal shape comparison is restricted to rectangular boxes. The finite
+    square-root remainder bound treats a continuous bounded density on the unit
+    interval. The area-density theorem, sharp cube remainder asymptotic, quantitative
+    CDF convergence rate, affine shape comparisons, complete polytope moment
+    reduction and quadrature error analysis have manuscript proofs.
 review:
   status: "agent-reviewed"
   notes: >-
-    A prior local Comparator run for commit 4a7de167a005ff55684c4a1e83b90dfaaf38a323
-    matched all twelve declarations. Lean, NanoDa and con-ron accepted the export with
-    Comparator's inner sandbox disabled. For consolidation the package was checked
-    statically. A previous cross-language numerical comparison reproduced the cube,
-    regular-octahedron and scalene-tetrahedron means to 39 decimal places.
+    Local verification covers exact statement matching, sandboxed replay under
+    Lean, NanoDa and con-ron, the library axiom audit, and the Lean and C++
+    regression suites.
 alignment:
   namespace: "CubeTriangle"
   statements:
-    - source: "Equation (1)"
+    - source: "The rational series for the unit cube, displayed mean"
       lean: "CubeTriangle.meanArea_hasSum"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Binomial-series truncation enclosure"
+    - source: "The rational series for the unit cube, truncation bounds"
       lean: "CubeTriangle.meanArea_bounds"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Universal truncation error at degree N"
+    - source: "The rational series for the unit cube, uniform truncation bound"
       lean: "CubeTriangle.meanArea_error_le"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Euclidean geometry of the area definition"
+    - source: "The rational series for the unit cube, definition of squared area P"
       lean: "CubeTriangle.triangleArea_eq_cross_norm"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Rectangular-box face-area lower bound"
+    - source: "Sharp comparisons for parallelepipeds and tetrahedra, lower bound for diagonal maps"
       lean: "CubeTriangle.boxMeanArea_surface_lower"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Rectangular-box root-mean-square upper bound"
+    - source: "Sharp comparisons for parallelepipeds and tetrahedra, upper bound for diagonal maps"
       lean: "CubeTriangle.boxMeanArea_surface_upper"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Equality at fixed rectangular-box volume"
+    - source: "Sharp comparisons for parallelepipeds and tetrahedra, equality for diagonal maps"
       lean: "CubeTriangle.boxMeanArea_fixed_volume"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Anchored orientation segment avoids every denominator pole for t less than one"
+    - source: "A pole-free primitive on a slope polygon, nonvanishing along the anchored segment"
       lean: "CubeTriangle.Polytope.lineForm_segment_ne_zero"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Quadrilateral section determinant"
+    - source: "An explicit formula for every tetrahedron, determinant of the quadrilateral section moment matrix"
       lean: "CubeTriangle.Tetrahedron.section_det"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Bounded nonnegative area-law determinacy from even moments"
+    - source: "Exact even moments from rational vertices, moment determinacy proposition"
       lean: "CubeTriangle.areaLaw_eq_of_even_moments"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Binomial CDF enclosure for an arbitrary probability law on the unit interval"
+    - source: "The area distribution and its small-triangle limit, binomial CDF proposition"
       lean: "CubeTriangle.PolytopeDistribution.binomial_cdf_enclosure"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
-    - source: "Finite density-dependent error of the positive square-root series"
+    - source: "Odd moments and the sharp cube series error, finite bound for j = 0 and h = 1"
       lean: "CubeTriangle.integral_sqrt_density_error"
-      module: "Solution"
+      module: "Palomar.Solution"
       status: "proved"
 acknowledgements: "The Lean and Mathlib communities and the Palomar template maintainers."

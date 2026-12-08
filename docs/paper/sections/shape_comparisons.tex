@@ -1,0 +1,20 @@
+\section{Sharp comparisons for parallelepipeds and tetrahedra}\label{sec:shape-comparison}
+The following application uses an isotropic measure on plane normals. Isotropy also characterizes the classical minimal mean-width position in convex geometry \cite{gm}. For random triangles the measure is obtained by weighting the plane normal by the area.
+Let $m_\square$ be the mean triangle area in the unit solid cube. Let $T$ be an invertible real $3$ by $3$ matrix with singular values $s_1,s_2,s_3$, and let $c=(s_2s_3,s_1s_3,s_1s_2)$. \begin{theorem}
+The mean $m_T$ in any translate of $T[0,1]^3$ satisfies
+\begin{equation}\label{eq:shape-bounds}
+ m_\square\,\frac{c_1+c_2+c_3}{3}\ \le\ m_T\
+ \le\ m_\square\sqrt{\frac{c_1^2+c_2^2+c_3^2}{3}} .
+\end{equation}
+At prescribed volume the cube is the unique minimizer among parallelepipeds,
+up to Euclidean congruence.
+\end{theorem}
+\begin{proof}
+Let $W$ be the cross product of random cube edge vectors and $u=W/|W|$ off the null set $W=0$. Weight the law of $u$ by $|W|/\E|W|$. Its second moment matrix is $I/3$ by sign changes and coordinate permutations. Write $H=((\operatorname{cof}T)^{\mathsf T}\operatorname{cof}T)^{1/2}$. Its eigenvalues are $c_i$. The cross-product transformation gives $m_T/m_\square=\E_{\rm weighted}|Hu|$. The lower bound follows from $|Hu|\ge u^{\mathsf T}Hu$ and taking traces. The upper bound follows from Cauchy--Schwarz on the weighted probability distribution. Since $(c_1c_2c_3)^{1/3}=|\det T|^{2/3}$, the cube uniquely minimizes the mean among parallelepipeds of prescribed volume, up to Euclidean congruence. Indeed the arithmetic--geometric mean inequality is strict unless all three singular values are equal, and a similarity attains both bounds.
+\end{proof}
+
+The same comparison applies with any reference body whose area-weighted normal second moment is $I/3$. In particular a centered regular tetrahedron can be realized at the four sign vectors with coordinate product $+1$, rescaled to the chosen edge length. Its rotational symmetries include even coordinate sign changes and cyclic coordinate permutations. The former annihilate the off-diagonal entries of the second moment matrix and the latter equalize its diagonal entries. Every tetrahedron $K$ is an affine image of the unit-edge regular tetrahedron $K_0$, so with $m_0$ given by \eqref{eq:regular-tetra-mean},
+\[
+ \E_K A\ \ge\ m_0\left(\frac{\operatorname{vol} K}{\operatorname{vol} K_0}\right)^{2/3}.
+\]
+Equality holds precisely for regular tetrahedra. Thus the numerical evaluation also determines the sharp constant for the entire fixed-volume tetrahedron class.

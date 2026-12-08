@@ -104,7 +104,7 @@ Divide each axis into eight equal panels. On each use the interpolatory rule of 
 at nodes $n_j/1024$, where $n_j$ is the nearest integer to
 $512(1-\cos(j\pi/48))$, $0\le j\le48$. The executable lists the
 $49$ integers explicitly. The weights are the integrals of the Lagrange basis on $[0,1]$
-for these rational nodes. The companion evaluates the
+for these rational nodes. The program \texttt{TetrahedronNumerics.lean} evaluates the
 weights as rational numbers, checks positivity and all $49$ monomial
 identities, and uses integer square roots to round down each radical term
 to a multiple of $10^{-50}$. Their real multipliers are nonnegative by the section determinant formula and continuity at the chart boundaries. Both the direct integral for $\Phi$ and the polynomial used in the executable have degree at most five in each variable, so equality at the $6\times6$ rational interpolation grid verifies the polynomial identity.

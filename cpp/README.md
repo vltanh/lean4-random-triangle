@@ -32,7 +32,7 @@ Use a JSON array of coordinate triples or an object with a `vertices` array. Int
 | `plan 1e-12` | Chosen method and series degree or quadrature node count for a mean certificate. A zero node count denotes a certificate obtained from exact moments. |
 | `certify 1e-12` | Decimal bounds calculated with outward rounding. The program checks that their difference is at most $10^{-12}$. |
 
-The certificate algorithms recognize cubes and regular octahedra in arbitrary orientations. A specialized 24-ordering formula is available for every tetrahedron. For other hulls, inexpensive moment bounds can suffice at coarse tolerances. The general angular method can require millions of exact evaluations, depending on shape and tolerance. Use `plan` to inspect the work. Higher moment orders also grow costly as the polynomial expansion gains terms. [Method and error analysis](../paper/area_algorithm.pdf)
+The certificate algorithms recognize cubes and regular octahedra in arbitrary orientations. A specialized 24-ordering formula is available for every tetrahedron. For other hulls, inexpensive moment bounds can suffice at coarse tolerances. The general angular method can require millions of exact evaluations, depending on shape and tolerance. Use `plan` to inspect the work. Higher moment orders also grow costly as the polynomial expansion gains terms. [Method and error analysis](../docs/paper/main.pdf)
 
 ## Sample runs
 

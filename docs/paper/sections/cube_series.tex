@@ -1,0 +1,23 @@
+\section{The rational series for the unit cube}\label{sec:cube-series}
+ Let $X,Y,Z$ be independent uniform points of $[0,1]^3$, and let $A$ be their triangle area. Write the nine coordinates as $u_1,\ldots,u_9$. Set
+\[
+ P(u)=\tfrac14\big\|(Y-X)\mathbin{\times}(Z-X)\big\|^2,\qquad
+ \mathcal C\!\left(\sum_{\alpha}c_\alpha u^\alpha\right)
+    =\sum_{\alpha}\frac{c_\alpha}{\prod_{j=1}^9(\alpha_j+1)} .
+\]
+Every sum defining $\mathcal C$ is finite. Then
+\begin{equation}
+ \boxed{\displaystyle\E A=
+ \sum_{n=0}^{\infty}\frac{\binom{2n}{n}}{4^n}\,
+           \mathcal C\!\left(P(1-P)^n\right).} \label{eq:cube-series}
+\end{equation}
+Each coordinate of the cross product is twice a signed triangle area in a unit square. Its absolute value is at most one, since the oriented determinant is separately affine in the six coordinates and its extrema occur at corners. Hence $0\le P=A^2\le3/4$. The identity
+\[
+ \sqrt{x}=x\sum_{n\ge0}\binom{2n}{n}4^{-n}(1-x)^n
+\]
+holds for $0<x\le1$ by the binomial theorem, and its two sides vanish termwise at $x=0$. Monotone convergence permits averaging each term. Independence and the uniform law send each monomial $u^\alpha$ to $1/\prod_j(\alpha_j+1)$, proving \eqref{eq:cube-series}.
+
+\paragraph{Exact even moments.} Direct polynomial evaluation gives $\mathcal C(P)=1/32$ and $\mathcal C(P^2)=11/4800$. The first two contributions to \eqref{eq:cube-series} are therefore $1/32$ and $139/9600$.
+
+\paragraph{Truncation bounds.} For the first $N$ terms of \eqref{eq:cube-series}, Lean also proves the rational error bound
+$4^{-N}\binom{2N}{N}\mathcal C((1-P)^N)$ and the uniform bound $1/\sqrt{N+1}$. The first follows because the normalized central binomial coefficients decrease and the residual geometric series sums to $(1-P)^N$ after multiplication by $P$ (with zero residual when $P=0$). The second follows by induction from $(N+1)(4^{-N}\binom{2N}{N})^2\le1$.

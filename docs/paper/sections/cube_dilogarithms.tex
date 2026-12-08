@@ -1,0 +1,45 @@
+\section{The field of special values for the cube}\label{sec:cube-dilog}
+For the cube weights in \eqref{eq:cube-weight}, the mean belongs to the $K$-linear span of $1$, logarithms, products of two logarithms, and $\Li$ values at arguments in
+\[
+ K=\Q(i,\sqrt2,\sqrt3).
+\]
+Here is a finite endpoint-evaluation rule. Its weights can be left as rational partial fractions. It also describes which special functions suffice independently of the series.
+
+\paragraph{Rationalization.} Use the base part of $72d$ on $W$ and the correction part on the triangle $W'=W\cap\{p+q\ge1\}$. Write $R$ for the applicable weight, including its sign, and $S=\sqrt{1+p^2+q^2}$. Set $z=(p+iq)/(1+S)$ and $w=\bar z$. Then
+\[
+ p=\frac{z+w}{1-zw},\quad q=\frac{z-w}{i(1-zw)},\quad
+ S=\frac{1+zw}{1-zw},\qquad
+ RS\dd p\wedge\dd q=H(z,w)\dd z\wedge\dd w,
+\]
+where $H=2iR(1+zw)^2/(1-zw)^4$ with $p,q$ substituted. As a rational function of $w$, its possible poles are $z,-z,1/z$. Partial fractions give a primitive in $w$, normalized to vanish at $w_0$, by the substitutions
+\[
+ (w-a)^{-1}\longmapsto \log\frac{w-a}{w_0-a},\qquad
+ (w-a)^{-k}\longmapsto
+ \frac{(w-a)^{1-k}-(w_0-a)^{1-k}}{1-k}\quad(k>1).
+\]
+Polynomial terms use the ordinary anchored primitive. Take $w_0=0$ for $W$ and $w_0=\sqrt2-1$ for $W'$. Use the logarithm continued from the value zero along the segment $[w_0,w]$. Denote the result by $F(z,w)$. For each triangle $T$ separately, Stokes' theorem gives
+\begin{equation}
+ \int_T RS\dd p\dd q=-\sum_{e\subset\partial T}\int_e F(z,w)\dd z, \label{eq:cube-stokes}
+\end{equation}
+with edges oriented counterclockwise in $(p,q)$. Indeed $d(F\dd z)=-H\dd z\wedge\dd w$.
+
+\paragraph{The two exceptional corners.} In the base weight the only coordinate denominator is a power of $p$. On $w'=\lambda\bar z$ with $0\le\lambda\le1$, $|z+w'|\ge\Re z\ge|z|/\sqrt2$. Hence $q/p$ and $H(z,w')$ stay bounded near the origin and $F(z,\bar z)=O(|z|)$. For the correction, put $z_0=\sqrt2-1$, the image of $(1,0)$. There $0\le1-p\le q$ implies $|z-z_0|=O(\Im z)$. For $w'=z_0+\lambda(\bar z-z_0)$ one has $|z-w'|\ge\Im z$. In these variables $p+q-1=O(|z-z_0|)$, while $p$ stays separated from zero. Because every $r\ge m$ in \eqref{eq:cube-weight}, $H(z,w')$ is bounded and $F(z,\bar z)=O(|z-z_0|)$. Tiny arcs excising either corner thus contribute zero in \eqref{eq:cube-stokes}. Elsewhere the anchoring segment avoids all poles that actually occur. On the base edge $q=0$, $w=z$ is regular since the base has no denominator in $q$.
+
+\subsection{Endpoint evaluation on the slope triangles}
+For an edge of $T$ choose a unit complex direction $D$ pointing along that edge. Write $p+iq=D(b+ih)$, where $h$ is constant and $b$ increases from one endpoint to the other. With $x=S+b>0$ one obtains
+\[
+ z=D\frac{x-1+ih}{x+1-ih},\qquad
+ w=\bar D\frac{x-1-ih}{x+1+ih}.
+\]
+The real parameter $x$ increases along the edge. The vertices for $W$ in positive order are $(0,0),(1,0),(1,1)$, and for $W'$ they are $(1/2,1/2),(1,0),(1,1)$. Thus the edge integrand in \eqref{eq:cube-stokes} is a sum of rational functions $P(x)$ and terms $Q(x)\log B(x)$ with rational $Q,B$ over $K$.
+
+All required zeros and poles lie in $K$. In partial fractions in $w$, root collisions and leading coefficients give only $z=0,\pm1,\pm i,\infty$. The anchor can add $z=\pm w_0,1/w_0$, when defined. The inverse Möbius transformation sends these points to $K\cup\{\infty\}$. The other possible zeros or poles come from $w\pm z$, $1-zw$ and the displayed Möbius denominators. The first two correspond to $p=0$ or $q=0$ on one of the four lines $q=0$, $p=q$, $p=1$, $p+q=1$. Isolated finite intersections are $(0,0),(1,0),(0,1)$, giving $x=b\pm S\in K$. The parameter value $0$ can also occur. Finally, $1-zw=4x/((x+1)^2+h^2)$. All endpoint parameters lie in $K$.
+
+Integrate the rational terms by partial fractions. For $Q\log B$ integrate the polynomial and higher-pole terms by parts, leaving a rational integrand and boundary terms. For a simple pole $1/(x-p_0)$ factor $B$ into linear factors, normalizing each logarithm at a regular interior point $l$. Its initial value is fixed by continuation from the anchor. The only new primitive needed is the definite integral of $\log((x-r)/(l-r))/(x-p_0)$ from $l$ to $h_1$. If $r=p_0$ the value is $\tfrac12\log^2((h_1-p_0)/(l-p_0))$. Otherwise put $t_x=(x-p_0)/(r-p_0)$. The value is
+\[
+ \Li(t_l)-\Li(t_{h_1})-
+  \log(1-t_l)\log\frac{h_1-p_0}{l-p_0}.
+\]
+Use branches continued from $l$ along the segment. This rule follows by differentiating $\Li(t)$ and also applies to segments traversed in reverse. At a singular endpoint take the constant term of the sum of endpoint primitives in the inward real parameter. The corner estimates guarantee convergence of the combined integral. Algebraic functions here are rational in $x$. Taylor expansion, together with the reflection and inversion identities for $\Li$ at $1$ and infinity, gives this constant with finitely many coefficients. Changes of branch add multiples of $2\pi i$ and its products with logarithms, which belong to the stated span.
+
+\paragraph{An explicit $\pi^2$ contribution.} Write $M_k=u_k+v_k\zeta(2)$ as in \eqref{eq:cube-orientation}. The nonzero $v_k$ are $v_1=3/10$, $v_2=24/35$, $v_3=11/84$, and $v_4=1/231$. For $k\ge5$ at least one exponent in every $J_r$ is nonnegative. Collecting these four terms in \eqref{eq:cube-fast-series} gives $\zeta(2)\sum_{k=1}^4\binom{1/2}{k}v_k=509\pi^2/42240$. The remainder of \eqref{eq:cube-fast-series} uses the rational $u_k$ only.

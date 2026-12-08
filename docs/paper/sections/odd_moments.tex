@@ -1,0 +1,33 @@
+\section{Odd moments and the sharp cube series error}\label{sec:odd-bounds}
+Let $B=\max_{v_i,v_j,v_k} A(v_i,v_j,v_k)^2$. This is the squared maximum over the entire hull, since the norm of the edge cross product is convex in each of the three vertices separately. Choose $h\ge\sqrt B$ by a rational outward square root. Write $X=A^2/h^2$, $m_k=\E[X^k]$, and let $L$ bound the density of $X$. The preceding section supplies a computable rational $L$ from $h^2$ and $V$.
+
+\begin{theorem}\label{thm:odd-bounds}
+Put $c_n=4^{-n}\binom{2n}{n}$. The sum of the first $N$ terms of
+\begin{equation}\label{eq:odd-series}
+ h^{2j+1}\sum_{n=0}^\infty c_n\,\E[X^{j+1}(1-X)^n]
+\end{equation}
+is a rational lower bound for $\E[A^{2j+1}]$. Its error is at most
+\begin{equation}\label{eq:odd-error}
+ h^{2j+1}L T_{N,j},\qquad
+ T_{N,j}=\frac{2}{2j+3}\,c_N\frac{(j+1)!\,N!}{(N+j+1)!}.
+\end{equation}
+For each fixed $j$, taking $L$ to be the right limit of the density at zero makes this bound asymptotically exact as $N\to\infty$.
+\end{theorem}
+\begin{proof}
+The binomial series gives $\sqrt{x}=\sum c_n x(1-x)^n$ on $0<x\le1$ and both sides vanish at zero. Use monotone convergence. With $f$ the density of $X$, the single-term integral is at most $L\,(j+1)!n!/(n+j+2)!$ by the beta integral. The corresponding majorant multiplied by $c_n$ equals $L(T_{n,j}-T_{n+1,j})$, by $c_{n+1}/c_n=(n+1/2)/(n+1)$. This telescopes. The ratio of the integral to its beta integral tends to $f(0+)$ because it is the average of $f$ under the $\mathrm{Beta}(j+2,n+1)$ law, which concentrates at zero, and $f$ is bounded. The same ratio therefore holds for the two positive tails.
+\end{proof}
+For the unit-cube series \eqref{eq:cube-series} choose $h=1$ and $j=0$. Writing $g_0$ for the exact squared-area density at zero from Corollary~\ref{cor:cube-small-triangles} gives
+\[
+ 0\le R_N\le\frac{2g_0}{3}\frac{c_N}{N+1},
+ \qquad R_N\sim\frac{2g_0}{3\sqrt\pi}\,N^{-3/2}.
+\]
+Each mixed moment in the sum is a finite difference of successive $m_k$. The code computes those differences exactly.
+
+\paragraph{Additional polynomial envelopes.}
+For $0\le x\le1$ let $T_k$ denote the Chebyshev polynomial of the first kind and put
+\[
+ F(x)=1+2\sum_{k\ge1}\frac{(-1)^{k-1}T_k(2x-1)}{4k^2-1}.
+\]
+Fourier expansion of $\cos(\theta/2)$ on $0\le\theta\le\pi$ with $2x-1=\cos\theta$ gives $F(x)/F(1)=\sqrt{x}$. The uniform error in $F$ after $N$ terms is at most $1/(2N+1)$ by telescoping absolute coefficients. Its value at one lies between consecutive partial sums by alternation. Multiplying by $X^j$ and integrating produces fully rational bounds.
+
+Hermite interpolation gives additional bounds of degree $N$ at rational nodes $x_i=t_i^2$. Use double interior nodes. For a lower polynomial include the simple node zero, and include the simple node one if needed to fill $N+1$ conditions. For an upper polynomial omit zero, and likewise append one if needed. The sign of the interpolation remainder is the sign of the $(N+1)$st derivative of $\sqrt x$ times $\prod(x-x_i)$ with multiplicities. For the endpoint zero apply the remainder to $\sqrt{x+\delta}$, then let $\delta\downarrow0$. The interpolants of $\sqrt x$ have rational values and slopes at the required nodes. Fixed rational grids and moment-adapted nodes suggested by orthogonal polynomials give several valid bounds. Root accuracy only affects tightness. The program intersects these intervals, the binomial bounds and the additional intervals obtained from the uniform mixture in Section~\ref{sec:area-distribution}.

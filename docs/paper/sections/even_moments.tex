@@ -1,0 +1,17 @@
+\section{Exact even moments from rational vertices}\label{sec:rational-moments}
+To construct the hull, enumerate noncollinear triples of input points and keep their distinct planes precisely when all the other points lie in one closed half-space and at least one point lies off the plane. Project each such face to a coordinate plane and take its two-dimensional convex hull, discarding points interior to faces or edges. Coning each face triangle to a common hull vertex partitions $K$ up to boundaries of measure zero. Faces containing that vertex contribute no volume. This also detects lower-dimensional input.
+
+For a tetrahedron $T$ with vertices $v_i$, translate the coordinates by the centroid of the entire solid. For a multi-index $\alpha$ with $m=|\alpha|$, the uniform point $X_T$ satisfies
+\[
+ \E[X_T^\alpha]
+ =\frac{3!\,\alpha_1!\alpha_2!\alpha_3!}{(m+3)!}
+ [z^\alpha]\prod_{i=0}^3(1-\langle v_i,z\rangle)^{-1}.
+\]
+Indeed, the barycentric coordinates have monomial integrals $3!\prod k_i!/(m+3)!$ for $\sum k_i=m$. Expand $\langle X_T,z\rangle^m$ and compare coefficients. Multiplying by one reciprocal linear form at a time computes every coefficient through degree $2j$ in $O(j^3)$ rational operations per tetrahedron for $j\ge1$. Average these tables using the tetrahedral volumes divided by $V$.
+
+Write $4A^2$ as the sum of squares of the three projected oriented double areas. Raise this integer polynomial to successive powers, and integrate each monomial in the nine coordinates as the product of three entries of the point-moment table. Each exponent is at most $2j$, so radix $2j+1$ packs the monomial exponents into an integer without carries. Point relabelings have equal integrals and can be merged after each multiplication because $4A^2$ is symmetric in the points. For $t$ tetrahedra, $O(tj^3+j^{10})$ arithmetic operations suffice after constructing the hull. This coarse bound counts exact operations. Integer sizes grow with the order. \begin{proposition}\label{prop:determinacy}
+A probability measure on $[0,h]$ is uniquely determined by its even moments.
+\end{proposition}
+\begin{proof}
+For every continuous $f$ on $[0,h]$, approximate $x\mapsto f(\sqrt{x})$ uniformly by polynomials on $[0,h^2]$. The even moments thus determine the integrals of continuous functions, which determine the measure.
+\end{proof}

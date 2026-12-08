@@ -133,11 +133,27 @@ determine the first $n$ moments of $H$. For example,
 $\mathbb E[A]=\tfrac23\mathbb E[\sqrt H]
 \le\tfrac{2\sqrt2}3\sqrt{\mathbb E[A^2]}$.
 
+\begin{proposition}\label{prop:binomial-cdf}
+Let $U$ have any probability law on $[0,1]$. For $n,j\ge0$, let
+$b_{n,j}(v)=\Pr(\operatorname{Bin}(n,v)<j)$. For a threshold $t\in[0,1]$,
+write $F=\Pr(U\le t)$, $b=b_{n,j}(t)$ and $M=\E[b_{n,j}(U)]$. Then
+\[
+ Fb\le M\le b+F(1-b).
+\]
+\end{proposition}
+\begin{proof}
+Couple the binomial trials at every parameter $v$ by comparing the same
+independent uniform points with $v$. The success count is nondecreasing in
+$v$, so $b_{n,j}$ is nonincreasing. On $U\le t$ its value is between $b$
+and $1$. On $U>t$ it is between $0$ and $b$. Integrating on the two events
+gives the bounds.
+\end{proof}
+
 \begin{theorem}\label{thm:area-cdf-certificate}
 Let $T=B/S$, with distribution function $F$, and let $L\ge Sg(0)$.
 For $n\ge1$, compute the Bernstein averages
 \[
- w_k={n\choose k}\,\mathbb E[T^k(1-T)^{n-k}],\qquad 0\le k\le n.
+ w_k=\binom nk\,\mathbb E[T^k(1-T)^{n-k}],\qquad 0\le k\le n.
 \]
 Put $N=n+1$. Interpolate linearly the values
 $G_n(j/N)=\sum_{k=0}^{j-1} w_k$ for $0\le j\le N$, with the empty

@@ -1,4 +1,4 @@
-\section{Fast evaluation for arbitrary rational tetrahedra}\label{sec:tetra-cubature}
+\subsection{Fast evaluation for arbitrary rational tetrahedra}\label{sec:tetra-cubature}
 
 For tetrahedral input a second quadrature uses the 24 vertex orderings directly. The executable compares its node count with the general angular plan, preserving the fixed-geometry asymptotic bound at very high precision. Write the vertices as $v_0,v_1,v_2,v_3$ and $e_i=v_i-v_0$ for $i=1,2,3$. Set
 \[
@@ -7,7 +7,7 @@ For tetrahedral input a second quadrature uses the 24 vertex orderings directly.
 \]
 For an ordering $(i,j,k,l)$ assign heights $0,s,u,1$, respectively, with $0<s<u<1$. The physical normal multiplied by the signed tetrahedron determinant is $N_{ijkl}=sK_j+uK_k+K_l$. In particular $(v_l-v_i)\cdot N_{ijkl}=D$. These formulas involve no matrix inversions.
 
-Let $W(s,u)=3456d(s,u)$ be the rational tetrahedron section weight derived in the companion manuscript \emph{Area moments of random triangles in algebraic three-dimensional polytopes}, in the section on the explicit tetrahedron formula. Its geometric definition is $d=\int_0^1\det M_t\,\mathrm dt$, where $M_t$ is the moment matrix of the projected section at height $t$. The companion's formula uses twelve vertex orderings modulo reversal with prefactor $648$. Summing over all twenty-four orderings gives the integrand
+Let $W(s,u)=3456d(s,u)$ be the rational tetrahedron section weight given by \eqref{eq:tetra-weight}. Its geometric definition is $d=\int_0^1\det M_t\,\mathrm dt$, where $M_t$ is the moment matrix of the projected section at height $t$. Equation~\eqref{eq:tetra-general} uses vertex orderings modulo reversal with prefactor $648$. Summing over all twenty-four orderings gives the integrand
 \[
  F(s,u)=\frac{3}{32}W(s,u)\sum_{(i,j,k,l)}\sqrt{N_{ijkl}\cdot N_{ijkl}} .
 \]
@@ -30,7 +30,7 @@ Choose rational $0<R\le3/4$ with $R^2 E<4D^2$. Holding one square coordinate rea
 Each positive square root thus continues analytically over the required disks. The rational lower square root used to select $R$ is strictly positive for nondegenerate rational input.
 
 \paragraph{Explicit error bounds.}
-Let $P=\max_i\|K_i\|_1$. On the above disks about square points, $|s|,|u|,|u-s|\le11/8$ and $|1-s|\ge1/8$. Also $|u|\ge1/8$ wherever it occurs as a denominator in the middle chart. In the outer chart $s/u=y$ is used directly at the removable corner. The section-weight polynomial and the bounds in the companion manuscript give $|W|<1.5\cdot10^7$. Its two outer terms together are at most $2(11/8)11^5/11$, and its central term at most $(11/8)10^7$. Also $|\sqrt{N\cdot N}|\le4P$ by the triangle inequality on its complex components. The sum of the absolute chart Jacobians is at most $9/8$, so $|H|\le M=10^9P$.
+Let $P=\max_i\|K_i\|_1$. On the above disks about square points, $|s|,|u|,|u-s|\le11/8$ and $|1-s|\ge1/8$. Also $|u|\ge1/8$ wherever it occurs as a denominator in the middle chart. In the outer chart $s/u=y$ is used directly at the removable corner. The section-weight polynomial and the bounds in Appendix~\ref{sec:tetrahedron} give $|W|<1.5\cdot10^7$. Its two outer terms together are at most $2(11/8)11^5/11$, and its central term at most $(11/8)10^7$. Also $|\sqrt{N\cdot N}|\le4P$ by the triangle inequality on its complex components. The sum of the absolute chart Jacobians is at most $9/8$, so $|H|\le M=10^9P$.
 
 The positive rational degree-$48$ rule on $n$ equal panels per axis is applied with $q=(2nR)^{-1}\le1/2$. The Taylor tail at a panel midpoint is bounded by $M q^{49}/(1-q)$. The integral and the positive rule have norm one, giving tensor-rule error $\epsilon=4M q^{49}/(1-q)$. The algorithm uses a binary search for $n$ with $\epsilon\le \tau/4$, where $\tau$ is the requested absolute interval width. Such an $n$ exists since $\epsilon\to0$. Its explicit initial upper endpoint $\lceil1/R\rceil(1+\lceil32M/\tau\rceil)$ suffices by $q\le1/2$ and $\epsilon\le8Mq$.
 

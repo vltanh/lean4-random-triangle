@@ -15,12 +15,16 @@ public import Mathlib.MeasureTheory.Integral.Pi
 /-!
 # Mean triangle area in three-dimensional polytopes
 
-Three independent uniform vertices are represented by nine product-uniform real coordinates.
-The Euclidean area is half the norm of the cross product of the two edges. Each rational
-series coefficient is given solely by finite polynomial arithmetic. All definitions
-appearing in the compared statements are specified below. The box results use the same uniform
-coordinates under diagonal scaling. Further declarations cover a stereographic denominator, a
-tetrahedral section matrix, determinacy from moments, and bounds on probabilities and truncation.
+Group nine independent uniform coordinates in `[0,1]` into three vertices in the unit cube.
+Mean area is the integral of half the Euclidean norm of the edge cross product.
+The rational series evaluates this mean with explicit bounds for each partial sum.
+The box results apply diagonal scaling to the same sample and give sharp face-area bounds
+and uniqueness at fixed volume.
+
+The orientation and section results give a nonvanishing denominator along an anchored
+stereographic segment and a determinant formula for a tetrahedron section.
+The probability results give determinacy by even moments, a binomial bound for the
+cumulative distribution function, and a truncation bound for a continuous bounded density.
 -/
 open MeasureTheory Set MvPolynomial Matrix
 open scoped BigOperators

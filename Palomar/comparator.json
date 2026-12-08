@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
   "theorem_names": [
     "CubeTriangle.meanArea_hasSum",
     "CubeTriangle.meanArea_bounds",
