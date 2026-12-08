@@ -2,32 +2,15 @@
 
 Take three independent uniform points in the specified body. Their straight-line triangle has Euclidean area $A$. The mathematical results below concern volume-uniform points in full-dimensional convex bodies unless a different law is specified.
 
-## Moments and shape comparisons
+## Algebraic polytopes
 
-| Result | What is established | Proof |
-|---|---|---|
-| Every algebraic three-polytope | All even moments are algebraic. They are rational for rational vertices. Every odd moment has a finite evaluation in algebraic numbers, logarithms, products of logarithms and classical dilogarithms of algebraic arguments. For each fixed polytope, one number field and one finite list of constants suffice for **all** moment orders. In particular, its nonnegative integer moments span a finite-dimensional vector space over $\mathbb Q$. | [Moment theorem and fixed-polytope corollary](paper/main.pdf) |
-| Shape comparisons | Among parallelepipeds of prescribed volume, the cube uniquely minimizes mean triangle area up to congruence. Among tetrahedra of prescribed volume, the regular tetrahedron uniquely minimizes it. Two-sided bounds use the arithmetic mean and root-mean-square of the three pairwise products of the singular values of the affine map from the reference shape. | [Manuscript](paper/main.pdf) · [Lean rectangular-box bounds and equality condition](../RandomTriangle/Cube/Boxes.lean) |
+All even moments are algebraic. Every odd moment has a finite evaluation in algebraic numbers, logarithms, products of logarithms and classical dilogarithms of algebraic arguments. For each fixed polytope, one number field and one finite list of constants suffice for every nonnegative integer order. In particular, its nonnegative integer moments span a finite-dimensional vector space over $\mathbb Q$. [Moment theorem and fixed-polytope corollary](paper/main.pdf)
 
 The moment theorem also treats independent points drawn from distinct algebraic polytopes with algebraic-coefficient polynomial probability densities, or triangles with one prescribed algebraic vertex. For rational vertices, the algebraic arguments of the special functions can be constructed with straightedge and compass. [Extensions following the fixed-polytope corollary](paper/sections/polytope-moments.tex)
 
-## Distribution and endpoints
+## Rational vertices and the C++ evaluator
 
-For a convex body $K\subset\mathbb R^d$ of volume $V>0$, $d\ge2$, the variable $B=A^{d-1}$ has a **continuous nonincreasing density** $g$. Its CDF is concave. If $\kappa_j$ is unit $j$-ball volume and $X,Y$ are independent uniform points of $K$, then
-
-$$g(0)=\frac{3\,2^{d-1}\kappa_{d-1}}{V}\,\mathbb E\lVert X-Y\rVert^{2-d}.$$
-
-Consequently $\Pr(A\le a)\le g(0)a^{d-1}$ and the two sides are asymptotic as $a\downarrow0$. Equivalently $B$ is a mixture of uniform interval laws, yielding bounds on odd moments from even moments in three dimensions. The planar density result and planar small-area asymptotic predate this project. [Distribution proof and references](paper/sections/area-distribution.tex)
-
-For the unit cube the small-area coefficient and the asymptotic error $R_N$ of the positive rational mean series are
-
-$$g(0)=12\pi\left[2\log\big((2+\sqrt3)(1+\sqrt2)\big)-2\pi/3+\tfrac25(1+\sqrt2-2\sqrt3)\right],\qquad R_N\sim\frac{2g(0)}{3\sqrt\pi}\,N^{-3/2}.$$
-
-The manuscript proves the specialization to the cube, including the geometric density formula. Lean proves the finite mean-series inequality for a continuous bounded density. [Asymptotic proof](paper/main.pdf) · [Lean inequality](../RandomTriangle/Probability/DensityTail.lean)
-
-## Algorithms and numerical results
-
-From $n$ even moments, the algorithm gives simultaneous CDF bounds of uniform width $O_K(n^{-1/2})$. It bounds an odd moment of order $2j+1$ using even moments through order $2j+2n$, with error $O_{K,j}(n^{-j-3/2})$. A bounded nonnegative area law is uniquely determined by all its even moments. The determinacy theorem and the basic binomial CDF inequality have Lean proofs. The quantitative geometric bounds have manuscript proofs. [Reconstruction](paper/main.pdf) · [Determinacy](../RandomTriangle/Probability/EvenMomentDeterminacy.lean) · [Binomial bound](../RandomTriangle/Probability/BinomialCDF.lean)
+For rational vertices, the even moments are rational. From $n$ even moments, the evaluator gives simultaneous CDF bounds of uniform width $O_K(n^{-1/2})$. It bounds an odd moment of order $2j+1$ using even moments through order $2j+2n$, with error $O_{K,j}(n^{-j-3/2})$. A bounded nonnegative area law is uniquely determined by all its even moments. The determinacy theorem and the basic binomial CDF inequality have Lean proofs. The quantitative geometric bounds have manuscript proofs. [Reconstruction](paper/main.pdf) · [Determinacy](../RandomTriangle/Probability/EvenMomentDeterminacy.lean) · [Binomial bound](../RandomTriangle/Probability/BinomialCDF.lean)
 
 For a rational three-polytope triangulated into $t$ tetrahedra, the first $j$ even moments can be computed in $O(tj^3+j^{10})$ exact arithmetic operations after constructing the hull. For fixed $K$, the general certified mean rule uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations for interval width $\varepsilon$. These counts exclude bit growth of exact operands. Specialized section formulas cover cubes, all tetrahedra and regular octahedra. [General algorithm](paper/sections/mean/orientation.tex) · [Tetrahedra](paper/sections/mean/tetrahedron.tex) · [Octahedron](paper/sections/mean/octahedron.tex)
 
@@ -41,11 +24,7 @@ For a rational three-polytope triangulated into $t$ tetrahedra, the first $j$ ev
 
 For the stated octahedron the first three positive even moments are $9/200$, $937/196000$ and $938881/1185408000$. The C++17/GMP calculator and the Lean reference program provide exact even moments, odd-moment and CDF bounds, a fast floating estimate, work estimates and mean certificates. The numerical enclosures rely on the manuscript derivations and outward arithmetic. [Examples and proofs](paper/main.pdf) · [C++ guide](../cpp/README.md)
 
-## Formal comparison
-
-The compared theorems give the square-root integral series and truncation bounds for arbitrary finite measures, even-moment determinacy, a binomial CDF inequality, and a finite bound under a continuous bounded density. The geometric identities include the stereographic denominator formula, tetrahedron section integrals and the exact height integral at slopes $(1/3,2/3)$. The cube comparison includes exact polynomial integration, the second and fourth area moments, the mean series and its truncation bounds, and extremality among rectangular boxes. The section quadrature is exact on monomials through degree ten. [Challenge](../Palomar/Challenge.lean) · [Statement alignment](../Palomar/formalization.yaml)
-
-## Unit-cube formulas
+## The unit cube
 
 | Result | What is established | Proof |
 |---|---|---|
@@ -53,6 +32,28 @@ The compared theorems give the square-root integral series and truncation bounds
 | Faster cube evaluation | A second series converges geometrically. Its orientation moments lie in $\mathbb Q+\mathbb Q\pi^2$. A finite endpoint rule expresses the mean in logarithms, products of two logarithms and classical dilogarithms over $\mathbb Q(i,\sqrt2,\sqrt3)$. | [Manuscript](paper/main.pdf) |
 
 For the cube series put $P=A^2$, $c_n=4^{-n}\binom{2n}{n}$, and define $C$ by linearity from $C(u^\alpha)=\prod_{i=1}^{9}(1+\alpha_i)^{-1}$. Then $\mathbb E[A]=\sum_{n\ge0}c_n C(P(1-P)^n)$. The area polynomial is one quarter the squared norm of the edge cross product. [Definition and geometric identity](../RandomTriangle/Geometry/CrossProduct.lean)
+
+For the unit cube the small-area coefficient and the asymptotic error $R_N$ of the positive rational mean series are
+
+$$g(0)=12\pi\left[2\log\big((2+\sqrt3)(1+\sqrt2)\big)-2\pi/3+\tfrac25(1+\sqrt2-2\sqrt3)\right],\qquad R_N\sim\frac{2g(0)}{3\sqrt\pi}\,N^{-3/2}.$$
+
+The manuscript proves the specialization to the cube, including the geometric density formula. Lean proves the finite mean-series inequality for a continuous bounded density. [Asymptotic proof](paper/main.pdf) · [Lean inequality](../RandomTriangle/Probability/DensityTail.lean)
+
+## Parallelepipeds and tetrahedra
+
+Among parallelepipeds of prescribed volume, the cube uniquely minimizes mean triangle area up to congruence. Among tetrahedra of prescribed volume, the regular tetrahedron uniquely minimizes it. Two-sided bounds use the arithmetic mean and root-mean-square of the three pairwise products of the singular values of the affine map from the reference shape. [Affine comparison](paper/sections/shape-comparisons.tex) · [Lean rectangular-box bounds and equality](../RandomTriangle/Cube/Boxes.lean)
+
+## Convex bodies in higher dimensions
+
+For a convex body $K\subset\mathbb R^d$ of volume $V>0$, $d\ge2$, the variable $B=A^{d-1}$ has a **continuous nonincreasing density** $g$. Its CDF is concave. If $\kappa_j$ is unit $j$-ball volume and $X,Y$ are independent uniform points of $K$, then
+
+$$g(0)=\frac{3\,2^{d-1}\kappa_{d-1}}{V}\,\mathbb E\lVert X-Y\rVert^{2-d}.$$
+
+Consequently $\Pr(A\le a)\le g(0)a^{d-1}$ and the two sides are asymptotic as $a\downarrow0$. Equivalently $B$ is a mixture of uniform interval laws, yielding bounds on odd moments from even moments in three dimensions. [Distribution proof and references](paper/sections/area-distribution.tex)
+
+## Formal comparison
+
+The compared theorems give the square-root integral series and truncation bounds for arbitrary finite measures, even-moment determinacy, a binomial CDF inequality, and a finite bound under a continuous bounded density. The geometric identities include the stereographic denominator formula, tetrahedron section integrals and the exact height integral at slopes $(1/3,2/3)$. The cube comparison includes exact polynomial integration, the second and fourth area moments, the mean series and its truncation bounds, and extremality among rectangular boxes. The section quadrature is exact on monomials through degree ten. [Challenge](../Palomar/Challenge.lean) · [Statement alignment](../Palomar/formalization.yaml)
 
 ## Prior work and classical comparisons
 

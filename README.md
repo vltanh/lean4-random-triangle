@@ -2,25 +2,61 @@
 
 [![Lean Action CI](https://github.com/vltanh/lean4-random-triangle/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-random-triangle/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-Choose three independent points uniformly by volume in a convex body, and let
-$A$ be the Euclidean area of their triangle. For every full-dimensional convex
-three-polytope with algebraic vertices, even moments of $A$ are algebraic and odd
-moments have finite evaluations in logarithms and classical dilogarithms at
-algebraic arguments. Given rational vertices, the calculators return exact even
-moments and certified intervals for odd moments, cumulative probabilities, and
-the mean. [Manuscript](docs/paper/main.pdf)
+What can we compute about the area $A$ of a triangle whose vertices are
+independent uniform points in a solid polytope? The moment formulas describe
+which constants arise in exact answers. For rational vertices, they also give a
+way to compute the area distribution. [Manuscript](docs/paper/main.pdf)
+
+## Try the C++ evaluator
+
+The standalone evaluator reads rational vertices from JSON and returns exact even
+moments, or certified intervals for odd moments, cumulative probabilities, and the
+mean. With a C++17 compiler, Make, and GMP installed, run the following from the
+repository root.
+
+```sh
+make -C cpp
+cpp/build/triangle-moments examples/scalene-tetrahedron.json even 2
+cpp/build/triangle-moments examples/scalene-tetrahedron.json certify 1e-14
+```
+
+For the same tetrahedron, `even 2` returns `98677/30720000`, and `certify`
+encloses its mean near `0.04569733163137` in an interval of width at most
+$10^{-14}$. [C++ evaluator guide](cpp/README.md) · [Example inputs](examples/)
 
 ## Results
 
 | Setting | Result |
 | --- | --- |
-| Algebraic three-polytopes | For a fixed polytope, a common number field and finite list of special values suffice for every nonnegative integer order. The argument also applies to distinct sampling polytopes with polynomial densities and to a prescribed algebraic vertex. |
-| Convex bodies in dimension $d\ge2$ | $A^{d-1}$ has a continuous nonincreasing density. Its value at zero is a two-point energy and determines the leading small-area probability. |
-| Parallelepipeds and tetrahedra | The cube and the regular tetrahedron uniquely minimize mean area in their respective classes at fixed volume, up to congruence. |
-| Rational three-polytopes | Even moments are rational and determine the area law. The algorithms enclose odd moments and the CDF from the even moments. For fixed geometry, the mean certificate uses $O_K(\log^2(1/\varepsilon))$ orientation evaluations for width $\varepsilon$. |
-| Unit cube | The mean has a positive rational series and a faster plane-section series. The latter certifies `0.151076027132377761877644836188464828565…`. The second and fourth moments are $1/32$ and $11/4800$. |
+| **Algebraic three-polytopes** | Even area moments are algebraic. Odd moments reduce to algebraic numbers, logarithms, products of logarithms, and dilogarithms at algebraic arguments. For a fixed polytope, one number field and a finite list of special values suffice for all nonnegative integer moments. |
+| **Rational three-polytopes** | Even moments are rational and determine the area law. The evaluator integrates them exactly and uses them to bound odd moments and cumulative probabilities. |
+| **Unit cube** | A positive rational series gives the exact mean. A faster plane-section series certifies `0.151076027132377761877644836188464828565…`. The second and fourth moments are $1/32$ and $11/4800$. |
+| **Parallelepipeds and tetrahedra** | At fixed volume, the cube and regular tetrahedron uniquely minimize mean area in their respective classes, up to congruence. |
+| **Convex bodies in dimension $d\ge2$** | The power $A^{d-1}$ has a continuous nonincreasing density. Its value at zero is an explicit two-point energy and determines the leading small-area probability. |
 
-[Full results, proof coverage, and numerical examples](docs/results.md)
+[Full results and numerical examples](docs/results.md)
+
+## How the proofs work
+
+Even powers of area remove the square root. A tetrahedralization of the solid
+then reduces each integral to polynomial moments on simplices. For odd powers,
+the triangle's plane is the better coordinate system. The projected determinant
+appears in both the area and the Jacobian, so integrating over the plane height
+and the projected vertices leaves a rational function of the slopes.
+Stereographic coordinates and Stokes' theorem reduce the remaining integral to
+rational and logarithmic edge integrals.
+
+The cube's symmetries reduce its plane integral to one slope wedge. For shape
+comparisons, the cube and regular tetrahedron have isotropic area-weighted
+normal distributions. Under an affine map, the singular values control the
+change of area. The resulting bounds have equality at fixed volume exactly for
+the original shapes up to congruence.
+
+The density proof conditions on the line through the first pair of points. A
+polar change of variables expresses the density through overlaps of nested
+convex superlevel sets of the chord-length function. Brunn-Minkowski makes the
+overlaps decrease with translation distance, and evaluating the overlap at zero
+gives the two-point energy. [Manuscript source](docs/paper/README.md)
 
 ## Lean statements
 
@@ -41,32 +77,6 @@ vocabulary. [Solution.lean](Palomar/Solution.lean) imports their proofs.
 The manuscript gives the general algebraic-polytope moment theorem, the geometric
 density theorem, the full affine shape comparisons, and the correctness and error
 analysis for the vertex algorithms. [Formalization metadata](Palomar/formalization.yaml)
-
-## How the proofs work
-
-Parameterize the plane of the triangle by its height and normal. The projected
-triangle determinant appears in both the area and the Jacobian. For an odd
-moment, their product has an even power of the determinant, so integration in the
-projected vertices and plane height yields a rational function of the slopes.
-Stereographic coordinates and Stokes' theorem reduce the remaining integral to
-rational and logarithmic edge integrals.
-
-The density proof conditions on the line through the first pair of points. A
-polar change of variables expresses the density through overlaps of superlevel
-sets of the chord-length function. These sets are nested and convex. Their
-overlaps decrease with the translation distance by Brunn-Minkowski. The overlap
-at zero gives the two-point energy. [Manuscript source](docs/paper/README.md)
-
-## Compute from vertices
-
-```sh
-lake exe triangleMoments examples/scalene-tetrahedron.json certify 1e-14
-make -C cpp
-cpp/build/triangle-moments examples/octahedron.json even 4
-```
-
-Both calculators accept rational vertices of a full-dimensional convex
-three-polytope. [Example inputs](examples/) · [Calculator commands](cpp/README.md)
 
 ## Prior work
 
