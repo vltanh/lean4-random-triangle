@@ -105,7 +105,7 @@ the two slope coordinates, for $(d+1)^2$ nodes per panel. At a requested
 width of $2^{-b}$, the degree is at most the degree for width one plus
 $b$. This gives $O_K(\log^2(1/\varepsilon))$ orientation evaluations to
 certify the mean to width $\varepsilon$.
-[Mean certificate and cost](docs/paper/sections/mean/orientation.tex)
+[Mean certificate and cost](docs/paper/sections/mean/orientation.tex) · [Lean proof for the executable planner](RandomTriangle/Numerics/Polytope/Complexity.lean)
 
 The manuscript bounds the even-moment calculation through order $2j$
 by $O(tj^3+j^{10})$ exact arithmetic operations given a decomposition of
@@ -138,24 +138,6 @@ gives the two-point energy. [Manuscript source](docs/paper/README.md)
 
 ## Lean statements
 
-### Mean evaluator
-
-```lean
-theorem cubature_nodes_at_precision (bound target : ℚ) (panels sectors bits : ℕ)
-    (htarget : 1 / (2 : ℚ) ^ bits ≤ target) :
-    let degreeAt (width : ℚ) := Nat.clog 2 (16 * bound / width).ceil.toNat
-    let initialDegree := degreeAt 1
-    let degree := degreeAt target
-    let scale := max 1 (2 * (sectors : ℚ) / target).ceil.toNat
-    degree ≤ initialDegree + bits ∧
-      Nat.pow (degree + 1) 2 * panels ≤ Nat.pow (initialDegree + bits + 1) 2 * panels ∧
-      2 * (4 * bound / (2 : ℚ) ^ degree) + (sectors : ℚ) / scale ≤ target
-```
-
-[Palomar Challenge](Palomar/Challenge.lean) · [Proof and connection to the executable planner](RandomTriangle/Numerics/Polytope/Complexity.lean)
-
-### Other Palomar statements
-
 [Challenge.lean](Palomar/Challenge.lean) states the Palomar comparison
 targets in Mathlib's vocabulary. [Solution.lean](Palomar/Solution.lean)
 imports their proofs.
@@ -167,6 +149,7 @@ imports their proofs.
 | `lineForm_segment_re`, `lineForm_segment_ne_zero` | The stereographic denominator has an explicit real part on the anchored segment and stays nonzero before the endpoint. |
 | `reference_quadratic`, `section_quadratic`, `section_det`, `rightSectionAtThirds_value` | Explicit integrals give the section moment matrix, its determinant, and an exact height integral in the coordinate tetrahedron. |
 | `quadrature_rule_monomials` | The rational rule integrates every monomial of degree at most ten exactly on the unit interval. |
+| [`cubature_nodes_at_precision`](Palomar/Challenge.lean#L292) | For a target width of at least $2^{-b}$, the mean evaluator uses a rule of degree at most $d_0+b$ and at most $P(d_0+b+1)^2$ orientation nodes, where $d_0$ is the degree for width one and $P$ is the panel count. The arithmetic error budget is at most the target width. |
 | `triangleArea_eq_cross_norm`, `triangleArea_eq_sine`, `areaSq_mem` | The area agrees with the cross-product and sine formulas. Squared area in the unit cube is at most $3/4$. |
 | `integral_eval_cube`, `second_area_moment`, `fourth_area_moment`, `meanArea_hasSum`, `meanArea_bounds`, `meanArea_error_le` | Exact cube polynomial integration gives the moments and the rational mean series, with a rational enclosure and a uniform error bound at every truncation. |
 | `boxMeanArea_surface_lower`, `boxMeanArea_surface_upper`, `boxMeanArea_cube`, `boxMeanArea_fixed_volume` | The face-area bounds for rectangular boxes are sharp at a cube, and equality in the fixed-volume minimum forces equal sides. |
