@@ -33,10 +33,13 @@ Lean proves even-moment determinacy and the binomial CDF inequality.
 For fixed $K$, the general mean rule uses $O_K(\log^2(1/\varepsilon))$
 orientation evaluations for interval width $\varepsilon$. The panel count
 depends on the shape of $K$, and the degree grows logarithmically with
-$1/\varepsilon$. Lean proves the planner's exact node count, the quadratic
-bound in tolerance bits, and the arithmetic error budget. The manuscript
-proves the analytic quadrature error bound.
-[Mean algorithm](paper/sections/mean/orientation.tex) · [Lean planner proof](../RandomTriangle/Numerics/Polytope/Complexity.lean)
+$1/\varepsilon$. Lean proves that the rational evaluator records one call
+per orientation node and that the returned interval contains the
+volume-uniform mean with width at most $\varepsilon$. The theorem assumes
+the volume change of variables, the rational section formula, and continuous
+sector profiles with geometrically bounded panel Taylor coefficients. It
+uses the rule with its checked nodes, weights, and monomial identities.
+[Mean algorithm](paper/sections/mean/orientation.tex) · [Lean enclosure proof](../RandomTriangle/Numerics/Polytope/OrientationMean.lean)
 
 Given a partition into $t$ tetrahedra, the even moments through order $2j$
 take $O(tj^3+j^{10})$ exact arithmetic operations. Rule construction and
@@ -92,7 +95,7 @@ Consequently $\Pr(A\le a)\le g(0)a^{d-1}$ and the two sides are asymptotic as $a
 
 ## Formal comparison
 
-The compared theorems give the square-root integral series and truncation bounds for arbitrary finite measures, even-moment determinacy, a binomial CDF inequality, and a finite bound under a continuous bounded density. The geometric identities include the stereographic denominator formula, tetrahedron section integrals and the exact height integral at slopes $(1/3,2/3)$. The cube comparison includes exact polynomial integration, the second and fourth area moments, the mean series and its truncation bounds, and extremality among rectangular boxes. The cubature statements cover degree-ten exactness of the height rule and the general planner's quadratic orientation node bound and arithmetic width budget. [Challenge](../Palomar/Challenge.lean) · [Statement alignment](../Palomar/formalization.yaml)
+The compared theorems give the square-root integral series and truncation bounds for arbitrary finite measures, even-moment determinacy, a binomial CDF inequality, and a finite bound under a continuous bounded density. The geometric identities include the stereographic denominator formula, tetrahedron section integrals and the exact height integral at slopes $(1/3,2/3)$. The cube comparison includes exact polynomial integration, the second and fourth area moments, the mean series and its truncation bounds, and extremality among rectangular boxes. The cubature statements cover degree-ten exactness of the height rule and a joint bound on the general evaluator’s actual orientation calls and its mean enclosure under explicit geometric hypotheses. [Challenge](../Palomar/Challenge.lean) · [Statement alignment](../Palomar/formalization.yaml)
 
 ## Prior work and classical comparisons
 
@@ -114,4 +117,9 @@ Exact polynomial integration on rational simplices also has established algorith
 2. **The full cube area distribution.** The even moments determine the distribution uniquely and the algorithm gives converging CDF bounds. Find an explicit formula over its support, or a tractable differential equation with the critical intervals and initial data needed to evaluate it. The formula for the density at zero gives an endpoint check. [Distribution theorem](paper/sections/area-distribution.tex) · [Historical distribution question](https://mathworld.wolfram.com/CubeTrianglePicking.html)
 3. **High precision for general input.** The general geometric mean algorithm takes $O_K(\log^2(1/\varepsilon))$ angular evaluations for fixed $K$. Quantify the dependence of actual bit cost on vertex count, coordinate bit length and nearly degenerate shapes. For rational $K$, the mean times $|K|^3$ is the volume under the graph of $A$ on $K^3$, a compact rational semialgebraic set. General algorithms can approximate such volumes at arbitrary prescribed precision. [Geometric cost analysis](paper/sections/mean/orientation.tex) · [Lairez–Mezzarobba–Safey El Din, ISSAC 2019](https://arxiv.org/abs/1904.11705)
 
-**Remaining verification work.** The most useful next formalization is the change of variables from the three sampled points to the plane integral, followed by its quadrature error bound. A fully checked proof would connect vertex input to the reported general mean interval. [Plane reduction and proof coverage](paper/main.pdf)
+**Remaining verification work.** The manuscript establishes the chart volume
+formula, section algorithm, and complex disk estimates. The comparison
+takes the corresponding geometric facts as hypotheses. The vertex-input
+theorem applies the enclosure to successful runs, and the rule
+construction’s termination has a manuscript proof.
+[Plane reduction and proof coverage](paper/main.pdf)

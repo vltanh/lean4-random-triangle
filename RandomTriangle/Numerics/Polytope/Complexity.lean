@@ -17,23 +17,12 @@ private theorem ceil_toNat_le_pow_two_iff (x : ℚ) (d : ℕ) :
   rw [Int.toNat_le, Rat.ceil_le_iff]
   norm_cast
 
-/-- The planner's degree is the least degree whose power of two covers the error ratio. -/
+private def degreeFor (bound target : ℚ) : ℕ :=
+  Nat.clog 2 (16 * bound / target).ceil.toNat
+
 private theorem degreeFor_le_iff (bound target : ℚ) (d : ℕ) :
     degreeFor bound target ≤ d ↔ 16 * bound / target ≤ (2 : ℚ) ^ d := by
-  let n := (16 * bound / target).ceil.toNat
-  rw [← ceil_toNat_le_pow_two_iff]
-  change (if n ≤ 1 then 0 else (n - 1).log2 + 1) ≤ d ↔ n ≤ 2 ^ d
-  by_cases hn : n ≤ 1
-  · simp only [ite_eq_left hn, Nat.zero_le, true_iff]
-    exact hn.trans (Nat.two_pow_pos d)
-  · rw [ite_eq_right hn, ← Nat.lt_iff_add_one_le, Nat.log2_lt (by omega)]
-    omega
-
-private theorem degreeFor_eq_clog (bound target : ℚ) :
-    degreeFor bound target = Nat.clog 2 (16 * bound / target).ceil.toNat := by
-  apply eq_of_forall_ge_iff
-  intro d
-  rw [degreeFor_le_iff, Nat.clog_le_iff_le_pow (by decide), ceil_toNat_le_pow_two_iff]
+  rw [degreeFor, Nat.clog_le_iff_le_pow (by decide), ceil_toNat_le_pow_two_iff]
 
 private theorem widthBudget_le (m target : ℚ) (sectorCount : ℕ) (htarget : 0 < target) :
     2 * (4 * m / (2 : ℚ) ^ degreeFor m target) +
@@ -86,8 +75,6 @@ public theorem cubature_nodes_at_precision (bound target : ℚ) (panels sectors 
         mul_le_mul_of_nonneg_left hscale (pow_nonneg (by decide) _)
       _ = (2 : ℚ) ^ (initialDegree + bits) * target := by rw [pow_add]; ac_rfl
   have hnodes := Nat.mul_le_mul_right panels (Nat.pow_le_pow_left (Nat.succ_le_succ hdegree) 2)
-  dsimp only
-  rw [← degreeFor_eq_clog bound target, ← degreeFor_eq_clog bound 1]
   exact ⟨hdegree, hnodes, widthBudget_le bound target sectors ht⟩
 
 /-- A successful rule construction gives exactly one more node than its degree. -/
@@ -101,41 +88,6 @@ public theorem checkedRule_size {degree : ℕ} {rule : Array (Rat × Rat)}
     simp [hc, bind, Except.bind, pure, Except.pure] at h
     exact h ▸ found.property
 
-private theorem compositeRule_size (cells : ℕ) (rule : Array (Rat × Nat)) :
-    (compositeRule cells rule).size = cells * rule.size := by
-  have hfold (indices : List Nat) (acc : Array (Rat × Nat)) :
-      (indices.foldl (fun out i =>
-        out ++ rule.map (fun (x, w) => (((i : Rat) + x) / cells, w))) acc).size =
-        acc.size + indices.length * rule.size := by
-    induction indices generalizing acc with
-    | nil => simp
-    | cons i is ih =>
-      rw [List.foldl_cons, ih, Array.size_append, Array.size_map, List.length_cons, Nat.add_mul]
-      omega
-  simp [compositeRule, hfold]
-
-/-- The planned count sums the lengths of the actual sector tensor grids. -/
-private theorem makePlan_nodes_eq_grid (vs : Array Point) (volume target : ℚ) (jobs : Array Task)
-    (rule : Array (Rat × Nat)) (hsize : rule.size = (makePlan vs volume target jobs).degree + 1) :
-    (makePlan vs volume target jobs).nodes = jobs.foldl (fun count job =>
-      count + (compositeRule job.nr rule).size * (compositeRule job.nt rule).size) 0 := by
-  simp only [compositeRule_size]
-  change ((makePlan vs volume target jobs).degree + 1) ^ 2 * panelPairs jobs = _
-  rw [← hsize]
-  unfold panelPairs
-  have hfold (work : List Task) (acc : Nat) :
-      work.foldl (fun count job => count + (job.nr * rule.size) * (job.nt * rule.size))
-          (rule.size ^ 2 * acc) =
-        rule.size ^ 2 * work.foldl (fun count job => count + job.nr * job.nt) acc := by
-    induction work generalizing acc with
-    | nil => rfl
-    | cons job rest ih =>
-      simp only [List.foldl_cons]
-      rw [show rule.size ^ 2 * acc + (job.nr * rule.size) * (job.nt * rule.size) =
-        rule.size ^ 2 * (acc + job.nr * job.nt) by ring]
-      exact ih _
-  simpa only [Array.foldl_toList, Nat.mul_zero] using (hfold jobs.toList 0).symm
-
 /-- For fixed vertices and volume, precision of `bits` bits needs at most the unit-width
 degree plus `bits`. The planner's node count is the square of one plus the degree times
 a geometry-dependent panel count. -/
@@ -146,17 +98,15 @@ public theorem plan_nodes_at_precision (vs : Array Point) (volume : ℚ)
         cfg.degree ≤ initialDegree + bits ∧
         cfg.nodes = (cfg.degree + 1) ^ 2 * panels ∧
         cfg.nodes ≤ (initialDegree + bits + 1) ^ 2 * panels ∧ cfg.bound ≤ target := by
-  let jobs := tasks vs
-  let m := integrandBound vs volume jobs
-  let initialDegree := degreeFor m 1
-  refine ⟨panelPairs jobs, initialDegree, ?_⟩
+  let jobs := orientationJobs vs volume
+  let m := (jobs.map OrientationJob.bound).sum
+  let initialDegree := orientationDegree jobs 1
+  refine ⟨orientationPanels jobs, initialDegree, ?_⟩
   intro bits target htarget
   have hpow : (0 : ℚ) < 2 ^ bits := pow_pos (by decide) _
   have ht : 0 < target := (div_pos zero_lt_one hpow).trans_le htarget
-  let cfg := makePlan vs volume target jobs
-  have hcost := cubature_nodes_at_precision m target (panelPairs jobs) jobs.size bits htarget
-  dsimp only at hcost
-  rw [← degreeFor_eq_clog m target, ← degreeFor_eq_clog m 1] at hcost
+  let cfg := makePlan jobs target
+  have hcost := cubature_nodes_at_precision m target (orientationPanels jobs) jobs.length bits htarget
   refine ⟨cfg, ?_, hcost.1, rfl, hcost.2⟩
   simp [plan, cfg, jobs, not_le.mpr ht, not_le.mpr hvolume, Nat.not_lt.mpr hvertices]
   rfl

@@ -18,6 +18,10 @@ import all RandomTriangle.Numerics.Polytope.Distribution
 import all RandomTriangle.Numerics.Polytope.Enclosures
 import all RandomTriangle.Numerics.Polytope.Hull
 import all RandomTriangle.Numerics.Polytope.Moments
+import all RandomTriangle.Numerics.Polytope.Orientation
+import all RandomTriangle.Numerics.Polytope.OrientationError
+import all RandomTriangle.Numerics.Polytope.OrientationMean
+import all RandomTriangle.Numerics.Polytope.OrientationRun
 import all RandomTriangle.Numerics.Polytope.Sections
 import all RandomTriangle.Numerics.Polytope.SlopeCells
 import all RandomTriangle.Numerics.SectionAlgebra

@@ -80,31 +80,57 @@ uniform bound for the complete sector integrand on either set of disks is
 
 \paragraph{Rational rule, enclosure and cost.}
 Use $\lceil1/\delta\rceil$ equal panels for each coordinate's radius and a
-positive interior rational rule of degree $d_0$ on each panel.
-Such a rule is constructed by bracketing the $d_0+1$ zeros of the shifted
+positive interior rational rule of degree $d$ on each panel.
+Such a rule is constructed by bracketing the $d+1$ zeros of the shifted
 Legendre polynomial on successively finer dyadic-multiple rational grids.
 Use exact roots on grid lines and midpoints of sign-changing intervals for
 the remaining nodes. Eventually all simple roots separate, and the integrals
 of the Lagrange basis converge to the strictly positive Gauss weights.
-The program checks both positivity and the $d_0+1$ monomial identities exactly.
-Each midpoint Taylor tail is bounded by $M_J2^{-d_0}$, because the ratio
+The program checks both positivity and the $d+1$ monomial identities exactly.
+Each midpoint Taylor tail is bounded by $M_J2^{-d}$, because the ratio
 of panel half-width to radius is at most $1/2$. In each axis, both
 integration and the positive rule have operator norm one, so the tensor
-error is at most $4M_J2^{-d_0}$, including summation of panel weights.
+error is at most $4M_J2^{-d}$, including summation of panel weights.
 Let $S$ be the number of sectors and $M=\sum M_J$.
 Rounding the complete nonnegative integrand down to a multiple of $1/L$ at
 each node adds at most $S/L$ to the width of the final enclosure. The
 rounding is an integer square root of the floor of a nonnegative rational
 radicand. For requested absolute width $\epsilon$ take
 \[
- 2^{d_0}\ge16M/\epsilon,\qquad L\ge 2S/\epsilon .
+ 2^{d}\ge16M/\epsilon,\qquad L\ge 2S/\epsilon .
 \]
-The returned interval has width at most $8M2^{-d_0}+S/L\le\epsilon$.
+\begin{proposition}\label{prop:orientation-certificate}
+Let $K$ be a positive-volume rational three-polytope with the volume charts,
+section coefficients, and panel bounds described above. Let $P$ be the sum
+of the products of the two panel counts over the sectors. The rational
+orientation evaluator with a checked rule of degree $d$ makes exactly
+$P(d+1)^2$ orientation evaluations and returns an interval containing
+$\E[A]$ of width at most $\epsilon$. If $\epsilon\ge 2^{-b}$ and $d_0$ is the
+degree for width one, then it makes at most $P(d_0+b+1)^2$ orientation
+evaluations.
+\end{proposition}
+
+\begin{proof}
+Choose the least nonnegative $d$ with $2^d\ge16M/\epsilon$ and set
+$L=\max(1,\lceil 2S/\epsilon\rceil)$. Let $T$ denote the sum of the rounded
+quadratures, after division by $L$. Exactness on monomials and positivity
+bound the difference between the exact-node quadrature and the plane
+integral by $e=4M2^{-d}$. Downward rounding places the exact-node
+quadrature in $[T,T+S/L]$, since the weights sum to one on each composite
+sector rule. The interval is $[\max(0,T-e),T+S/L+e]$ and its width is at
+most $2e+S/L\le\epsilon$.
+
+Each inner-loop iteration evaluates the integrand at one orientation.
+There are $d+1$ nodes along each axis of a panel pair, so the loop counts
+$P(d+1)^2$ calls. The inequality $2^{d_0+b}\ge16M 2^b\ge16M/\epsilon$
+gives $d\le d_0+b$.
+\end{proof}
+
 For fixed geometry the panel counts are independent of $\epsilon$, so the
 number of angular evaluations is $O_K(\log^2(1/\epsilon))$ as
-$\epsilon\downarrow0$. This counts nodes. Exact rational arithmetic becomes
-more expensive as the order grows. The planning command computes the exact
-node count before starting. The disk bound can be conservative, particularly
-for thin cells. For exploratory computation the floating mode uses Gauss
-nodes in the two slope coordinates and six positive Gauss nodes to evaluate
-each height integral. Its outputs are numerical estimates.
+$\epsilon\downarrow0$. Exact rational arithmetic becomes more expensive
+as the order grows. The planning command computes the exact node count
+before starting. The disk bound can be conservative, particularly for thin
+cells. For exploratory computation the floating mode uses Gauss nodes in
+the two slope coordinates and six positive Gauss nodes to evaluate each
+height integral.

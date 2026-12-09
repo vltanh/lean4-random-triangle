@@ -30,10 +30,13 @@ make -C docs/paper check
 ```
 
 The numerical programs evaluate rational expressions, interpolate with rational
-weights and round radicals outwards. The manuscript proves the validity of the
-plane change of variables and the analytic error bounds. The even-moment
-identities for the unit cube also have kernel-checked proofs.
-[Manuscript](paper/main.pdf) · [Cube moments in Lean](../RandomTriangle/Cube/ExplicitMoments.lean)
+weights and round radicals outwards. The manuscript establishes the plane change of variables, section arithmetic,
+and the complex bounds for the general orientation algorithm. Lean uses
+those geometric hypotheses to prove the tensor error, integer square-root
+rounding, exact orientation call count, and final enclosure of the
+volume-uniform mean. The vertex-input theorem covers successful runs.
+The even-moment identities for the unit cube have kernel-checked proofs.
+[Manuscript](paper/main.pdf) · [Lean enclosure proof](../RandomTriangle/Numerics/Polytope/OrientationMean.lean) · [Cube moments in Lean](../RandomTriangle/Cube/ExplicitMoments.lean)
 
 ## Palomar
 

@@ -27,6 +27,7 @@
     "RandomTriangle.PolytopeDistribution.binomial_cdf_enclosure",
     "RandomTriangle.integral_sqrt_density_error",
     "RandomTriangle.PolytopeCubature.cubature_nodes_at_precision",
+    "RandomTriangle.PolytopeCubature.evaluateOrientations_encloses_mean",
     "RandomTriangle.SectionAlgebra.quadrature_rule_monomials"
   ],
   "definition_names": [],

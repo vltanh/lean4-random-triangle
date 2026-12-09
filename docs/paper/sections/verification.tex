@@ -44,17 +44,21 @@ The inequalities in \eqref{eq:shape-bounds}, the scaling law and the
 equality case are formalized for rectangular boxes.
 \end{itemize}
 
-The general cubature planner satisfies a kernel-checked node bound. For fixed
-vertices and volume, let $P$ be the number of panel pairs and let $d_0$ be the
-planned degree at absolute width one. For any requested width at least $2^{-b}$,
-the planner uses degree at most $d_0+b$ and at most $P(d_0+b+1)^2$ nodes.
-The Palomar comparison checks the degree bound, node bound and arithmetic
-width budget for fixed panel and sector counts and a fixed integrand bound.
-The library theorem applies these bounds to the executable planner in
-\path{RandomTriangle/Numerics/Polytope/Complexity.lean}.
+Proposition~\ref{prop:orientation-certificate} corresponds to
+\texttt{evaluateOrientations\_encloses\_mean}. The compared theorem uses the
+rational evaluator's tensor loops and integer square-root rounding. Its
+hypotheses specify Lebesgue volume transport in the plane charts, the
+exact section coefficient at interior rational slopes, continuity of
+the sector integrands, and the geometric coefficient bound on the
+midpoint Taylor series of each panel slice. A checked rational rule
+supplies interior nodes, nonnegative integer weights over a positive
+common denominator, and exactness on monomials through the chosen degree.
+The proof relates the rounded sum to the exact-node quadrature and the
+quadrature to the normalized triangle-area integral over $K^3$.
+\texttt{certifiedCounted\_encloses\_mean} applies the result to successful
+runs of the Lean evaluator on vertex input.
 
 The geometric density theorem, the sharp asymptotic, the general
-special-function reduction, the exact-operation count for even moments and the
-analytic quadrature error bounds are proved in the text.
-The Lean and C++ programs implement the rational algorithms and
-directed rounding used for the certificates.
+special-function reduction, the exact-operation count for even moments
+and the geometric hypotheses for orientation cubature have proofs in
+the text.

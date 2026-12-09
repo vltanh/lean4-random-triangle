@@ -1,6 +1,7 @@
 module
 
 public import Lean.Data.Json
+public import RandomTriangle.Numerics.Polytope.Cubature
 
 public section
 
@@ -71,4 +72,13 @@ def main : IO Unit := do
     let (lo, hi) ← bounds (← answer exe cube #["certify","1/8"])
     check (lo ≤ certifiedPrefix && certifiedPrefix + 1/(10^18 : Rat) ≤ hi && hi-lo ≤ 1/8)
       s!"cube certificate misses its independent reference, or exceeds tolerance: [{lo}, {hi}]"
+    let vertices : Array RandomTriangle.PolytopeGeometry.Point := #[
+      ⟨0,0,0⟩, ⟨0,0,1⟩, ⟨0,1,0⟩, ⟨0,1,1⟩, ⟨1,0,0⟩, ⟨1,0,1⟩, ⟨1,1,0⟩, ⟨1,1,1⟩]
+    let target : Rat := 10^23
+    let cfg ← IO.ofExcept (RandomTriangle.PolytopeCubature.plan vertices 1 target)
+    let result ← IO.ofExcept (RandomTriangle.PolytopeCubature.certifiedCounted vertices 1 target)
+    check (0 < result.evaluations && result.evaluations == cfg.nodes)
+      "the counted orientation calls disagree with the plan"
+    check (result.lower ≤ certifiedPrefix && certifiedPrefix + 1/(10^18 : Rat) ≤ result.upper &&
+      result.upper-result.lower ≤ target) "the general orientation interval misses the cube mean"
   IO.println "Polytope CLI regressions passed."

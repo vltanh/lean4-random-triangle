@@ -30,7 +30,9 @@ project:
     It proves that an infinite sum of fractions gives the exact cube average
     and bounds the error when the sum is cut short. It proves exact cube
     moments and fixed-volume optimality among rectangular boxes. The general
-    cubature planner has a quadratic node bound in tolerance bits.
+    rational cubature theorem bounds actual orientation calls quadratically in
+    tolerance bits and proves enclosure of the mean under explicit geometric
+    hypotheses.
   authors: ["The-Anh Vu-Le"]
   license: "Apache-2.0"
   responsible_maintainers: ["The-Anh Vu-Le"]
@@ -83,17 +85,20 @@ status:
     and the sharper finite bound under a bounded continuous density. They also cover
     the anchored orientation denominator, tetrahedron section moments and determinant,
     an exact coordinate-tetrahedron section weight, and the exactness of rational
-    quadrature on monomials through degree ten. For fixed geometric parameters,
-    they also cover the general cubature planner's quadratic node bound, dyadic
-    degree bound and arithmetic width budget. The cube results cover Euclidean area,
+    quadrature on monomials through degree ten. The general rational cubature
+    theorem proves that the executed tensor loop stays within the quadratic
+    orientation budget and returns an interval containing the volume-uniform
+    mean with the requested width. Its hypotheses give volume transport,
+    exact section coefficients, continuity and panel Taylor bounds, and a
+    checked rational rule. The cube results cover Euclidean area,
     the squared-area bound, rational polynomial integrals, the exact second and
     fourth moments, the mean series and its bounds, scaling, and the fixed-volume
     inequality and equality for rectangular boxes.
 
 
-    The Lean library connects the cubature bounds to the evaluator's
-    executable planner. The manuscript gives the analytic error proof and
-    the exact-operation bound for even moments.
+    The Lean library applies the enclosure theorem to successful runs of the
+    vertex-input evaluator. The manuscript gives the geometric hypotheses,
+    rule construction and exact-operation bound for even moments.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -120,7 +125,11 @@ fidelity:
     square-root remainder bound treats a continuous bounded density on the unit
     interval. The area-density theorem, sharp cube remainder asymptotic, quantitative
     CDF convergence rate, affine shape comparisons, complete polytope moment
-    reduction and quadrature error analysis have manuscript proofs.
+    reduction have manuscript proofs. The compared cubature result assumes the
+    chart volume formula, exact rational section coefficients, and continuous
+    sector profiles with bounded midpoint Taylor coefficients. It takes the
+    validated rule as input. The general rule search is implemented in Lean
+    and its termination has a manuscript proof.
 review:
   status: "agent-reviewed"
   notes: >-
@@ -231,6 +240,11 @@ alignment:
       module: "Palomar.Solution"
       status: "proved"
       note: "The fixed panel count, sector count and integrand bound come from the polytope geometry. The library theorem plan_nodes_at_precision applies this arithmetic bound to the executable planner."
+    - source: "Mean evaluation by plane integration, proposition on the rational orientation certificate"
+      lean: "RandomTriangle.PolytopeCubature.evaluateOrientations_encloses_mean"
+      module: "Palomar.Solution"
+      status: "proved"
+      note: "The compared evaluator consumes prepared orientation sectors and a validated rule. The hypotheses specify the chart volume formula, the rational section coefficients and the panel Taylor bounds. The proof gives the actual call count, width and containment of the normalized volume integral. The library theorem certifiedCounted_encloses_mean connects this result to successful vertex-input calls."
     - source: "A plane-section evaluation for the cube, rational quadrature rule"
       lean: "RandomTriangle.SectionAlgebra.quadrature_rule_monomials"
       module: "Palomar.Solution"

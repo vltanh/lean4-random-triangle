@@ -8,6 +8,9 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
 public import Mathlib.Data.Nat.Choose.Central
 public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.MeasureTheory.Integral.Pi
 
@@ -21,8 +24,11 @@ probability bounds. Even moments determine the law. A bounded continuous density
 a sharper truncation bound for the square-root series.
 The geometric results give an anchored stereographic denominator, tetrahedron section
 integrals, and quadrature exactness through degree ten.
-For fixed geometry, the mean evaluator's cubature node budget is quadratic in the
-number of requested precision bits.
+For positive-volume rational hulls, the cubature theorem bounds the calls made by
+the rational orientation evaluator and proves that its returned interval contains
+the volume-uniform mean. The hypotheses give the plane-chart volume formula, the
+exact rational section coefficient, continuity and midpoint Taylor bounds for the
+sector profiles, and a validated rule for the requested degree.
 
 For the unit cube, nine independent uniform coordinates form three vertices. The area is
 half the Euclidean norm of the edge cross product. Polynomial integration gives exact
@@ -30,7 +36,7 @@ even moments and a rational series for the mean with finite truncation bounds. D
 scaling gives face-area bounds for rectangular boxes and uniqueness at fixed volume.
 -/
 open MeasureTheory Set MvPolynomial Matrix
-open scoped BigOperators
+open scoped BigOperators Matrix
 
 noncomputable section
 namespace RandomTriangle
@@ -300,6 +306,199 @@ theorem cubature_nodes_at_precision (bound target : ℚ) (panels sectors bits : 
       2 * (4 * bound / (2 : ℚ) ^ degree) + (sectors : ℚ) / scale ≤ target := by
   sorry
 
+/-- A sector's Duffy chart and its exact rational coefficient before the slope radical.
+The coefficient takes the radial coordinate and both evaluated slopes. -/
+structure OrientationJob where
+  axis : Fin 3
+  v : Rat × Rat
+  b : Rat × Rat
+  c : Rat × Rat
+  nr : Nat
+  nt : Nat
+  bound : Rat
+  coefficient : Rat → Rat → Rat → Rat
+
+/-- Duffy slopes, with the same formula over the rationals and the reals. -/
+def orientationSlopes {R : Type*} [CommRing R] (cast : Rat → R)
+    (job : OrientationJob) (r t : R) : R × R :=
+  let p := cast job.v.1
+  let q := cast job.v.2
+  (p + r * (cast job.b.1 + t * (cast job.c.1 - cast job.b.1) - p),
+   q + r * (cast job.b.2 + t * (cast job.c.2 - cast job.b.2) - q))
+
+def orientationJacobian {R : Type*} [CommRing R] [LinearOrder R] (cast : Rat → R)
+    (job : OrientationJob) : R :=
+  |(cast job.b.1 - cast job.v.1) * (cast job.c.2 - cast job.v.2) -
+    (cast job.b.2 - cast job.v.2) * (cast job.c.1 - cast job.v.1)|
+
+def orientationDegree (jobs : List OrientationJob) (target : Rat) : Nat :=
+  Nat.clog 2 (16 * (jobs.map OrientationJob.bound).sum / target).ceil.toNat
+
+def orientationPanels (jobs : List OrientationJob) : Nat :=
+  (jobs.map fun job => job.nr * job.nt).sum
+
+/-- Nodes in the open unit interval, with natural numerators and a common denominator. -/
+structure OrientationRule where
+  nodes : List (Rat × Nat)
+  denominator : Nat
+
+def OrientationRule.valid (rule : OrientationRule) (degree : Nat) : Prop :=
+  0 < rule.denominator ∧ rule.nodes.length = degree + 1 ∧
+    (∀ x ∈ rule.nodes, 0 < x.1 ∧ x.1 < 1) ∧
+    ∀ k ≤ degree, (rule.nodes.map (fun node => (node.2 : Rat) * node.1^k)).sum =
+      (rule.denominator : Rat) / (k + 1 : Nat)
+
+structure OrientationResult where
+  lower : Rat
+  upper : Rat
+  evaluations : Nat
+deriving Repr
+
+def orientationNode (panels i : Nat) (x : Rat) : Rat := ((i : Rat) + x) / panels
+
+def orientationGrid (panels : Nat) (rule : OrientationRule) : List (Rat × Nat) :=
+  (List.range panels).flatMap fun i =>
+    rule.nodes.map fun node => (orientationNode panels i node.1, node.2)
+
+def orientationRounded (job : OrientationJob) (scale : Nat) (r t : Rat) : Bool × Nat :=
+  let slopes := orientationSlopes id job r t
+  let coefficient := job.coefficient r slopes.1 slopes.2
+  (decide (0 ≤ coefficient),
+    Nat.sqrt ((1+slopes.1^2+slopes.2^2)*(coefficient * scale)^2).floor.toNat)
+
+/-- Weighted integer accumulation. The counter advances at the call to the section evaluator. -/
+def orientationSum (grid : List (Rat × Nat)) (f : Rat → Bool × Nat × Nat) :
+    Bool × Nat × Nat :=
+  grid.foldl (fun (ok, total, count) (x,w) =>
+    let (valid, value, calls) := f x
+    (ok && valid, total + w * value, count + calls)) (true, 0, 0)
+
+def orientationSector (job : OrientationJob) (scale : Nat) (rule : OrientationRule) :
+    Bool × Nat × Nat :=
+  let ts := orientationGrid job.nt rule
+  orientationSum (orientationGrid job.nr rule) fun r =>
+    orientationSum ts fun t =>
+      let (ok, value) := orientationRounded job scale r t
+      (ok, value, 1)
+
+def orientationTally (rule : OrientationRule) (scale : Nat)
+    (jobs : List OrientationJob) (total : Rat) (count : Nat) :
+    Except String (Rat × Nat) :=
+  match jobs with
+  | [] => .ok (total, count)
+  | job :: rest =>
+    let (ok, value, calls) := orientationSector job scale rule
+    if ok then
+      orientationTally rule scale rest
+        (total + (value : Rat) / (rule.denominator^2 * job.nr * job.nt : Nat)) (count + calls)
+    else .error "section determinant unexpectedly negative"
+
+/-- The orientation evaluator after geometric preprocessing and rule construction. -/
+def evaluateOrientations (jobs : List OrientationJob) (target : Rat) (rule : OrientationRule) :
+    Except String OrientationResult := do
+  let degree := orientationDegree jobs target
+  let error := 4 * (jobs.map OrientationJob.bound).sum / (2 : Rat)^degree
+  let scale := max 1 (2 * (jobs.length : Rat) / target).ceil.toNat
+  let (total, count) ← orientationTally rule scale jobs 0 0
+  return ⟨max 0 (total/scale-error), (total+jobs.length)/scale+error, count⟩
+
+/-- A slice on a unit panel has a midpoint series with geometrically bounded terms.
+The local coordinate `2*x-1` ranges from `-1` to `1`. -/
+def OrientationTaylor (f : ℝ → ℝ) (M : ℝ) : Prop :=
+  ∃ a : ℕ → ℝ, (∀ k, |a k| ≤ M * (1 / ((2 : Nat) : ℝ))^k) ∧
+    ∀ x ∈ Icc (0 : ℝ) 1, HasSum (fun k => a k * (((2 : Nat) : ℝ)*x-1)^k) (f x)
+
+/-- The solid specified by a finite list of rational vertices. -/
+def orientationHull (vertices : List (Fin 3 → Rat)) : Set (Fin 3 → ℝ) :=
+  convexHull ℝ {v | ∃ w ∈ vertices, v = fun i => (w i : ℝ)}
+
+/-- The three triples of sample coordinates belong to the same solid. -/
+def orientationSamples (K : Set (Fin 3 → ℝ)) : Set (Fin 9 → ℝ) :=
+  {x | ∀ j : Fin 3, (fun i => x (finProdFinEquiv (j,i))) ∈ K}
+
+/-- The volume-normalized integral over the Cartesian cube of the solid. -/
+def orientationMean (K : Set (Fin 3 → ℝ)) : ℝ :=
+  (∫ x in orientationSamples K, triangleArea x) / (volume K).toReal^3
+
+/-- Projected coordinates of three points, ordered as x₀,y₀,x₁,y₁,x₂,y₂. -/
+abbrev ProjectedSample := Fin 6 → ℝ
+
+def projectedDet (x : ProjectedSample) : ℝ :=
+  planarDet (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
+
+/-- Lift the projected triple to the plane with slopes p,q and height h.
+The chart axis is the coordinate eliminated by the plane equation. -/
+def orientationLift (axis : Fin 3) (p q h : ℝ) (x : ProjectedSample) : Fin 9 → ℝ :=
+  let a := h-p*x 0-q*x 1
+  let b := h-p*x 2-q*x 3
+  let c := h-p*x 4-q*x 5
+  match axis.val with
+  | 0 => ![a,x 0,x 1,b,x 2,x 3,c,x 4,x 5]
+  | 1 => ![x 1,a,x 0,x 3,b,x 2,x 5,c,x 4]
+  | _ => ![x 0,x 1,a,x 2,x 3,b,x 4,x 5,c]
+
+def orientationFiber (K : Set (Fin 3 → ℝ)) (job : OrientationJob) (r t : ℝ) :
+    Set (ℝ × ProjectedSample) :=
+  let slopes := orientationSlopes (fun x => (x : ℝ)) job r t
+  {z | orientationLift job.axis slopes.1 slopes.2 z.1 z.2 ∈ orientationSamples K}
+
+/-- The charts transport Lebesgue volume of triples with plane Jacobian
+given by the absolute projected determinant and the Duffy factor. -/
+def OrientationVolumeFormula (K : Set (Fin 3 → ℝ)) (jobs : List OrientationJob) : Prop :=
+  ∀ g : (Fin 9 → ℝ) → ℝ, Continuous g →
+    (∫ x in orientationSamples K, g x) =
+      (jobs.map fun job =>
+        ∫ r in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1,
+          (orientationJacobian (fun x => (x : ℝ)) job * r) *
+            ∫ z in orientationFiber K job r t,
+              let slopes := orientationSlopes (fun x => (x : ℝ)) job r t
+              |projectedDet z.2| * g (orientationLift job.axis slopes.1 slopes.2 z.1 z.2)).sum
+
+/-- The exact coefficient of the slope radical from the squared projected determinant. -/
+def orientationCoefficient (K : Set (Fin 3 → ℝ)) (job : OrientationJob) (r t : ℝ) : ℝ :=
+  (orientationJacobian (fun x => (x : ℝ)) job * r) /
+    (((2 : Nat) : ℝ) * (volume K).toReal^3) * ∫ z in orientationFiber K job r t, projectedDet z.2 ^ 2
+
+def orientationProfile (K : Set (Fin 3 → ℝ)) (job : OrientationJob) (r t : ℝ) : ℝ :=
+  let slopes := orientationSlopes (fun x => (x : ℝ)) job r t
+  orientationCoefficient K job r t * Real.sqrt (1+slopes.1^2+slopes.2^2)
+
+/-- Analytic conditions on a geometric sector, at the panel sizes used by the evaluator. -/
+def OrientationPanelsValid (K : Set (Fin 3 → ℝ)) (job : OrientationJob) : Prop :=
+  let f := orientationProfile K job
+  0 < job.nr ∧ 0 < job.nt ∧
+    ContinuousOn (fun x : ℝ × ℝ => f x.1 x.2) (Icc 0 1 ×ˢ Icc 0 1) ∧
+    (∀ t ∈ Icc (0 : ℝ) 1, ∀ i < job.nr,
+      OrientationTaylor (fun x => f (((i : ℝ)+x)/job.nr) t) job.bound) ∧
+    (∀ r ∈ Icc (0 : ℝ) 1, ∀ i < job.nt,
+      OrientationTaylor (fun x => f r (((i : ℝ)+x)/job.nt)) job.bound)
+
+/-- The rational section algorithm computes the geometric section coefficient
+at interior slope nodes. -/
+def OrientationSectionsExact (K : Set (Fin 3 → ℝ)) (job : OrientationJob) : Prop :=
+  ∀ r t : Rat, (r : ℝ) ∈ Ioo 0 1 → (t : ℝ) ∈ Ioo 0 1 →
+    let slopes := orientationSlopes id job r t
+    (job.coefficient r slopes.1 slopes.2 : ℝ) = orientationCoefficient K job r t
+
+/-- For a positive-volume rational hull with valid volume charts, exact rational
+section coefficients and bounded panel Taylor series, the evaluator counts its
+orientation calls and encloses the volume-uniform mean at the requested precision. -/
+theorem evaluateOrientations_encloses_mean (vertices : List (Fin 3 → Rat))
+    (jobs : List OrientationJob) (target : Rat) (bits : Nat) (rule : OrientationRule)
+    (hpositive : 0 < (volume (orientationHull vertices)).toReal)
+    (hcharts : OrientationVolumeFormula (orientationHull vertices) jobs)
+    (hpanels : ∀ job ∈ jobs, OrientationPanelsValid (orientationHull vertices) job)
+    (hsections : ∀ job ∈ jobs, OrientationSectionsExact (orientationHull vertices) job)
+    (htarget : 1 / (2 : Rat)^bits ≤ target)
+    (hrule : rule.valid (orientationDegree jobs target)) :
+    ∃ result : OrientationResult, evaluateOrientations jobs target rule = .ok result ∧
+      result.evaluations = (orientationDegree jobs target + 1)^2 * orientationPanels jobs ∧
+      result.evaluations ≤ (orientationDegree jobs 1 + bits + 1)^2 * orientationPanels jobs ∧
+      (result.lower : ℝ) ≤ orientationMean (orientationHull vertices) ∧
+      orientationMean (orientationHull vertices) ≤ (result.upper : ℝ) ∧
+      result.upper - result.lower ≤ target := by
+  sorry
+
 end PolytopeCubature
 
 namespace SectionAlgebra
@@ -309,7 +508,7 @@ theorem quadrature_rule_monomials : ∀ k : Fin 11,
     let weights : List Rat :=
       [16067, 106300, -48525, 272400, -260550, 427368,
         -260550, 272400, -48525, 106300, 16067]
-    (weights.zipIdx.map (fun (w, j) => w * ((j : Rat) / 10) ^ k.val)).sum / 598752 =
+    (weights.zipIdx.map (fun node => node.1 * ((node.2 : Rat) / 10) ^ k.val)).sum / 598752 =
       1 / ((k.val : Rat) + 1) := by
   sorry
 

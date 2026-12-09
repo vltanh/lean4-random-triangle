@@ -106,8 +106,10 @@ $O_K(\log^2(1/\varepsilon))$ orientation evaluations to enclose the mean
 in an interval of width $\varepsilon$. The slope regions stay fixed as
 the requested precision increases. At width $2^{-b}$, the degree is at most
 the degree for width one plus $b$, and a rule of degree $d$ uses $(d+1)^2$
-nodes per region.
-[Mean certificate and cost](docs/paper/sections/mean/orientation.tex) · [Lean proof for the executable planner](RandomTriangle/Numerics/Polytope/Complexity.lean)
+nodes per panel pair. The Lean theorem bounds the calls made by the rational
+evaluator and proves that the returned interval encloses the volume-uniform
+mean under the chart, section, and panel hypotheses.
+[Mean certificate and cost](docs/paper/sections/mean/orientation.tex) · [Lean enclosure proof](RandomTriangle/Numerics/Polytope/OrientationMean.lean)
 
 **Even moments.** Given a decomposition of the hull into $t$ tetrahedra,
 the moments through order $2j$ take $O(tj^3+j^{10})$ exact arithmetic
@@ -119,7 +121,7 @@ and its degree or node count.
 ## Lean statements
 
 The general moment formulas, density theorem, affine shape comparisons, and
-analytic error bounds have manuscript proofs. The Lean results below are
+geometric hypotheses for the general cubature have manuscript proofs. The Lean results below are
 stated in the Palomar Challenge. [Challenge](Palomar/Challenge.lean) · [Solution](Palomar/Solution.lean) · [Statement alignment](Palomar/formalization.yaml)
 
 | Theorems | In words |
@@ -128,7 +130,8 @@ stated in the Palomar Challenge. [Challenge](Palomar/Challenge.lean) · [Solutio
 | `areaLaw_eq_of_even_moments`, `binomial_cdf_enclosure` | Even moments determine every bounded nonnegative probability law. Binomial polynomials give CDF bounds for any probability law on $[0,1]$. |
 | `reference_quadratic`, `section_quadratic`, `section_det`, `rightSectionAtThirds_value` | Explicit integrals give the section moment matrix, its determinant, and an exact height integral in the coordinate tetrahedron. |
 | `quadrature_rule_monomials` | The rational rule integrates every monomial of degree at most ten exactly on the unit interval. |
-| [`cubature_nodes_at_precision`](Palomar/Challenge.lean#L292) | For a target width of at least $2^{-b}$, the mean evaluator uses a rule of degree at most $d_0+b$ and at most $P(d_0+b+1)^2$ orientation nodes, where $d_0$ is the degree for width one and $P$ is the panel count. The arithmetic error budget is at most the target width. |
+| `evaluateOrientations_encloses_mean` | Given a positive-volume rational hull with valid volume charts, exact section weights, bounded panel Taylor series, and a checked rule, the evaluator returns an interval of the requested width containing the mean. It makes $(d+1)^2P$ orientation evaluations, at most $(d_0+b+1)^2P$ for widths at least $2^{-b}$. Here $P$ is the panel-pair count and $d_0$ is the degree for width one. |
+| `cubature_nodes_at_precision` | The planner's degree, node count, and arithmetic width budget satisfy the dyadic precision bounds. |
 | `hasSum_integral_sqrt`, `integral_sqrt_bounds`, `integral_sqrt_density_error` | The square-root series integrates under a finite measure for an arbitrary measurable function with values in $[0,1]$ almost everywhere. Finite polynomial integrals enclose the result, with a sharper bound under a continuous bounded density. |
 | `triangleArea_eq_cross_norm`, `triangleArea_eq_sine`, `areaSq_mem` | The area agrees with the cross-product and sine formulas. Squared area in the unit cube is at most $3/4$. |
 | `integral_eval_cube`, `second_area_moment`, `fourth_area_moment`, [`meanArea_hasSum`](RandomTriangle/Cube/Mean.lean#L56), `meanArea_bounds`, `meanArea_error_le` | Exact cube polynomial integration gives the moments and the rational mean series, with a rational enclosure and a uniform error bound at every truncation. |

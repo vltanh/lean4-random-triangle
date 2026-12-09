@@ -1,5 +1,6 @@
 module
 
+public import RandomTriangle.Numerics.Polytope.Orientation
 public import RandomTriangle.Numerics.Polytope.Sections
 public import RandomTriangle.Numerics.Polytope.SlopeCells
 
@@ -212,29 +213,29 @@ structure Plan where
   scale : Nat
 deriving Repr
 
-private def panelPairs (jobs : Array Task) : Nat :=
-  jobs.foldl (fun pairs job => pairs + job.nr * job.nt) 0
-
-private def integrandBound (vs : Array Point) (volume : Rat) (jobs : Array Task) : Rat :=
+/-- The exact sector callbacks and geometry-dependent panel counts used by certification. -/
+def orientationJobs (vs : Array Point) (volume : Rat) : List OrientationJob :=
   let h := vs.foldl (fun x v => max x (max (absQ v.x) (max (absQ v.y) (absQ v.z)))) 1
-  let totalJac := jobs.foldl (fun x j => x+j.sec.jac) 0
-  1000 * ((vs.size : Rat)+1)^7 * (7*h)^11 * totalJac / volume^3
+  let bound := 1000 * ((vs.size : Rat)+1)^7 * (7*h)^11 / volume^3
+  let factor := 3/volume^3
+  (tasks vs).toList.map fun job =>
+    let sec := job.sec
+    ⟨⟨sec.axis % 3, Nat.mod_lt _ (by decide)⟩, (sec.v.p, sec.v.q), (sec.b.p, sec.b.q),
+      (sec.c.p, sec.c.q), job.nr, job.nt, bound * sec.jac,
+      fun r p q => factor * sec.jac * r * integratedDet job.cell p q⟩
 
-private def degreeFor (bound target : Rat) : Nat :=
-  let needed := (16 * bound / target).ceil.toNat
-  if needed ≤ 1 then 0 else (needed - 1).log2 + 1
-
-private def makePlan (vs : Array Point) (volume target : Rat) (jobs : Array Task) : Plan :=
-  let m := integrandBound vs volume jobs
-  let degree := degreeFor m target
+private def makePlan (jobs : List OrientationJob) (target : Rat) : Plan :=
+  let m := (jobs.map OrientationJob.bound).sum
+  let degree := orientationDegree jobs target
   let err := 4*m/(2^degree)
-  let scale := max 1 ((2*(jobs.size : Rat))/target).ceil.toNat
-  ⟨degree,jobs.size,(degree+1)^2*panelPairs jobs,2*err+(jobs.size : Rat)/scale,err,scale⟩
+  let scale := max 1 ((2*(jobs.length : Rat))/target).ceil.toNat
+  ⟨degree,jobs.length,(degree+1)^2*orientationPanels jobs,
+    2*err+(jobs.length : Rat)/scale,err,scale⟩
 
 /-- Compute the work and error bound before starting the exact cubature. -/
 def plan (vs : Array Point) (volume target : Rat) : Except String Plan := do
   if target ≤ 0 || volume ≤ 0 || vs.size < 4 then throw "positive tolerance and solid hull required"
-  return makePlan vs volume target (tasks vs)
+  return makePlan (orientationJobs vs volume) target
 
 /-- Sign of n! d^n P_n(u/d) using the Legendre recurrence over integers. -/
 private def legendreSign (n : Nat) (u d : Int) : Int := Id.run do
@@ -296,53 +297,53 @@ private partial def positiveRule (n mesh : Nat) :
     else positiveRule n (2*mesh)
   else positiveRule n (2*mesh)
 
-private def compositeRule (cells : Nat) (rule : Array (Rat × Nat)) : Array (Rat × Nat) := Id.run do
-  let mut out := #[]
-  for i in [:cells] do
-    for (x,w) in rule do
-      out := out.push (((i : Rat)+x)/cells, w)
-  return out
-
 private def checkMoments (n : Nat) (rule : Array (Rat × Rat)) : Except String Unit := do
   for k in [:n] do
     let moment := rule.foldl (fun a (x,w) => a+w*x^k) 0
     unless moment == (1 : Rat)/(k+1 : Nat) do throw "angular quadrature moment mismatch"
 
+private def candidateRule (degree : Nat) : Array (Rat × Rat) :=
+  let n := degree+1
+  (positiveRule n (max 4 (2*n*n))).val
+
 /-- Interior positive rational rule of the requested degree, verified on every monomial. -/
 def checkedRule (degree : Nat) : Except String (Array (Rat × Rat)) := do
   let n := degree+1
-  let rule := (positiveRule n (max 4 (2*n*n))).val
+  let rule := candidateRule degree
   checkMoments n rule
   return rule
 
-/-- Rational enclosure with total width ≤ target. The planning pass reports the exact
-number of requested orientation evaluations. Conditioning can make this expensive. -/
+/-- Check the rule in the integer representation used by the orientation loop. -/
+def checkedOrientationRule (degree : Nat) :
+    Except String {rule : OrientationRule // rule.valid degree} := do
+  let rational := candidateRule degree
+  let denominator := rational.foldl (fun d (_,w) => d.lcm w.den) 1
+  let nodes := rational.toList.map (fun (x,w) => (x, w.num.toNat * (denominator/w.den)))
+  let rule : OrientationRule := ⟨nodes, denominator⟩
+  if hn : 0 < denominator then
+    if hl : nodes.length = degree+1 then
+      if hx : nodes.all (fun (x,_) => 0 < x && x < 1) then
+        if hm : (List.range (degree+1)).all (fun k =>
+            (nodes.map (fun (x,w) => (w : Rat) * x^k)).sum == (denominator : Rat)/(k+1 : Nat)) then
+          return ⟨rule, hn, hl, fun u hu => by
+            simpa using List.all_eq_true.mp hx u hu, fun k hk => by
+              simpa using List.all_eq_true.mp hm k (List.mem_range.mpr (Nat.lt_succ_of_le hk))⟩
+  throw "invalid integer orientation rule"
+
+/-- Rational enclosure and the orientation calls made by the cubature loop. -/
+def certifiedCounted (vs : Array Point) (volume target : Rat) : Except String OrientationResult :=
+  if (volume ≤ 0 ∨ target ≤ 0) ∨ vs.size < 4 then
+    .error "positive tolerance and solid hull required"
+  else
+    let jobs := orientationJobs vs volume
+    let cfg := makePlan jobs target
+    if cfg.bound ≤ target then
+      (checkedOrientationRule cfg.degree).bind fun rule => evaluateOrientations jobs target rule.val
+    else .error "cubature tolerance planning failed"
+
+/-- Endpoints of the general rational mean interval. -/
 def certified (vs : Array Point) (volume target : Rat) : Except String (Rat × Rat) := do
-  if volume ≤ 0 || target ≤ 0 || vs.size < 4 then throw "positive tolerance and solid hull required"
-  let jobs := tasks vs
-  let cfg := makePlan vs volume target jobs
-  unless cfg.bound ≤ target do throw "cubature tolerance planning failed"
-  let rule ← checkedRule cfg.degree
-  let mut total : Rat := 0
-  let denominator := rule.foldl (fun d (_,w) => d.lcm w.den) 1
-  let integerRule := rule.map (fun (x,w) => (x, w.num.toNat * (denominator/w.den)))
-  let factor := 3/volume^3
-  for job in jobs do
-    let mut partialSum : Nat := 0
-    let tr := compositeRule job.nt integerRule
-    for (r,wr) in compositeRule job.nr integerRule do
-      let mut row : Nat := 0
-      for (t,wt) in tr do
-        let s := job.sec.eval r t
-        let weight := factor*job.sec.jac*r*integratedDet job.cell s.p s.q
-        if weight < 0 then throw "section determinant unexpectedly negative"
-        let scaled := weight*cfg.scale
-        let radicand := (1+s.p^2+s.q^2)*scaled^2
-        let lower := Nat.sqrt radicand.floor.toNat
-        row := row+wt*lower
-      partialSum := partialSum+wr*row
-    total := total + (partialSum : Rat)/(denominator^2 * job.nr * job.nt : Nat)
-  return (max 0 (total/cfg.scale-cfg.analyticError),
-    (total+cfg.sectors)/cfg.scale+cfg.analyticError)
+  let result ← certifiedCounted vs volume target
+  return (result.lower, result.upper)
 
 end RandomTriangle.PolytopeCubature
