@@ -9,9 +9,8 @@ public import Mathlib.Tactic.Ring
 
 /-! # Quadrilateral sections of a tetrahedron
 
-The two triangles with a common diagonal from the origin to (a,b) give
-explicit iterated-integral formulas for the six raw moments of a section.
-The determinant of their moment matrix depends only on a+b and ab.
+Signed affine pullbacks from the reference triangle give the entries of a moment
+matrix for arbitrary real `a` and `b`. Its determinant depends only on `a+b` and `a*b`.
 -/
 namespace RandomTriangle.Tetrahedron
 
@@ -23,8 +22,12 @@ noncomputable section
 def reference (f : ℝ → ℝ → ℝ) : ℝ :=
   ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1-x, f x y
 
-/-- The pullback along the two affine triangles of the quadrilateral
-(0,0), (1,0), (a,b), (0,1). Their oriented Jacobians are b and a. -/
+/-- Signed pullbacks along the affine maps `(r,s) ↦ (r+a*s,b*s)` and
+`(r,s) ↦ (a*r,b*r+s)`, weighted by their Jacobian determinants `b` and `a`.
+For `0 ≤ a`, `0 ≤ b`, and `1 ≤ a+b`, the triangle images cover the convex hull
+of `(0,0)`, `(1,0)`, `(a,b)`, and `(0,1)` and overlap only on a set of area zero.
+For integrable `f` on this hull, the manuscript identifies the pullbacks with the
+unsigned planar area integral. Strict inequalities give a convex quadrilateral. -/
 def sectionIntegral (a b : ℝ) (f : ℝ → ℝ → ℝ) : ℝ :=
   b * reference (fun r s => f (r+a*s) (b*s)) +
   a * reference (fun r s => f (a*r) (b*r+s))
@@ -64,7 +67,7 @@ theorem reference_quadratic (c x y xx xy yy : ℝ) :
       ring
     _ = _ := by rw [interval_cubic]; dsimp [C₀, C₁, C₂, C₃]; ring
 
-/-- Six entries of the symmetric raw moment matrix in the order 1,x,y. -/
+/-- Symmetric matrix of signed pullbacks of products of the basis functions `1`, `x`, `y`. -/
 def sectionMatrix (a b : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   let m := sectionIntegral a b
   !![m (fun _ _ => 1), m (fun x _ => x), m (fun _ y => y);
@@ -86,7 +89,7 @@ private theorem affine_quadratic (u v w t c x y xx xy yy : ℝ) :
     ring
   · ring
 
-/-- Quadratic integrals on the two triangles, computed by their affine pullbacks. -/
+/-- Evaluate the signed pullbacks of a quadratic for arbitrary real `a` and `b`. -/
 theorem section_quadratic (a b c x y xx xy yy : ℝ) :
     sectionIntegral a b (fun r s => c+x*r+y*s+xx*r^2+xy*r*s+yy*s^2) =
       c*(a+b)/2 +
@@ -100,7 +103,7 @@ theorem section_quadratic (a b c x y xx xy yy : ℝ) :
   rw [first, second]
   ring
 
-/-- Determinant of the actual iterated-integral moment matrix of the section. -/
+/-- Evaluate the determinant of the signed pullback matrix for arbitrary real `a` and `b`. -/
 theorem section_det (a b : ℝ) :
     3456 * (sectionMatrix a b).det =
       (a+b)^5 - 4*(a+b)*a*b*(a+b-1) := by
@@ -132,7 +135,7 @@ private def samplePolynomial (t : ℝ) : ℝ :=
   2*t^0 + 20*t^1 + 36*t^2 + (-24)*t^3 + (-102)*t^4 + (-108)*t^5 +
     288*t^6 + 96*t^7 + (-414)*t^8 + 260*t^9 + (-48)*t^10
 
-/-- Exact integrated section weight for the plane family z=h−x/3−2y/3. -/
+/-- The three-slab height expression evaluates to `1613/127733760`. -/
 theorem rightSectionAtThirds_value : rightSectionAtThirds = 1613/127733760 := by
   unfold rightSectionAtThirds
   have hpoly :

@@ -22,8 +22,8 @@ public import Mathlib.MeasureTheory.Integral.Pi
 For bounded laws the square-root series and binomial polynomials give integral and
 probability bounds. Even moments determine the law. A bounded continuous density gives
 a sharper truncation bound for the square-root series.
-The geometric results give an anchored stereographic denominator, tetrahedron section
-integrals, and quadrature exactness through degree ten.
+The geometric results give an anchored stereographic denominator, signed pullback
+formulas for tetrahedron sections, and quadrature exactness through degree ten.
 For positive-volume rational hulls, the cubature theorem bounds the calls made by
 the rational orientation evaluator and proves that its returned interval contains
 the volume-uniform mean. The hypotheses give the plane-chart volume formula, the
@@ -195,20 +195,24 @@ theorem reference_quadratic (c x y xx xy yy : ℝ) :
       c/2 + (x+y)/6 + (xx+yy)/12 + xy/24 := by
   sorry
 
-/-- The pullback along the two affine triangles of the quadrilateral
-(0,0), (1,0), (a,b), (0,1). Their oriented Jacobians are b and a. -/
+/-- Signed pullbacks along the affine maps `(r,s) ↦ (r+a*s,b*s)` and
+`(r,s) ↦ (a*r,b*r+s)`, weighted by their Jacobian determinants `b` and `a`.
+For `0 ≤ a`, `0 ≤ b`, and `1 ≤ a+b`, the triangle images cover the convex hull
+of `(0,0)`, `(1,0)`, `(a,b)`, and `(0,1)` and overlap only on a set of area zero.
+For integrable `f` on this hull, the manuscript identifies the pullbacks with the
+unsigned planar area integral. Strict inequalities give a convex quadrilateral. -/
 def sectionIntegral (a b : ℝ) (f : ℝ → ℝ → ℝ) : ℝ :=
   b * reference (fun r s => f (r+a*s) (b*s)) +
   a * reference (fun r s => f (a*r) (b*r+s))
 
-/-- Six entries of the symmetric raw moment matrix in the order 1,x,y. -/
+/-- Symmetric matrix of signed pullbacks of products of the basis functions `1`, `x`, `y`. -/
 def sectionMatrix (a b : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   let m := sectionIntegral a b
   !![m (fun _ _ => 1), m (fun x _ => x), m (fun _ y => y);
      m (fun x _ => x), m (fun x _ => x^2), m (fun x y => x*y);
      m (fun _ y => y), m (fun x y => x*y), m (fun _ y => y^2)]
 
-/-- The affine pullbacks integrate every quadratic over the section. -/
+/-- Evaluate the signed pullbacks of a quadratic for arbitrary real `a` and `b`. -/
 theorem section_quadratic (a b c x y xx xy yy : ℝ) :
     sectionIntegral a b (fun r s => c+x*r+y*s+xx*r^2+xy*r*s+yy*s^2) =
       c*(a+b)/2 +
@@ -217,19 +221,19 @@ theorem section_quadratic (a b c x y xx xy yy : ℝ) :
       yy*(b^3+a*(1+b+b^2))/12 := by
   sorry
 
-/-- Determinant of the actual iterated-integral moment matrix of the section. -/
+/-- Evaluate the determinant of the signed pullback matrix for arbitrary real `a` and `b`. -/
 theorem section_det (a b : ℝ) :
     3456 * (sectionMatrix a b).det =
       (a+b)^5 - 4*(a+b)*a*b*(a+b-1) := by sorry
 
-/-- The height integral at slopes (1/3,2/3) in the coordinate tetrahedron. -/
+/-- The three-slab height expression at slopes `(1/3,2/3)` in the coordinate tetrahedron. -/
 def rightSectionAtThirds : ℝ :=
   (∫ t in (0 : ℝ)..1,
     let L := (2-t)/2
     let H := (1+t)/2
     2*(t^2/2)^5/3456 + (L*H)^5*(sectionMatrix ((1-t)/L) (t/H)).det) / 3
 
-/-- The integrated section determinant at these slopes is exactly 1613/127733760. -/
+/-- The three-slab height expression evaluates to `1613/127733760`. -/
 theorem rightSectionAtThirds_value : rightSectionAtThirds = 1613/127733760 := by
   sorry
 

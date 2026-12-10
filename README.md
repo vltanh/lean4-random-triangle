@@ -128,7 +128,7 @@ stated in the Palomar Challenge. [Challenge](Palomar/Challenge.lean) · [Solutio
 | --- | --- |
 | `lineForm_segment_re`, `lineForm_segment_ne_zero` | The stereographic denominator has an explicit real part on the anchored segment and stays nonzero before the endpoint. |
 | `areaLaw_eq_of_even_moments`, `binomial_cdf_enclosure` | Even moments determine every bounded nonnegative probability law. Binomial polynomials give CDF bounds for any probability law on $[0,1]$. |
-| `reference_quadratic`, `section_quadratic`, `section_det`, `rightSectionAtThirds_value` | Explicit integrals give the section moment matrix, its determinant, and an exact height integral in the coordinate tetrahedron. |
+| `reference_quadratic`, `section_quadratic`, `section_det`, `rightSectionAtThirds_value` | The reference integral evaluates quadratics. Signed affine pullbacks weighted by $b$ and $a$ give the quadratic integral and matrix determinant formulas for arbitrary real $a,b$. The three-slab height expression at slopes $(1/3,2/3)$ has an exact rational value. |
 | `quadrature_rule_monomials` | The rational rule integrates every monomial of degree at most ten exactly on the unit interval. |
 | `evaluateOrientations_encloses_mean` | Given a positive-volume rational hull with valid volume charts, exact section weights, bounded panel Taylor series, and a checked rule, the evaluator returns an interval of the requested width containing the mean. It makes $(d+1)^2P$ orientation evaluations, at most $(d_0+b+1)^2P$ for widths at least $2^{-b}$. Here $P$ is the panel-pair count and $d_0$ is the degree for width one. |
 | `cubature_nodes_at_precision` | The planner's degree, node count, and arithmetic width budget satisfy the dyadic precision bounds. |
@@ -139,6 +139,14 @@ stated in the Palomar Challenge. [Challenge](Palomar/Challenge.lean) · [Solutio
 
 ## Proof outline
 
+The manuscript identifies the signed pullbacks with ordinary projected section
+moments for $a\ge0$, $b\ge0$, and $a+b\ge1$. The diagonal from $(0,0)$ to
+$(a,b)$ splits the convex hull of $(0,0),(1,0),(a,b),(0,1)$ into triangles
+whose overlap has area zero. The weights $b$ and $a$ are then the absolute
+Jacobians for integration with respect to planar area. Strict inequalities
+give a convex quadrilateral.
+[Tetrahedron section derivation](docs/paper/appendices/tetrahedron-sections.tex)
+
 For odd moments, the change of variables from the vertices to their plane
 adds one power of the projected determinant. The resulting even power
 makes the integral over triangle positions polynomial. After integrating
@@ -146,11 +154,19 @@ over plane height, stereographic coordinates and Stokes' theorem reduce
 the slope integrals to rational and logarithmic integrals along edges.
 [Moment proof](docs/paper/sections/polytope-moments.tex)
 
-The cube's symmetries reduce its plane integral to one slope wedge. For the
-shape comparisons, the cube and regular tetrahedron have isotropic
+The Lean proof of the cube mean series and its bounds applies the square-root
+series to the squared area. It integrates the polynomial terms in the series
+and its remainder bound under the product-uniform cube measure.
+[Lean cube mean proof](RandomTriangle/Cube/Mean.lean)
+
+In the manuscript's separate plane-section evaluation for the cube, cube
+symmetries reduce the plane integral to one slope wedge.
+[Cube plane-section evaluation](docs/paper/appendices/cube-section-series.tex)
+
+For the shape comparisons, the cube and regular tetrahedron have isotropic
 area-weighted normal distributions. The singular values of an affine map
 give the area bounds and characterize equality at fixed volume.
-[Cube evaluation](docs/paper/appendices/cube-section-series.tex) · [Shape comparison proof](docs/paper/sections/shape-comparisons.tex)
+[Shape comparison proof](docs/paper/sections/shape-comparisons.tex)
 
 The density proof starts with the line through the first two points.
 Brunn-Minkowski shows that the relevant overlaps of chord-length
